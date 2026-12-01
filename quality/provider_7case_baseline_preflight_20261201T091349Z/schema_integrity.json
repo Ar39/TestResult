@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "preflight_id": "provider_7case_baseline_preflight_20261201T091349Z",
+  "commit_sha_pre_execution": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "expected_commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "commit_sha_matches": true,
+  "tracked_working_tree_clean": true,
+  "protected_tracked_diff_empty": true,
+  "dataset_fingerprint_check": {
+    "status": "FAIL",
+    "supplied": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7a",
+    "actual_from_previous_preflight": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "match": false,
+    "source_artifact": "runs/quality/provider_7case_baseline_preflight_20261201T084243Z/preflight.json"
+  },
+  "current_frozen_contract_file_checks": {
+    "status": "NOT_EVALUATED",
+    "reason": "Preflight stopped at the mandatory dataset fingerprint mismatch before downstream integrity checks. Historical PASS results were not relabeled as current results.",
+    "files": {
+      "semantic_analyzer_output_v2.schema.json": {"status": "NOT_EVALUATED"},
+      "unmapped_clue_v2.schema.json": {"status": "NOT_EVALUATED"},
+      "runtime_question_v2.schema.json": {"status": "NOT_EVALUATED"},
+      "capability_registry.json": {"status": "NOT_EVALUATED"}
+    }
+  },
+  "current_production_context_builder_check": "NOT_EVALUATED",
+  "current_provider_configuration_check": "NOT_EVALUATED",
+  "previous_integrity_evidence": {
+    "artifact": "runs/quality/provider_7case_baseline_preflight_20261201T084243Z/schema_integrity.json",
+    "recorded_result": "PASS",
+    "reused_as_current_execution_result": false
+  },
+  "implementation_or_dataset_modified_by_this_preflight": false,
+  "network_calls_performed": 0,
+  "result": "FAIL"
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "preflight_id": "provider_7case_baseline_preflight_20261201T091349Z",
+  "timestamp_utc": "2026-12-01T09:13:49Z",
+  "status": "BLOCKED",
+  "quality_run_id": null,
+  "baseline_execution_started": false,
+  "network_calls_performed": 0,
+  "provider_call_count": 0,
+  "provider_attempt_count": 0,
+  "retry_count": 0,
+  "previous_artifacts_reused_as_execution_results": false,
+  "previous_artifacts_modified": false,
+  "commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "expected_commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "tracked_working_tree_clean": true,
+  "execution_authorization": {
+    "provider_invocation_unit": "production_context_partition",
+    "required_policy": "exactly one real Provider invocation per production Context partition",
+    "one_call_per_case_constraint_imposed": false,
+    "zero_retries_required": true,
+    "expected_cases": 7,
+    "expected_successful_path_partition_count": 9,
+    "expected_successful_path_provider_calls": 9,
+    "expected_counts_source": "Previous read-only preflight provider_7case_baseline_preflight_20261201T084243Z; these are expectations, not current execution results.",
+    "previous_call_policy_conflict_resolved_by_this_authorization": true
+  },
+  "requested_baseline_identity": {
+    "provider": "openai-compatible",
+    "model": "s-deepseek-v4.1-flash",
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7a",
+    "ground_truth_review_status": "PENDING_HUMAN_REVIEW"
+  },
+  "dataset_fingerprint_verification": {
+    "result": "FAIL",
+    "match": false,
+    "supplied_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7a",
+    "actual_fingerprint_from_previous_preflight": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "supplied_character_count": 65,
+    "actual_character_count": 64,
+    "supplied_extra_trailing_character": "a",
+    "previous_preflight_artifact": "runs/quality/provider_7case_baseline_preflight_20261201T084243Z/preflight.json",
+    "previous_preflight_dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "previous_preflight_dataset_version": "1.0.0",
+    "previous_preflight_case_count": 7,
+    "previous_preflight_case_order": ["case_001", "case_002", "case_003", "case_004", "case_005", "case_006", "case_007"],
+    "previous_preflight_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+    "current_dataset_validation_result": "NOT_EVALUATED",
+    "current_dataset_regenerated_or_modified": false,
+    "detail": "The supplied baseline identity does not match the actual fingerprint recorded by the previous preflight. The supplied value has one additional trailing 'a'. Execution stopped as required; the fingerprint was not silently corrected, truncated, or regenerated."
+  },
+  "verification_checks": [
+    {"index": 1, "check": "Code SHA matches frozen commit", "status": "PASS", "actual": "86ef0d8d32025eea946987c56c0b020ade3101ee"},
+    {"index": 2, "check": "Tracked working tree is clean", "status": "PASS"},
+    {"index": 3, "check": "Dataset fingerprint matches frozen dataset", "status": "FAIL", "reason": "Supplied 65-character value does not match the 64-character fingerprint in the previous preflight artifact."},
+    {"index": 4, "check": "Exactly 7 cases are present in expected order", "status": "NOT_EVALUATED", "reason": "Stopped at the preceding mandatory fingerprint failure; previous preflight values are historical evidence only."},
+    {"index": 5, "check": "Dataset validation passes", "status": "NOT_EVALUATED"},
+    {"index": 6, "check": "Ground Truth remains PENDING_HUMAN_REVIEW", "status": "NOT_EVALUATED"},
+    {"index": 7, "check": "Frozen Schema Integrity Gate passes", "status": "NOT_EVALUATED"},
+    {"index": 8, "check": "All four frozen contract files are unchanged", "status": "NOT_EVALUATED"},
+    {"index": 9, "check": "Production Context Builder and partitioning behavior are unchanged", "status": "NOT_EVALUATED"},
+    {"index": 10, "check": "Provider and model configuration are correct", "status": "NOT_EVALUATED"},
+    {"index": 11, "check": "Invocation policy is one call per production partition", "status": "PASS", "reason": "Explicitly authorized for this experiment; no Provider invocation occurred."},
+    {"index": 12, "check": "Expected successful-path call count is 9", "status": "PASS", "reason": "Recorded from the previous frozen partitioning preflight; not an actual call count."},
+    {"index": 13, "check": "Retry policy is zero", "status": "PASS", "reason": "Required execution policy recorded; no execution occurred."},
+    {"index": 14, "check": "No previous artifacts are reused as execution results", "status": "PASS"},
+    {"index": 15, "check": "Output artifact directory is unique", "status": "PASS", "actual": "runs/quality/provider_7case_baseline_preflight_20261201T091349Z"}
+  ],
+  "case_results": [
+    {"case_id": "case_001", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_002", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_003", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_004", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_005", "expected_partitions": 3, "expected_calls": 3, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_006", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"},
+    {"case_id": "case_007", "expected_partitions": 1, "expected_calls": 1, "actual_partitions": null, "actual_calls": 0, "status": "NOT_EXECUTED"}
+  ],
+  "provider_configuration_verification": {
+    "status": "NOT_EVALUATED",
+    "requested_provider": "openai-compatible",
+    "requested_model": "s-deepseek-v4.1-flash",
+    "provider_constructed": false,
+    "network_io_performed": false
+  },
+  "gate_results": {
+    "A_provider_execution": "NOT_EVALUATED",
+    "B_response_integrity": "NOT_EVALUATED",
+    "C_frozen_contract_integrity": "FAIL",
+    "D_semantic_contract": "NOT_EVALUATED",
+    "E_artifact_integrity": "NOT_EVALUATED"
+  },
+  "aggregate_metrics": {
+    "semantic_quality_metrics_label": "PROVISIONAL — GROUND TRUTH PENDING HUMAN REVIEW",
+    "presence_precision": null,
+    "presence_recall": null,
+    "presence_f1": null,
+    "expectation_accuracy": null,
+    "evidence_integrity": null,
+    "strict_schema_validation_pass_rate": null,
+    "provider_success_rate": null,
+    "case_completion_rate": null,
+    "partition_completion_rate": null,
+    "provider_call_count": 0,
+    "retry_count": 0,
+    "latency_per_call": null,
+    "latency_per_case": null,
+    "token_usage": null,
+    "reason": "No baseline execution occurred. Rates and quality metrics are not fabricated or populated from historical runs."
+  },
+  "timeout_investigation": {
+    "current_execution_configuration_verified": false,
+    "previous_finding": "SEMANTIC_LLM_TIMEOUT=10000.0 is interpreted by HTTPX as seconds rather than milliseconds; the previous 13.182687-second Provider latency is consistent with that transport timeout.",
+    "configuration_changed": false,
+    "code_changed": false
+  },
+  "blocking_issue": {
+    "code": "dataset_fingerprint_mismatch",
+    "detail": "The requested fingerprint d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7a does not match the previous preflight's actual frozen fingerprint d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7.",
+    "quality_run_created": false,
+    "provider_invoked": false,
+    "execution_artifacts_created": false
+  },
+  "phase_2f": {
+    "started": false,
+    "recommendation": "HOLD",
+    "reason": "No real seven-case baseline executed; there are no new aggregate results from which to prioritize Phase 2F work."
+  },
+  "final_verdict": "BLOCKED"
+}
