@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "preflight_id": "provider_7case_baseline_preflight_20261201T094959Z",
+  "commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "expected_commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "tracked_working_tree_clean": true,
+  "protected_diff_empty": true,
+  "frozen_contracts": {
+    "semantic_analyzer_output_v2.schema.json": {"expected_git_blob_sha1": "10e76248eb91bc5e38b53c7dd2b4626726e18d94", "actual_git_blob_sha1": "10e76248eb91bc5e38b53c7dd2b4626726e18d94", "sha256": "ffd210d510a309e8d7d3f248501a63302eef4df9a01109869be583090144ce9a", "unchanged": true},
+    "unmapped_clue_v2.schema.json": {"expected_git_blob_sha1": "488633933167b9f4a5d9ea3e60dc094193c1af52", "actual_git_blob_sha1": "488633933167b9f4a5d9ea3e60dc094193c1af52", "sha256": "b6a31f9d24a188c2b46cdca21d3011343d54748086acd27a756c67fae14de0ec", "unchanged": true},
+    "runtime_question_v2.schema.json": {"expected_git_blob_sha1": "932e539f88b6079c53a8e0ef811c9d72222a9e6a", "actual_git_blob_sha1": "932e539f88b6079c53a8e0ef811c9d72222a9e6a", "sha256": "db1cb73a52cdc8bf8e9d683a3c461bb427f43208c9a5683ce28a5a52d09589dc", "unchanged": true},
+    "capability_registry.json": {"expected_git_blob_sha1": "c87c695ca5e0ad8979dbca0f32ac4a3c8af1477c", "actual_git_blob_sha1": "c87c695ca5e0ad8979dbca0f32ac4a3c8af1477c", "sha256": "403bda9c01a5695c1a4380f47c636898ea51b63f779bee5ee645a21f5788df57", "unchanged": true}
+  },
+  "frozen_implementation_at_baseline_commit": {
+    "src/decision_pentest/semantic/context.py": {"git_blob_sha1": "2a4aed0248db151308d477c6e9c405d9133e7a43", "sha256": "e3ab268a8e1d1d78061b65924397d12bc7f48cc965d2d0598a4d48240c1c697c", "unchanged": true},
+    "src/decision_pentest/endpoint/grouper.py": {"git_blob_sha1": "d03d1b440fa8ea701edff5a59e7f3a7396bd3b5b", "sha256": "26499d05268b5c2e4d0202c0cff06b59b83bbf0add3d9c01b86becd77bf950a2", "unchanged": true},
+    "src/decision_pentest/semantic/prompts.py": {"git_blob_sha1": "3548950e16dbca59d1c466ff8f4387ccc66ebd02", "sha256": "75d9762761a57cd225ea5a698b43bdc9d3f32055ab52d5bdbda033c0a8d2a24f", "unchanged": true},
+    "src/decision_pentest/semantic/strict_schema.py": {"git_blob_sha1": "81f287435d5f8960c3c7187cb01d8fb457f4e06a", "sha256": "d67d751416236751cde6fb62b94a72fa597d8bf235a58a92453beab9b6e722d4", "unchanged": true},
+    "src/decision_pentest/semantic/validation.py": {"git_blob_sha1": "19bdbad6c98d8984672f4ccd88d738d46cbbd8da", "sha256": "e395f494e3e15e599c02d6ffc9acea01d57dfd4d9125a081ce07809fbda88a0b", "unchanged": true},
+    "src/decision_pentest/semantic/llm.py": {"git_blob_sha1": "023d96df4172d7ab63647ca51b682e17f976a0e3", "sha256": "c43ba352715eb93c41d272c50ccf03e75db5a8cab2100721b4f6533242287547", "unchanged": true},
+    "src/decision_pentest/semantic/analyzer.py": {"git_blob_sha1": "53c882695d58adfbccfd3189a04c65b8e91d51e8", "sha256": "7bae7c6645b9ccc93e6acb3b77c59b7874bf9fbfbecfbd3f8a889c0bbb8b6e0c", "unchanged": true},
+    "src/decision_pentest/semantic/quality_runner.py": {"git_blob_sha1": "91a09e6d5a606fc0dc64ee39d2e1f66de7441538", "sha256": "e8691a8363402dc9518538e4cf61414579f53dace324e3292692b8f763ca0354", "unchanged": true},
+    "src/decision_pentest/semantic/quality.py": {"git_blob_sha1": "68b91b91483114854c028faa00aa64ed3a1954dd", "sha256": "39a7117307f63fc492c1069124999b523f994936d950e78fd9180e86cfba4aa5", "unchanged": true},
+    "src/decision_pentest/semantic/quality_metrics.py": {"git_blob_sha1": "8256406f371fa20dbc2e84d1339e0f24e1a4137e", "sha256": "07cbe8fa5d572e37004acdb581e4dd9cb482d06e4186bb5c88aa681451c5fd76", "unchanged": true},
+    "src/decision_pentest/semantic/quality_report.py": {"git_blob_sha1": "f079b37e6a5d0aa32b15dcd3a0545302665a77ce", "sha256": "a446d9fbd5fd5fd9ed6c65ecedc656f9c9700505ea02454244c25f6f6252f388", "unchanged": true},
+    "src/decision_pentest/cli.py": {"git_blob_sha1": "71a337fec3bf93a9520d75509341ce511816c4e4", "sha256": "e6abe1db138c0dde5aee38ebec7ac5148b16cfeb9d6a9d7adde45187d98aa1fe", "unchanged": true}
+  },
+  "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+  "authoritative_previous_preflight_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+  "dataset_fingerprint_match": true,
+  "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+  "offline_tests": {"passed": 182, "failed": 0},
+  "result": "PASS"
+}

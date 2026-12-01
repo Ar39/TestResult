@@ -1,0 +1,56 @@
+{
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "case_id": "case_006",
+  "status": "FAILED",
+  "source": "semantic_analyzer",
+  "start_time": "2026-12-01T10:00:59.002Z",
+  "end_time": "2026-12-01T10:01:11.307Z",
+  "analyzer_run_id": "run_20261201_180059",
+  "analysis_id": "quality_analysis_7b32d2073a8341c2a4274f86d153c400",
+  "analyzer_execution_ref": "analyzer_runs/run_20261201_180059/analyses/quality_analysis_7b32d2073a8341c2a4274f86d153c400/execution.json",
+  "analyzer_artifacts_ref": "case_results/case_006/analyzer",
+  "raw_response_refs": [
+    "analyzer_runs/run_20261201_180059/analyses/quality_analysis_7b32d2073a8341c2a4274f86d153c400/raw/run_20261201_180059:quality_analysis_7b32d2073a8341c2a4274f86d153c400:partition:0001.json"
+  ],
+  "latency_ms": 12216.025,
+  "provider_calls": [
+    {
+      "partition_id": "run_20261201_180059:quality_analysis_7b32d2073a8341c2a4274f86d153c400:partition:0001",
+      "traffic_ids": [
+        "case_006_t001"
+      ],
+      "characters": 2448,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 16436
+      },
+      "latency_ms": 12205.218,
+      "response_id": "021796119261835f9ead4448922f8f0cebf0ae02d9ef39cbbeb85",
+      "token_usage": {
+        "completion_tokens": 2781,
+        "prompt_tokens": 17473,
+        "total_tokens": 20254
+      }
+    }
+  ],
+  "provider_attempt_count": 1,
+  "provider_call_count": 1,
+  "token_usage": {
+    "completion_tokens": 2781,
+    "prompt_tokens": 17473,
+    "total_tokens": 20254
+  },
+  "token_usage_reported": true,
+  "failure": {
+    "code": "semantic_validation_failed",
+    "detail": "1 validation issue(s)"
+  },
+  "allow_retry": false,
+  "allow_provider_switch": false
+}

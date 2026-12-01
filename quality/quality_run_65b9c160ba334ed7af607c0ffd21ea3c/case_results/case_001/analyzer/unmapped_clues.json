@@ -1,0 +1,31 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue-9abf3e1e-01",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_001_t001"
+    ],
+    "clue_type": "synthetic_test_data",
+    "description": "Request and response carry a synthetic-case header and synthetic identity markers, indicating quality-synthetic fixtures rather than production traffic.",
+    "observed_values": [
+      "X-Synthetic-Case: case_001",
+      "synthetic-user-42",
+      "shop.example.invalid"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_001_t001",
+        "role": "synthetic marker header and host",
+        "excerpt_summary": "X-Synthetic-Case header present; example.invalid host",
+        "source": "REQUEST"
+      }
+    ],
+    "related_capability_ids": [],
+    "mapping_status": "UNMAPPED",
+    "mapping_confidence": 0.8,
+    "recommended_action": "IGNORE_WITH_REASON",
+    "risk_hint": "LOW",
+    "review_notes": "Third-party print string outside body. No real target affected. Retain only as provenance context."
+  }
+]

@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "prepared_partition_count": 9,
+  "attempted_partition_count": 7,
+  "not_executed_partition_count": 2,
+  "strict_valid_attempted_partition_count": 4,
+  "strict_invalid_attempted_partition_count": 3,
+  "partitions": [
+    {
+      "case_id": "case_001",
+      "partition_id": "run_20261201_180010:quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_001_t001"
+      ],
+      "characters": 2072,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16342,
+      "execution_status": "STRICT_VALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "021796119213417785ecf06896207a89490e4f6c990b0077ecb67",
+      "latency_ms": 10889.256,
+      "token_usage": {
+        "completion_tokens": 1859,
+        "prompt_tokens": 17367,
+        "total_tokens": 19226
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "PASS",
+      "strict_validation_issues": [],
+      "raw_response_ref": "raw_responses/case_001_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_001_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_001_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_002",
+      "partition_id": "run_20261201_180021:quality_analysis_959db5da900b48f09549183918118d24:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "characters": 1833,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16282,
+      "execution_status": "STRICT_VALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "02179611922459655d4e9e2526b5e40e1d86b3911725499f1d126",
+      "latency_ms": 7402.603,
+      "token_usage": {
+        "completion_tokens": 1149,
+        "prompt_tokens": 17256,
+        "total_tokens": 18405
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "PASS",
+      "strict_validation_issues": [],
+      "raw_response_ref": "raw_responses/case_002_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_002_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_002_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_003",
+      "partition_id": "run_20261201_180029:quality_analysis_dad964e9cc854f24970bae290b16ef27:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_003_t001"
+      ],
+      "characters": 2227,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16381,
+      "execution_status": "STRICT_INVALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "0217961192324984b0fb6e7eebfcf680b12020cd778a6f7c03214",
+      "latency_ms": 8969.996,
+      "token_usage": {
+        "completion_tokens": 1805,
+        "prompt_tokens": 17385,
+        "total_tokens": 19190
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "FAIL",
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[0].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "INPUT.STRUCTURED_PARSER",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[4].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.PROPERTY_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        }
+      ],
+      "raw_response_ref": "raw_responses/case_003_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_003_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_003_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_004",
+      "partition_id": "run_20261201_180038:quality_analysis_827355515d0b4abeb6cad90337553cda:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_004_t001",
+        "case_004_t002",
+        "case_004_t003"
+      ],
+      "characters": 5731,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 17257,
+      "execution_status": "STRICT_VALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "02179611924144936c9f7178c1be0cbe06a3da7e7627df14294d8",
+      "latency_ms": 11627.886,
+      "token_usage": {
+        "completion_tokens": 2841,
+        "prompt_tokens": 18550,
+        "total_tokens": 21391
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "PASS",
+      "strict_validation_issues": [],
+      "raw_response_ref": "raw_responses/case_004_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_004_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_004_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_005",
+      "partition_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99:partition:0001",
+      "partition_index": 1,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t001"
+      ],
+      "characters": 2022,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16329,
+      "execution_status": "STRICT_INVALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "021796119253372db4d6a2f1750ad3bb73dfa989fdaac0585532e",
+      "latency_ms": 8139.259,
+      "token_usage": {
+        "completion_tokens": 1637,
+        "prompt_tokens": 17337,
+        "total_tokens": 18974
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "FAIL",
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[1].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.SENSITIVE_EXPOSURE",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.PROPERTY_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        }
+      ],
+      "raw_response_ref": "raw_responses/case_005_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_005_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_005_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_005",
+      "partition_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99:partition:0002",
+      "partition_index": 2,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t003"
+      ],
+      "characters": 1981,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16319,
+      "execution_status": "NOT_EXECUTED",
+      "provider_invoked": false,
+      "http_status": null,
+      "response_id": null,
+      "latency_ms": null,
+      "token_usage": null,
+      "json_parse_status": "NOT_APPLICABLE",
+      "strict_validation_status": "NOT_EXECUTED",
+      "strict_validation_issues": [],
+      "raw_response_ref": null,
+      "parsed_output_ref": null,
+      "logical_request_ref": "provider_requests/case_005_partition_0002.json",
+      "non_execution_reason": "Analyzer fail-fast after strict validation failed on partition 1; no Provider request, raw response, usage, or latency exists for this partition."
+    },
+    {
+      "case_id": "case_005",
+      "partition_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99:partition:0003",
+      "partition_index": 3,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t002"
+      ],
+      "characters": 2428,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16431,
+      "execution_status": "NOT_EXECUTED",
+      "provider_invoked": false,
+      "http_status": null,
+      "response_id": null,
+      "latency_ms": null,
+      "token_usage": null,
+      "json_parse_status": "NOT_APPLICABLE",
+      "strict_validation_status": "NOT_EXECUTED",
+      "strict_validation_issues": [],
+      "raw_response_ref": null,
+      "parsed_output_ref": null,
+      "logical_request_ref": "provider_requests/case_005_partition_0003.json",
+      "non_execution_reason": "Analyzer fail-fast after strict validation failed on partition 1; no Provider request, raw response, usage, or latency exists for this partition."
+    },
+    {
+      "case_id": "case_006",
+      "partition_id": "run_20261201_180059:quality_analysis_7b32d2073a8341c2a4274f86d153c400:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_006_t001"
+      ],
+      "characters": 2448,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16436,
+      "execution_status": "STRICT_INVALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "021796119261835f9ead4448922f8f0cebf0ae02d9ef39cbbeb85",
+      "latency_ms": 12205.218,
+      "token_usage": {
+        "completion_tokens": 2781,
+        "prompt_tokens": 17473,
+        "total_tokens": 20254
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "FAIL",
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].scope",
+          "reason": "scope is not allowed for this capability",
+          "capability_id": "BUSINESS.STATE_TRANSITION",
+          "actual_value": "REQUEST",
+          "allowed_values": [
+            "ENDPOINT",
+            "FLOW"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SCOPE"
+        }
+      ],
+      "raw_response_ref": "raw_responses/case_006_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_006_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_006_partition_0001.json",
+      "non_execution_reason": null
+    },
+    {
+      "case_id": "case_007",
+      "partition_id": "run_20261201_180111:quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_007_t001"
+      ],
+      "characters": 2177,
+      "token_preflight": "PASS",
+      "estimated_input_tokens": 16368,
+      "execution_status": "STRICT_VALID",
+      "provider_invoked": true,
+      "http_status": 200,
+      "response_id": "021796119274105ded15b18ef00df4e0e77cba3fd8c07b220f184",
+      "latency_ms": 8642.913,
+      "token_usage": {
+        "completion_tokens": 1691,
+        "prompt_tokens": 17369,
+        "total_tokens": 19060
+      },
+      "json_parse_status": "PASS",
+      "strict_validation_status": "PASS",
+      "strict_validation_issues": [],
+      "raw_response_ref": "raw_responses/case_007_partition_0001.json",
+      "parsed_output_ref": "parsed_outputs/case_007_partition_0001.json",
+      "logical_request_ref": "provider_requests/case_007_partition_0001.json",
+      "non_execution_reason": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "DETERMINISTIC_OFFLINE_PARSE_OF_RAW_MESSAGE_CONTENT",
+  "case_id": "case_007",
+  "partition_id": "run_20261201_180111:quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52:partition:0001",
+  "partition_index": 1,
+  "source_raw_response_ref": "raw_responses/case_007_partition_0001.json",
+  "source_raw_response_file_sha256": "7ae786a334bcffe10fcafbb090051576a6481d1bfbc529459c3cc14424d2fc03",
+  "source_raw_content_sha256": "93e19b76494549f7aff0aeeb47ad4c0ce076f0108ee8f122ad98e095f7fff77b",
+  "json_parse_status": "PASS",
+  "strict_validation_status": "PASS",
+  "committed_valid_analyzer_output": true,
+  "repair_or_semantic_modification": false,
+  "parsed_content_canonical_sha256": "04fcaa4472f163db9e138b8522c4f81b35b69920d66c350a811987a35f0cc8a7",
+  "parsed_content": {
+    "schema_version": "2.0.0",
+    "analysis_id": "quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52",
+    "traffic_context_id": "run_20261201_180111:quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52",
+    "registry_id": "pentest_question_capabilities",
+    "registry_version": "1.0.0",
+    "capability_activations": [
+      {
+        "activation_id": "act_4f13d43a_001",
+        "capability_id": "INPUT.QUERY_INTERPRETATION",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_007_t001"
+        ],
+        "confidence": "MEDIUM",
+        "reasoning_summary": "GET /api/user/search with user-controlled query parameter user_id and a JSON response echoing query, result_count, and results indicates backend retrieval/search semantics with user-controlled query input.",
+        "evidence_refs": [
+          {
+            "ref": "request:case_007_t001",
+            "role": "search request with user_id query input",
+            "excerpt_summary": "GET /api/user/search?user_id=getting-started&view=help",
+            "source": "REQUEST"
+          },
+          {
+            "ref": "response:case_007_t001",
+            "role": "JSON search result set",
+            "excerpt_summary": "200 JSON with query, result_count, results, took_ms",
+            "source": "RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "input_context",
+            "value_json": "{\"parameters\":[\"user_id\",\"view\"],\"input_locations\":[\"query\"],\"input_semantics\":{\"user_id\":\"search/query input\",\"view\":\"view selection\"}}"
+          },
+          {
+            "key": "processing_context",
+            "value_json": "{\"query_operations\":[\"search\"],\"retrieval_semantics\":\"backend search returning matching records\",\"backend_context\":\"UNKNOWN\"}"
+          },
+          {
+            "key": "response_context",
+            "value_json": "{\"behavioral_hints\":{\"result_count\":1,\"took_ms\":4},\"structure\":{\"query\":\"string\",\"result_count\":\"number\",\"results\":\"array\"}}"
+          }
+        ],
+        "spawned_capabilities": [],
+        "priority_hint": "MEDIUM",
+        "confidence_score": 0.6
+      },
+      {
+        "activation_id": "act_4f13d43a_002",
+        "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_007_t001"
+        ],
+        "confidence": "LOW",
+        "reasoning_summary": "Request references a user-identified object (user_id) and response returns an article record with article_id; ownership/authorization context is not observable and no identity is present, so object-reference-only relevance.",
+        "evidence_refs": [
+          {
+            "ref": "request:case_007_t001",
+            "role": "object reference in query parameter",
+            "excerpt_summary": "user_id=getting-started",
+            "source": "REQUEST"
+          },
+          {
+            "ref": "response:case_007_t001",
+            "role": "returned object record",
+            "excerpt_summary": "results[0] with article_id and title",
+            "source": "RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "object_context",
+            "value_json": "{\"type\":\"user/help article reference\",\"references\":[\"user_id=getting-started\",\"article_id=getting-started\"],\"ownership\":\"UNKNOWN\",\"tenant_context\":\"UNKNOWN\"}"
+          },
+          {
+            "key": "operation_context",
+            "value_json": "{\"access_mode\":\"READ\",\"action\":\"search\",\"target\":{\"user_id\":\"getting-started\"}}"
+          },
+          {
+            "key": "identity_context",
+            "value_json": "{\"identity_observed\":false,\"identity_refs\":[],\"role_context\":[]}"
+          }
+        ],
+        "spawned_capabilities": [],
+        "priority_hint": "MEDIUM",
+        "confidence_score": 0.35
+      },
+      {
+        "activation_id": "act_4f13d43a_003",
+        "capability_id": "API.SENSITIVE_EXPOSURE",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_007_t001"
+        ],
+        "confidence": "LOW",
+        "reasoning_summary": "Anonymous response returns internal timing metadata (took_ms) and result structure; sensitivity of exposed items is unclear (help article content), so exposure relevance is conditional.",
+        "evidence_refs": [
+          {
+            "ref": "response:case_007_t001",
+            "role": "JSON response body",
+            "excerpt_summary": "query, result_count, took_ms returned to unauthenticated caller",
+            "source": "RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "exposure_context",
+            "value_json": "{\"items\":[\"article_id\",\"title\",\"took_ms\",\"result_count\"],\"sensitivity\":{\"took_ms\":\"low\",\"article_data\":\"public-help-content-like\"},\"exposure_locations\":[\"response_body\"],\"exposure_type\":\"internal_timing_metadata\"}"
+          },
+          {
+            "key": "endpoint_context",
+            "value_json": "{\"path\":\"/api/user/search\",\"method\":\"GET\",\"operation_intent\":\"search\"}"
+          },
+          {
+            "key": "response_context",
+            "value_json": "{\"content_type\":\"application/json\",\"status\":200,\"structure\":{\"query\":\"string\",\"result_count\":\"number\",\"results\":\"array\",\"took_ms\":\"number\"}}"
+          }
+        ],
+        "spawned_capabilities": [],
+        "priority_hint": "LOW",
+        "confidence_score": 0.3
+      }
+    ],
+    "unmapped_clues": [
+      {
+        "schema_version": "2.0.0",
+        "clue_id": "clue_4f13d43a_001",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_007_t001"
+        ],
+        "clue_type": "path_semantics_mismatch",
+        "description": "Path /api/user/search suggests user-entity search, but the query values and returned object are help-article content; the path naming may not reflect actual behavior, which matters for interpreting the search endpoint surface.",
+        "observed_values": [
+          "/api/user/search",
+          "user_id=getting-started",
+          "article_id=getting-started"
+        ],
+        "evidence_refs": [
+          {
+            "ref": "request:case_007_t001",
+            "role": "path and query values",
+            "excerpt_summary": "GET /api/user/search?user_id=getting-started&view=help",
+            "source": "REQUEST"
+          },
+          {
+            "ref": "response:case_007_t001",
+            "role": "returned help article",
+            "excerpt_summary": "results[0] article_id getting-started, title Getting started",
+            "source": "RESPONSE"
+          }
+        ],
+        "related_capability_ids": [
+          "INPUT.QUERY_INTERPRETATION"
+        ],
+        "mapping_status": "PARTIAL",
+        "mapping_confidence": 0.4,
+        "recommended_action": "RETAIN_FOR_REVIEW",
+        "risk_hint": "UNKNOWN",
+        "review_notes": "Observation is interpretative; no vulnerability asserted."
+      }
+    ],
+    "analysis_summary": "Single unauthenticated GET search request on help.example.invalid returning JSON search results. Query-interpretation relevance is the clearest signal; object-authorization and sensitive-exposure relevance are weak/conditional since ownership context is absent and exposed content appears to be help-article data with minor timing metadata. No flow was supplied, so no FLOW-scoped activations."
+  },
+  "note": "This is the unmodified JSON value obtained by production parse_model_json from raw message.content. A failed strict-validation parse is evidence only, not a committed Analyzer Output or a repair."
+}

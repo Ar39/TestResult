@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "artifact_assembly_mode": "OFFLINE_DETERMINISTIC_PROJECTION",
+  "provider_calls_during_artifact_assembly": 0,
+  "production_artifacts_modified": false,
+  "dataset_modified": false,
+  "source_run_metadata": "run_metadata.json",
+  "source_metrics": "metrics.json",
+  "source_failures": "failures.json",
+  "source_report": "report.md",
+  "preflight_source": "../provider_7case_baseline_preflight_20261201T094959Z/preflight.json",
+  "schema_integrity_source": "../provider_7case_baseline_preflight_20261201T094959Z/schema_integrity.json",
+  "artifacts": {
+    "run_manifest": "run_manifest.json",
+    "preflight": "preflight.json",
+    "execution_summary": "execution_summary.json",
+    "provider_calls": "provider_calls.json",
+    "case_results": "case_results.json",
+    "partition_results": "partition_results.json",
+    "raw_responses": "raw_responses/",
+    "parsed_outputs": "parsed_outputs/",
+    "provider_requests": "provider_requests/",
+    "validation_results": "validation_results.json",
+    "quality_metrics": "quality_metrics.json",
+    "quality_report": "quality_report.md",
+    "cross_case_analysis": "cross_case_analysis.md",
+    "schema_integrity": "schema_integrity.json",
+    "artifact_integrity": "artifact_integrity.json"
+  },
+  "counts": {
+    "raw_response_files": 7,
+    "parsed_output_files": 7,
+    "logical_request_files": 9,
+    "executed_logical_requests": 7,
+    "not_executed_logical_requests": 2
+  },
+  "notes": [
+    "raw_responses contains byte-for-byte copies of the seven production raw artifacts; original production paths remain authoritative and unchanged.",
+    "parsed_outputs contains deterministic production JSON parses, including strict-invalid responses; these are not repaired or necessarily committed valid Analyzer Outputs.",
+    "provider_requests contains reconstructed logical bodies, not raw HTTP captures; Authorization is intentionally absent.",
+    "quality_metrics.json is a byte-for-byte copy of the existing production metrics.json; semantic metrics are provisional pending Ground Truth human review.",
+    "artifact_integrity.json is generated after Markdown reports and final offline verification so its file hashes cover the completed artifact set."
+  ]
+}

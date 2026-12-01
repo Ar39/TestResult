@@ -1,0 +1,83 @@
+{
+  "analysis_id": "quality_analysis_dad964e9cc854f24970bae290b16ef27",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 1,
+  "endpoint_count": 1,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_003_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 8980.498,
+  "token_usage": {
+    "completion_tokens": 1805,
+    "prompt_tokens": 17385,
+    "total_tokens": 19190
+  },
+  "provider_calls": [
+    {
+      "partition_id": "run_20261201_180029:quality_analysis_dad964e9cc854f24970bae290b16ef27:partition:0001",
+      "traffic_ids": [
+        "case_003_t001"
+      ],
+      "characters": 2227,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 16381
+      },
+      "latency_ms": 8969.996,
+      "response_id": "0217961192324984b0fb6e7eebfcf680b12020cd778a6f7c03214",
+      "token_usage": {
+        "completion_tokens": 1805,
+        "prompt_tokens": 17385,
+        "total_tokens": 19190
+      }
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "issues": [
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[0].evidence_refs[0].source",
+        "reason": "source is not allowed for this capability"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[2].evidence_refs[0].source",
+        "reason": "source is not allowed for this capability"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[4].evidence_refs[0].source",
+        "reason": "source is not allowed for this capability"
+      }
+    ]
+  },
+  "failure": {
+    "code": "semantic_validation_failed",
+    "detail": "3 validation issue(s)"
+  },
+  "status": "FAILED",
+  "output_artifact": null
+}

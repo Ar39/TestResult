@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_959db5da900b48f09549183918118d24",
+  "traffic_context_id": "run_20261201_180021:quality_analysis_959db5da900b48f09549183918118d24",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [
+    {
+      "activation_id": "act_001_health_status_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_002_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "A health-status endpoint returns a minimal JSON body ({\"status\":\"ok\"}) with no credentials required. The response carries no debug info, internal identifiers, configuration, or error detail, so sensitive-exposure semantics are not clearly supported; activation is conditional only because health endpoints can carry operational status meaning if richer output existed. Observed body is minimal and information-poor.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_002_t001",
+          "role": "unauthenticated GET to health endpoint",
+          "excerpt_summary": "GET https://status.example.invalid/api/health, anonymous, only Host and synthetic marker headers",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_002_t001",
+          "role": "minimal JSON status response",
+          "excerpt_summary": "200 OK, application/json, body {\"status\":\"ok\"} (15 bytes)",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "exposure_context": {
+          "items": [
+            "status field only"
+          ],
+          "sensitivity": "UNKNOWN",
+          "exposure_locations": [
+            "response body"
+          ],
+          "exposure_type": "UNKNOWN"
+        },
+        "endpoint_context": {
+          "path": "/api/health",
+          "method": "GET",
+          "operation_intent": "health/status check"
+        },
+        "response_context": {
+          "content_type": "application/json",
+          "status": 200,
+          "structure": {
+            "status": "ok"
+          }
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.2
+    },
+    {
+      "activation_id": "act_002_unauthenticated_boundary",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_002_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "The health endpoint is accessed without credentials (auth_context.authenticated=false, no cookies or Authorization header). Health/status checks are commonly intended to be publicly accessible and the returned resource is information-minimal, so this is likely a public read-only operation rather than a protected boundary. Recorded conditionally to note the anonymous access context with negative evidence downranked, not excluded.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_002_t001",
+          "role": "anonymous access to health endpoint",
+          "excerpt_summary": "GET /api/health with no auth headers or cookies",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_002_t001",
+          "role": "response returned without authentication challenge",
+          "excerpt_summary": "200 OK with minimal status JSON, no 401/403",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "endpoint_context": {
+          "path": "/api/health",
+          "method": "GET",
+          "endpoint_id": "endpoint_0001"
+        },
+        "operation_context": {
+          "intent": "health/status check",
+          "resource_type": "operational status record",
+          "sensitivity": "low"
+        },
+        "authentication_context": {
+          "credential_present": false,
+          "credential_types": [],
+          "identity_observed": false
+        },
+        "response_context": {
+          "status": 200,
+          "resource_returned": true
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.25
+    }
+  ],
+  "unmapped_clues": [],
+  "analysis_summary": "Single captured interaction: anonymous GET https://status.example.invalid/api/health returning 200 OK with a 15-byte JSON body {\"status\":\"ok\"}. The endpoint is a conventional health/status check with no request body, query parameters, credentials, or sensitive response content. Two capabilities are recorded only conditionally and at LOW confidence (API.SENSITIVE_EXPOSURE and AUTH.UNAUTHENTICATED_ACCESS), reflecting minimal evidence; no injection, object/function authorization, business-logic, file, or callback semantics are present. The provided flow_ref 'flow:unrelated_endpoint_0001' is not a supplied flow in this partition, so FLOW-scope analysis was not performed; endpoint grouping alone was not treated as a workflow. No unmapped clues identified."
+}

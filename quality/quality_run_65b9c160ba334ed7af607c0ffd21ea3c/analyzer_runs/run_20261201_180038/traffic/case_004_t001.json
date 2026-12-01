@@ -1,0 +1,70 @@
+{
+  "traffic_id": "case_004_t001",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "shop.example.invalid",
+    "port": 443,
+    "path": "/api/carts/cart-41",
+    "raw_target": "/api/carts/cart-41",
+    "query": {},
+    "headers": [
+      {
+        "name": "Host",
+        "value": "shop.example.invalid"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_004"
+      }
+    ],
+    "cookies": {},
+    "content_type": null,
+    "body": null
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": null,
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"cart_id\":\"cart-41\",\"owner\":\"user-42\",\"currency\":\"USD\",\"items\":[{\"sku\":\"sku-9\",\"quantity\":1}]}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 95,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "cart_id": "cart-41",
+        "owner": "user-42",
+        "currency": "USD",
+        "items": [
+          {
+            "sku": "sku-9",
+            "quantity": 1
+          }
+        ]
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": true,
+    "principal_ref": "synthetic-user-42",
+    "credential_ref": null,
+    "auth_types": [
+      "synthetic_session"
+    ]
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_4f13d43a_001",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_007_t001"
+    ],
+    "clue_type": "path_semantics_mismatch",
+    "description": "Path /api/user/search suggests user-entity search, but the query values and returned object are help-article content; the path naming may not reflect actual behavior, which matters for interpreting the search endpoint surface.",
+    "observed_values": [
+      "/api/user/search",
+      "user_id=getting-started",
+      "article_id=getting-started"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_007_t001",
+        "role": "path and query values",
+        "excerpt_summary": "GET /api/user/search?user_id=getting-started&view=help",
+        "source": "REQUEST"
+      },
+      {
+        "ref": "response:case_007_t001",
+        "role": "returned help article",
+        "excerpt_summary": "results[0] article_id getting-started, title Getting started",
+        "source": "RESPONSE"
+      }
+    ],
+    "related_capability_ids": [
+      "INPUT.QUERY_INTERPRETATION"
+    ],
+    "mapping_status": "PARTIAL",
+    "mapping_confidence": 0.4,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "UNKNOWN",
+    "review_notes": "Observation is interpretative; no vulnerability asserted."
+  }
+]

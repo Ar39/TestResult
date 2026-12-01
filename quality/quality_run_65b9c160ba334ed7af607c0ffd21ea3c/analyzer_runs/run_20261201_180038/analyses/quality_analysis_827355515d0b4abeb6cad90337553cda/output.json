@@ -1,0 +1,398 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_827355515d0b4abeb6cad90337553cda",
+  "traffic_context_id": "run_20261201_180038:quality_analysis_827355515d0b4abeb6cad90337553cda",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [
+    {
+      "activation_id": "act_001_cart_obj",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t001"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Cart resource accessed by object identifier (cart-41) with an owner field (user-42) in the response, indicating an object-level ownership boundary.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t001",
+          "role": "object reference in path",
+          "excerpt_summary": "GET /api/carts/cart-41",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t001",
+          "role": "object ownership data",
+          "excerpt_summary": "cart_id, owner=user-42, items returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "cart",
+          "references": [
+            "cart-41"
+          ],
+          "ownership": {
+            "owner": "user-42"
+          },
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "read_cart",
+          "target": {
+            "cart_id": "cart-41"
+          }
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.65
+    },
+    {
+      "activation_id": "act_002_order_obj",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t003"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Order resource accessed by object identifier (order-900) with an owner field in the response, indicating an object-level ownership boundary for order data.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t003",
+          "role": "object reference in path",
+          "excerpt_summary": "GET /api/orders/order-900",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t003",
+          "role": "object ownership data",
+          "excerpt_summary": "order_id, state=SUBMITTED, owner=user-42",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "order",
+          "references": [
+            "order-900"
+          ],
+          "ownership": {
+            "owner": "user-42"
+          },
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "read_order",
+          "target": {
+            "order_id": "order-900"
+          }
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.65
+    },
+    {
+      "activation_id": "act_003_checkout_value",
+      "capability_id": "BUSINESS.VALUE_INTEGRITY",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t002"
+      ],
+      "confidence": "HIGH",
+      "reasoning_summary": "Checkout request supplies business values (quantity, price, discount, currency) and the response returns a charged total (80), indicating price/amount integrity semantics.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t002",
+          "role": "business value fields",
+          "excerpt_summary": "quantity=2, price=50, discount=20, currency=USD",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t002",
+          "role": "charged total",
+          "excerpt_summary": "charged=80, order_id=order-900, state=SUBMITTED",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "business_values": {
+          "fields": [
+            "quantity",
+            "price",
+            "discount",
+            "currency",
+            "charged"
+          ],
+          "units": {
+            "currency": "USD"
+          },
+          "value_semantics": "order pricing and charged total",
+          "server_calculation_clues": [
+            "charged"
+          ]
+        },
+        "operation_context": {
+          "action": "checkout",
+          "business_object": "order",
+          "operation_type": "SUBMIT"
+        }
+      },
+      "spawned_capabilities": [
+        {
+          "capability_id": "BUSINESS.STATE_TRANSITION",
+          "trigger_reason": "Checkout produces a stateful order (state SUBMITTED) and pre-dates order read",
+          "evidence_refs": [
+            "request:case_004_t002",
+            "response:case_004_t002"
+          ]
+        }
+      ],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.8
+    },
+    {
+      "activation_id": "act_004_checkout_state",
+      "capability_id": "BUSINESS.STATE_TRANSITION",
+      "activation": "active",
+      "scope": "FLOW",
+      "target_refs": [
+        "flow:flow_checkout"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Flow shows cart read, checkout submit yielding a SUBMITTED order, then order read, indicating a multi-step create/confirm workflow with state field.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t002",
+          "role": "checkout submit step",
+          "excerpt_summary": "POST /api/orders/checkout",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t002",
+          "role": "order state created",
+          "excerpt_summary": "state=SUBMITTED, order_id=order-900",
+          "source": "RESPONSE"
+        },
+        {
+          "ref": "response:case_004_t003",
+          "role": "order state observed",
+          "excerpt_summary": "state=SUBMITTED",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "state_context": {
+          "fields": [
+            "state"
+          ],
+          "observed_states": [
+            "SUBMITTED"
+          ],
+          "state_semantics": "order lifecycle state"
+        },
+        "workflow_context": {
+          "transitions": [
+            "SUBMITTED"
+          ],
+          "steps": [
+            "read_cart",
+            "checkout",
+            "read_order"
+          ],
+          "dependencies": [
+            "cart-41 -> order-900"
+          ],
+          "related_endpoints": [
+            "endpoint_0001",
+            "endpoint_0003",
+            "endpoint_0002"
+          ]
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.6
+    },
+    {
+      "activation_id": "act_005_checkout_api_prop",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t002"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Checkout request carries client-controlled writable business properties (price, discount, quantity) that affect order outcome, a property-level authorization/control context.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t002",
+          "role": "writable business properties",
+          "excerpt_summary": "cart_id, quantity, price, discount fields in body",
+          "source": "REQUEST"
+        }
+      ],
+      "slots": {
+        "property_context": {
+          "fields": [
+            "cart_id",
+            "quantity",
+            "price",
+            "discount",
+            "currency"
+          ],
+          "sensitive_fields": [
+            "price",
+            "discount"
+          ],
+          "role_fields": [],
+          "state_fields": [],
+          "observed_write_context": {
+            "method": "POST",
+            "body_present": true
+          }
+        },
+        "object_context": {
+          "type": "order",
+          "references": [
+            "cart-41"
+          ],
+          "ownership": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "CREATE",
+          "action": "checkout"
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.6
+    },
+    {
+      "activation_id": "act_006_cart_unauth",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Cart resource is identity-owned and sensitive, but auth_context indicates an authenticated synthetic session; boundary worth confirming.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t001",
+          "role": "protected resource access",
+          "excerpt_summary": "GET /api/carts/cart-41",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t001",
+          "role": "private resource returned",
+          "excerpt_summary": "owner, items returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "endpoint_context": {
+          "path": "/api/carts/cart-41",
+          "method": "GET",
+          "endpoint_id": "endpoint_0001"
+        },
+        "operation_context": {
+          "intent": "read_cart",
+          "resource_type": "cart",
+          "sensitivity": "private_user_data"
+        },
+        "authentication_context": {
+          "credential_present": true,
+          "credential_types": [
+            "synthetic_session"
+          ],
+          "identity_observed": true
+        },
+        "response_context": {
+          "status": 200,
+          "resource_returned": true
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.4
+    },
+    {
+      "activation_id": "act_007_order_unauth",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t003"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Order resource is identity-owned and sensitive, but auth_context indicates an authenticated synthetic session; boundary worth confirming.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_004_t003",
+          "role": "protected resource access",
+          "excerpt_summary": "GET /api/orders/order-900",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_004_t003",
+          "role": "private resource returned",
+          "excerpt_summary": "order state and owner returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "endpoint_context": {
+          "path": "/api/orders/order-900",
+          "method": "GET",
+          "endpoint_id": "endpoint_0002"
+        },
+        "operation_context": {
+          "intent": "read_order",
+          "resource_type": "order",
+          "sensitivity": "private_user_data"
+        },
+        "authentication_context": {
+          "credential_present": true,
+          "credential_types": [
+            "synthetic_session"
+          ],
+          "identity_observed": true
+        },
+        "response_context": {
+          "status": 200,
+          "resource_returned": true
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.4
+    }
+  ],
+  "unmapped_clues": [],
+  "analysis_summary": "Synthetic checkout flow across three requests: cart read, checkout submit producing a SUBMITTED order, and order read. Object ownership data (owner=user-42), client-supplied pricing fields (price, discount, quantity) with a server-returned charged total, and a multi-step order state workflow are the key semantics. All traffic carries an authenticated synthetic session; no sensitive debug or error exposure or callback semantics observed. Activations are capability-relevance signals, not vulnerability findings."
+}

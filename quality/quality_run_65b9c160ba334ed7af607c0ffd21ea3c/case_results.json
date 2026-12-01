@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+  "semantic_metrics_label": "PROVISIONAL — GROUND TRUTH PENDING HUMAN REVIEW",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "case_001",
+      "analyzer_status": "SUCCEEDED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": true,
+      "quality_metric_exclusion_reason": null,
+      "analyzer_run_id": "run_20261201_180010",
+      "analysis_id": "quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180010/analyses/quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180010/analyses/quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 1,
+      "strict_invalid_partition_count": 0,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 10898.415,
+      "token_usage": {
+        "completion_tokens": 1859,
+        "prompt_tokens": 17367,
+        "total_tokens": 19226
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": null,
+      "strict_validation_issues": [],
+      "raw_response_refs": [
+        "raw_responses/case_001_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_001_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_001_partition_0001.json"
+      ],
+      "expected_activation_count": 1,
+      "actual_activation_count": 4,
+      "failure_categories": [
+        "EVIDENCE_VALIDATION_FAILURE",
+        "SEMANTIC_FALSE_POSITIVE",
+        "SEMANTIC_MISCLASSIFICATION"
+      ],
+      "mechanical_failure_count": 5,
+      "human_review_count": 3,
+      "not_verifiable_count": 1,
+      "review_queue_entry_count": 4,
+      "presence": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "tn": 12,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "expectation_accuracy": 0.0,
+      "fully_correct_expectation_count": 0,
+      "expected_expectation_count": 1,
+      "unexpected_activation_count": 3,
+      "evidence_integrity": 0.2,
+      "supported_evidence_unit_count": 1,
+      "evidence_unit_count": 5,
+      "missing_evidence_count": 2,
+      "unbound_evidence_count": 6,
+      "unsupported_activation_count": 4,
+      "evaluation_ref": "case_results/case_001/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "PASS",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_002",
+      "analyzer_status": "SUCCEEDED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": true,
+      "quality_metric_exclusion_reason": null,
+      "analyzer_run_id": "run_20261201_180021",
+      "analysis_id": "quality_analysis_959db5da900b48f09549183918118d24",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180021/analyses/quality_analysis_959db5da900b48f09549183918118d24/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180021/analyses/quality_analysis_959db5da900b48f09549183918118d24/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 1,
+      "strict_invalid_partition_count": 0,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 7408.95,
+      "token_usage": {
+        "completion_tokens": 1149,
+        "prompt_tokens": 17256,
+        "total_tokens": 18405
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": null,
+      "strict_validation_issues": [],
+      "raw_response_refs": [
+        "raw_responses/case_002_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_002_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_002_partition_0001.json"
+      ],
+      "expected_activation_count": 0,
+      "actual_activation_count": 2,
+      "failure_categories": [
+        "SEMANTIC_FALSE_POSITIVE"
+      ],
+      "mechanical_failure_count": 2,
+      "human_review_count": 2,
+      "not_verifiable_count": 1,
+      "review_queue_entry_count": 3,
+      "presence": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 14,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "expectation_accuracy": null,
+      "fully_correct_expectation_count": 0,
+      "expected_expectation_count": 0,
+      "unexpected_activation_count": 2,
+      "evidence_integrity": 0.0,
+      "supported_evidence_unit_count": 0,
+      "evidence_unit_count": 2,
+      "missing_evidence_count": 0,
+      "unbound_evidence_count": 4,
+      "unsupported_activation_count": 2,
+      "evaluation_ref": "case_results/case_002/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "PASS",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_003",
+      "analyzer_status": "FAILED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": false,
+      "quality_metric_exclusion_reason": "No committed contract-valid Analyzer Output; engineering/contract failure is excluded from model semantic metrics.",
+      "analyzer_run_id": "run_20261201_180029",
+      "analysis_id": "quality_analysis_dad964e9cc854f24970bae290b16ef27",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180029/analyses/quality_analysis_dad964e9cc854f24970bae290b16ef27/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180029/analyses/quality_analysis_dad964e9cc854f24970bae290b16ef27/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 0,
+      "strict_invalid_partition_count": 1,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 8980.498,
+      "token_usage": {
+        "completion_tokens": 1805,
+        "prompt_tokens": 17385,
+        "total_tokens": 19190
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": {
+        "code": "semantic_validation_failed",
+        "detail": "3 validation issue(s)"
+      },
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[0].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[4].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        }
+      ],
+      "raw_response_refs": [
+        "raw_responses/case_003_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_003_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_003_partition_0001.json"
+      ],
+      "expected_activation_count": 1,
+      "actual_activation_count": null,
+      "failure_categories": [
+        "CONTRACT_VALIDATION_FAILURE"
+      ],
+      "mechanical_failure_count": 1,
+      "human_review_count": 0,
+      "not_verifiable_count": 0,
+      "review_queue_entry_count": 0,
+      "presence": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "tn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "expectation_accuracy": null,
+      "fully_correct_expectation_count": null,
+      "expected_expectation_count": 0,
+      "unexpected_activation_count": 0,
+      "evidence_integrity": null,
+      "supported_evidence_unit_count": null,
+      "evidence_unit_count": null,
+      "missing_evidence_count": null,
+      "unbound_evidence_count": null,
+      "unsupported_activation_count": null,
+      "evaluation_ref": "case_results/case_003/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "FAIL",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_004",
+      "analyzer_status": "SUCCEEDED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": true,
+      "quality_metric_exclusion_reason": null,
+      "analyzer_run_id": "run_20261201_180038",
+      "analysis_id": "quality_analysis_827355515d0b4abeb6cad90337553cda",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180038/analyses/quality_analysis_827355515d0b4abeb6cad90337553cda/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180038/analyses/quality_analysis_827355515d0b4abeb6cad90337553cda/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 1,
+      "strict_invalid_partition_count": 0,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 11640.755,
+      "token_usage": {
+        "completion_tokens": 2841,
+        "prompt_tokens": 18550,
+        "total_tokens": 21391
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": null,
+      "strict_validation_issues": [],
+      "raw_response_refs": [
+        "raw_responses/case_004_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_004_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_004_partition_0001.json"
+      ],
+      "expected_activation_count": 4,
+      "actual_activation_count": 7,
+      "failure_categories": [
+        "EVIDENCE_VALIDATION_FAILURE",
+        "SEMANTIC_FALSE_POSITIVE"
+      ],
+      "mechanical_failure_count": 7,
+      "human_review_count": 2,
+      "not_verifiable_count": 1,
+      "review_queue_entry_count": 3,
+      "presence": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 11,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.7499999999999999
+      },
+      "expectation_accuracy": 0.0,
+      "fully_correct_expectation_count": 0,
+      "expected_expectation_count": 4,
+      "unexpected_activation_count": 3,
+      "evidence_integrity": 0.0,
+      "supported_evidence_unit_count": 0,
+      "evidence_unit_count": 7,
+      "missing_evidence_count": 5,
+      "unbound_evidence_count": 10,
+      "unsupported_activation_count": 7,
+      "evaluation_ref": "case_results/case_004/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "PASS",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_005",
+      "analyzer_status": "FAILED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": false,
+      "quality_metric_exclusion_reason": "No committed contract-valid Analyzer Output; engineering/contract failure is excluded from model semantic metrics.",
+      "analyzer_run_id": "run_20261201_180050",
+      "analysis_id": "quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180050/analyses/quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180050/analyses/quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99/context.json",
+      "prepared_partition_count": 3,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 0,
+      "strict_invalid_partition_count": 1,
+      "not_executed_partition_count": 2,
+      "analyzer_latency_ms": 8149.211,
+      "token_usage": {
+        "completion_tokens": 1637,
+        "prompt_tokens": 17337,
+        "total_tokens": 18974
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": {
+        "code": "semantic_validation_failed",
+        "detail": "4 validation issue(s)"
+      },
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[1].source",
+          "reason": "source is not allowed for this capability"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability"
+        }
+      ],
+      "raw_response_refs": [
+        "raw_responses/case_005_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_005_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_005_partition_0001.json",
+        "provider_requests/case_005_partition_0002.json",
+        "provider_requests/case_005_partition_0003.json"
+      ],
+      "expected_activation_count": 4,
+      "actual_activation_count": null,
+      "failure_categories": [
+        "CONTRACT_VALIDATION_FAILURE"
+      ],
+      "mechanical_failure_count": 1,
+      "human_review_count": 0,
+      "not_verifiable_count": 0,
+      "review_queue_entry_count": 0,
+      "presence": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "tn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "expectation_accuracy": null,
+      "fully_correct_expectation_count": null,
+      "expected_expectation_count": 0,
+      "unexpected_activation_count": 0,
+      "evidence_integrity": null,
+      "supported_evidence_unit_count": null,
+      "evidence_unit_count": null,
+      "missing_evidence_count": null,
+      "unbound_evidence_count": null,
+      "unsupported_activation_count": null,
+      "evaluation_ref": "case_results/case_005/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PARTIAL",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "FAIL",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_006",
+      "analyzer_status": "FAILED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": false,
+      "quality_metric_exclusion_reason": "No committed contract-valid Analyzer Output; engineering/contract failure is excluded from model semantic metrics.",
+      "analyzer_run_id": "run_20261201_180059",
+      "analysis_id": "quality_analysis_7b32d2073a8341c2a4274f86d153c400",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180059/analyses/quality_analysis_7b32d2073a8341c2a4274f86d153c400/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180059/analyses/quality_analysis_7b32d2073a8341c2a4274f86d153c400/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 0,
+      "strict_invalid_partition_count": 1,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 12216.025,
+      "token_usage": {
+        "completion_tokens": 2781,
+        "prompt_tokens": 17473,
+        "total_tokens": 20254
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": {
+        "code": "semantic_validation_failed",
+        "detail": "1 validation issue(s)"
+      },
+      "strict_validation_issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].scope",
+          "reason": "scope is not allowed for this capability"
+        }
+      ],
+      "raw_response_refs": [
+        "raw_responses/case_006_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_006_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_006_partition_0001.json"
+      ],
+      "expected_activation_count": 0,
+      "actual_activation_count": null,
+      "failure_categories": [
+        "CONTRACT_VALIDATION_FAILURE"
+      ],
+      "mechanical_failure_count": 1,
+      "human_review_count": 0,
+      "not_verifiable_count": 0,
+      "review_queue_entry_count": 0,
+      "presence": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "tn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "expectation_accuracy": null,
+      "fully_correct_expectation_count": null,
+      "expected_expectation_count": 0,
+      "unexpected_activation_count": 0,
+      "evidence_integrity": null,
+      "supported_evidence_unit_count": null,
+      "evidence_unit_count": null,
+      "missing_evidence_count": null,
+      "unbound_evidence_count": null,
+      "unsupported_activation_count": null,
+      "evaluation_ref": "case_results/case_006/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "FAIL",
+        "E_artifact_integrity": "PASS"
+      }
+    },
+    {
+      "case_id": "case_007",
+      "analyzer_status": "SUCCEEDED",
+      "evaluation_status": "FAIL",
+      "quality_metrics_included": true,
+      "quality_metric_exclusion_reason": null,
+      "analyzer_run_id": "run_20261201_180111",
+      "analysis_id": "quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52",
+      "analyzer_execution_ref": "analyzer_runs/run_20261201_180111/analyses/quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52/execution.json",
+      "context_ref": "analyzer_runs/run_20261201_180111/analyses/quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52/context.json",
+      "prepared_partition_count": 1,
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "strict_valid_partition_count": 1,
+      "strict_invalid_partition_count": 0,
+      "not_executed_partition_count": 0,
+      "analyzer_latency_ms": 8650.892,
+      "token_usage": {
+        "completion_tokens": 1691,
+        "prompt_tokens": 17369,
+        "total_tokens": 19060
+      },
+      "token_usage_reported": true,
+      "allow_retry": false,
+      "allow_provider_switch": false,
+      "failure": null,
+      "strict_validation_issues": [],
+      "raw_response_refs": [
+        "raw_responses/case_007_partition_0001.json"
+      ],
+      "parsed_output_refs": [
+        "parsed_outputs/case_007_partition_0001.json"
+      ],
+      "logical_request_refs": [
+        "provider_requests/case_007_partition_0001.json"
+      ],
+      "expected_activation_count": 1,
+      "actual_activation_count": 3,
+      "failure_categories": [
+        "EVIDENCE_VALIDATION_FAILURE",
+        "SEMANTIC_FALSE_POSITIVE"
+      ],
+      "mechanical_failure_count": 3,
+      "human_review_count": 3,
+      "not_verifiable_count": 1,
+      "review_queue_entry_count": 4,
+      "presence": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "tn": 13,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "expectation_accuracy": 0.0,
+      "fully_correct_expectation_count": 0,
+      "expected_expectation_count": 1,
+      "unexpected_activation_count": 2,
+      "evidence_integrity": 0.25,
+      "supported_evidence_unit_count": 1,
+      "evidence_unit_count": 4,
+      "missing_evidence_count": 2,
+      "unbound_evidence_count": 5,
+      "unsupported_activation_count": 3,
+      "evaluation_ref": "case_results/case_007/evaluation.json",
+      "gate_results": {
+        "A_provider_execution": "PASS",
+        "B_response_integrity": "PASS",
+        "C_frozen_schema_integrity": "PASS",
+        "D_semantic_contract": "PASS",
+        "E_artifact_integrity": "PASS"
+      }
+    }
+  ]
+}

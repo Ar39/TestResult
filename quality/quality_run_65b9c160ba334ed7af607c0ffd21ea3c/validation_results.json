@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "method": "Offline production parse_model_json and validate_analysis_output directly against persisted raw message.content and saved Context; no Provider constructed or called.",
+  "provider_calls_during_revalidation": 0,
+  "raw_response_count": 7,
+  "json_parse_pass_count": 7,
+  "strict_valid_count": 4,
+  "strict_failed_count": 3,
+  "original_issue_count": 8,
+  "original_issues_reproduced_exactly_count": 8,
+  "responses_with_original_validation_reproduced_exactly_count": 7,
+  "capability_allowed_source_issue_count": 7,
+  "capability_allowed_scope_issue_count": 1,
+  "successful_output_equality_count": 4,
+  "successful_unmapped_clues_equality_count": 4,
+  "unexecuted_partition_count": 2,
+  "raw_message_content_preserved": true,
+  "semantic_extraction_or_repair": false,
+  "transport_processing": "Production transport-slot restoration and optional-envelope null stripping only; no field completion or semantic value replacement.",
+  "result": "PASS",
+  "results": [
+    {
+      "case_id": "case_001",
+      "partition_id": "run_20261201_180010:quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_001_partition_0001.json",
+      "raw_response_file_sha256": "a9ff4f275cde8865b53031179a295bbd8cf602cc895090a1ed039655d904972f",
+      "raw_content_sha256": "82abd04940d57e4550e4b9d0dd92c54033ceb381198aa72eb918264e0966de5f",
+      "raw_content_characters": 7096,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_001_partition_0001.json",
+      "parsed_content_canonical_sha256": "bf9e6138bc97e8c763ed25defe75c182ce97914e34c3b1bb8535acf2847fd21b",
+      "strict_validation_valid": true,
+      "original_issues_reproduced_exactly": true,
+      "issues": [],
+      "committed_output_ref": "analyzer_runs/run_20261201_180010/analyses/quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e/output.json",
+      "committed_clues_ref": "analyzer_runs/run_20261201_180010/analyses/quality_analysis_9abf3e1e59eb46ec81f30e9206b6841e/unmapped_clues.json",
+      "revalidated_output_equals_saved_output": true,
+      "revalidated_clues_equal_saved_clues": true
+    },
+    {
+      "case_id": "case_002",
+      "partition_id": "run_20261201_180021:quality_analysis_959db5da900b48f09549183918118d24:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_002_partition_0001.json",
+      "raw_response_file_sha256": "47f2443c55951a6d9d3d4eafb6fed674e3981ca8f55280b0efb2c7b8f891751e",
+      "raw_content_sha256": "0ecb9daff70a298422b1fc91840746c083b5eabfcf2627023120333039baa1c6",
+      "raw_content_characters": 4368,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_002_partition_0001.json",
+      "parsed_content_canonical_sha256": "265110324f64194b266e86eee6b4de6cbe2c9e47dd34183bb6a34b14c04f6526",
+      "strict_validation_valid": true,
+      "original_issues_reproduced_exactly": true,
+      "issues": [],
+      "committed_output_ref": "analyzer_runs/run_20261201_180021/analyses/quality_analysis_959db5da900b48f09549183918118d24/output.json",
+      "committed_clues_ref": "analyzer_runs/run_20261201_180021/analyses/quality_analysis_959db5da900b48f09549183918118d24/unmapped_clues.json",
+      "revalidated_output_equals_saved_output": true,
+      "revalidated_clues_equal_saved_clues": true
+    },
+    {
+      "case_id": "case_003",
+      "partition_id": "run_20261201_180029:quality_analysis_dad964e9cc854f24970bae290b16ef27:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_003_partition_0001.json",
+      "raw_response_file_sha256": "fa03dbaf8f2153891144d6ef078edec4c049c0bf586a6acd74dc0b97bb468f95",
+      "raw_content_sha256": "96523afe6efb607af2ad113f09fcfdff4409242e4f13264705012e0c71942efd",
+      "raw_content_characters": 6806,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_003_partition_0001.json",
+      "parsed_content_canonical_sha256": "9aef7f964506b8997adf75ba1327ea96c32f398d85e3fecbdc737a09b1aa433c",
+      "strict_validation_valid": false,
+      "original_issues_reproduced_exactly": true,
+      "issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[0].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "INPUT.STRUCTURED_PARSER",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[4].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.PROPERTY_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        }
+      ],
+      "committed_output_ref": null,
+      "committed_clues_ref": null,
+      "revalidated_output_equals_saved_output": null,
+      "revalidated_clues_equal_saved_clues": null
+    },
+    {
+      "case_id": "case_004",
+      "partition_id": "run_20261201_180038:quality_analysis_827355515d0b4abeb6cad90337553cda:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_004_partition_0001.json",
+      "raw_response_file_sha256": "3d2b0443ff611347c9d423494da2e5818eb49fef876cc8046476c4bb001357f4",
+      "raw_content_sha256": "74087f11eda6e28fe8e2fd67a4e58fb5f26293b7b9d3a947bac5464beb51d8cf",
+      "raw_content_characters": 9703,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_004_partition_0001.json",
+      "parsed_content_canonical_sha256": "ceba85650e5405ebb3c699a1a8db89472da10b237927231cda462f0c98723496",
+      "strict_validation_valid": true,
+      "original_issues_reproduced_exactly": true,
+      "issues": [],
+      "committed_output_ref": "analyzer_runs/run_20261201_180038/analyses/quality_analysis_827355515d0b4abeb6cad90337553cda/output.json",
+      "committed_clues_ref": "analyzer_runs/run_20261201_180038/analyses/quality_analysis_827355515d0b4abeb6cad90337553cda/unmapped_clues.json",
+      "revalidated_output_equals_saved_output": true,
+      "revalidated_clues_equal_saved_clues": true
+    },
+    {
+      "case_id": "case_005",
+      "partition_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_005_partition_0001.json",
+      "raw_response_file_sha256": "efeb170bf51cc29e240e063d78d328fd4cc367f46dd8bbdff280a5dbfde0b986",
+      "raw_content_sha256": "a9135549fdaeb47b5381ba37d214e695e4b14a5def8fd2885b901b97ecc43605",
+      "raw_content_characters": 6288,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_005_partition_0001.json",
+      "parsed_content_canonical_sha256": "87a15eb31434d97171a4bc95974843125293842859b160304e848c00f06dc8e5",
+      "strict_validation_valid": false,
+      "original_issues_reproduced_exactly": true,
+      "issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[1].evidence_refs[1].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST",
+            "SESSION_CONTEXT"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[2].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.SENSITIVE_EXPOSURE",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        },
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].evidence_refs[0].source",
+          "reason": "source is not allowed for this capability",
+          "capability_id": "API.PROPERTY_AUTHORIZATION",
+          "actual_value": "REQUEST_RESPONSE",
+          "allowed_values": [
+            "REQUEST",
+            "RESPONSE",
+            "RELATED_REQUEST"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SOURCE"
+        }
+      ],
+      "committed_output_ref": null,
+      "committed_clues_ref": null,
+      "revalidated_output_equals_saved_output": null,
+      "revalidated_clues_equal_saved_clues": null
+    },
+    {
+      "case_id": "case_006",
+      "partition_id": "run_20261201_180059:quality_analysis_7b32d2073a8341c2a4274f86d153c400:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_006_partition_0001.json",
+      "raw_response_file_sha256": "3f24fa04271d777e6265db0f86675ed84792fcfcf15c43a38a2e8c00002da093",
+      "raw_content_sha256": "19d5e598c4dbbcf850775d7601f046107bfef2cab65628c52881b3dadb83aa11",
+      "raw_content_characters": 9882,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_006_partition_0001.json",
+      "parsed_content_canonical_sha256": "fd7983cca0d779739686bb935b2fbf835f61be7b62609b1329036cbf44c166c5",
+      "strict_validation_valid": false,
+      "original_issues_reproduced_exactly": true,
+      "issues": [
+        {
+          "path": "llm-response.json",
+          "location": "$.capability_activations[3].scope",
+          "reason": "scope is not allowed for this capability",
+          "capability_id": "BUSINESS.STATE_TRANSITION",
+          "actual_value": "REQUEST",
+          "allowed_values": [
+            "ENDPOINT",
+            "FLOW"
+          ],
+          "issue_class": "CAPABILITY_ALLOWED_SCOPE"
+        }
+      ],
+      "committed_output_ref": null,
+      "committed_clues_ref": null,
+      "revalidated_output_equals_saved_output": null,
+      "revalidated_clues_equal_saved_clues": null
+    },
+    {
+      "case_id": "case_007",
+      "partition_id": "run_20261201_180111:quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52:partition:0001",
+      "partition_index": 1,
+      "raw_response_ref": "raw_responses/case_007_partition_0001.json",
+      "raw_response_file_sha256": "7ae786a334bcffe10fcafbb090051576a6481d1bfbc529459c3cc14424d2fc03",
+      "raw_content_sha256": "93e19b76494549f7aff0aeeb47ad4c0ce076f0108ee8f122ad98e095f7fff77b",
+      "raw_content_characters": 5960,
+      "json_parse_status": "PASS",
+      "parsed_output_ref": "parsed_outputs/case_007_partition_0001.json",
+      "parsed_content_canonical_sha256": "04fcaa4472f163db9e138b8522c4f81b35b69920d66c350a811987a35f0cc8a7",
+      "strict_validation_valid": true,
+      "original_issues_reproduced_exactly": true,
+      "issues": [],
+      "committed_output_ref": "analyzer_runs/run_20261201_180111/analyses/quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52/output.json",
+      "committed_clues_ref": "analyzer_runs/run_20261201_180111/analyses/quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52/unmapped_clues.json",
+      "revalidated_output_equals_saved_output": true,
+      "revalidated_clues_equal_saved_clues": true
+    }
+  ]
+}

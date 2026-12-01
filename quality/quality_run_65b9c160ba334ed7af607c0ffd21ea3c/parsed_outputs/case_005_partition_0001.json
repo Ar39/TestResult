@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "DETERMINISTIC_OFFLINE_PARSE_OF_RAW_MESSAGE_CONTENT",
+  "case_id": "case_005",
+  "partition_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99:partition:0001",
+  "partition_index": 1,
+  "source_raw_response_ref": "raw_responses/case_005_partition_0001.json",
+  "source_raw_response_file_sha256": "efeb170bf51cc29e240e063d78d328fd4cc367f46dd8bbdff280a5dbfde0b986",
+  "source_raw_content_sha256": "a9135549fdaeb47b5381ba37d214e695e4b14a5def8fd2885b901b97ecc43605",
+  "json_parse_status": "PASS",
+  "strict_validation_status": "FAIL",
+  "committed_valid_analyzer_output": false,
+  "repair_or_semantic_modification": false,
+  "parsed_content_canonical_sha256": "87a15eb31434d97171a4bc95974843125293842859b160304e848c00f06dc8e5",
+  "parsed_content": {
+    "schema_version": "2.0.0",
+    "analysis_id": "quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99",
+    "traffic_context_id": "run_20261201_180050:quality_analysis_2e5e7dfa0e2e420cb24ed8502863fb99",
+    "registry_id": "pentest_question_capabilities",
+    "registry_version": "1.0.0",
+    "capability_activations": [
+      {
+        "activation_id": "act_2e5e7dfa_0001",
+        "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_005_t001"
+        ],
+        "confidence": "MEDIUM",
+        "reasoning_summary": "GET /api/orders/2001 returns an order document containing owner and state, indicating a private business resource whose authentication boundary warrants assessment; session context indicates an authenticated synthetic principal, so protection is likely present but not proven by the response.",
+        "evidence_refs": [
+          {
+            "ref": "request:case_005_t001",
+            "role": "request_target",
+            "excerpt_summary": "GET /api/orders/2001 on orders host",
+            "source": "REQUEST_RESPONSE"
+          },
+          {
+            "ref": "response:case_005_t001",
+            "role": "resource_returned",
+            "excerpt_summary": "200 application/json order object with order_id, owner, state",
+            "source": "REQUEST_RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "endpoint_context",
+            "value_json": "{\"path\":\"/api/orders/2001\",\"method\":\"GET\",\"endpoint_id\":\"endpoint_0001\"}"
+          },
+          {
+            "key": "operation_context",
+            "value_json": "{\"intent\":\"read order detail\",\"resource_type\":\"order\",\"sensitivity\":\"business/private\"}"
+          },
+          {
+            "key": "authentication_context",
+            "value_json": "{\"credential_present\":\"UNKNOWN\",\"credential_types\":[\"synthetic_session\"],\"identity_observed\":true}"
+          },
+          {
+            "key": "response_context",
+            "value_json": "{\"status\":200,\"resource_returned\":true}"
+          }
+        ],
+        "spawned_capabilities": [
+          {
+            "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+            "trigger_reason": "Order object with owner reference returned; object-level ownership boundary identified.",
+            "evidence_refs": [
+              "request:case_005_t001",
+              "response:case_005_t001"
+            ]
+          }
+        ],
+        "priority_hint": "HIGH",
+        "confidence_score": 0.6
+      },
+      {
+        "activation_id": "act_2e5e7dfa_0002",
+        "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_005_t001"
+        ],
+        "confidence": "HIGH",
+        "reasoning_summary": "Request path identifies order object 2001 and the response exposes an owner field (user-42), establishing a concrete object reference and ownership context suitable for authorization boundary assessment.",
+        "evidence_refs": [
+          {
+            "ref": "request:case_005_t001",
+            "role": "object_reference",
+            "excerpt_summary": "Path /api/orders/2001 selects order object 2001",
+            "source": "REQUEST_RESPONSE"
+          },
+          {
+            "ref": "response:case_005_t001",
+            "role": "ownership_context",
+            "excerpt_summary": "Response lists owner user-42 for order 2001",
+            "source": "REQUEST_RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "object_context",
+            "value_json": "{\"type\":\"order\",\"references\":[\"2001\"],\"ownership\":{\"owner\":\"user-42\"},\"tenant_context\":\"UNKNOWN\"}"
+          },
+          {
+            "key": "operation_context",
+            "value_json": "{\"access_mode\":\"READ\",\"action\":\"read order detail\",\"target\":{\"type\":\"order\",\"reference\":\"2001\"}}"
+          },
+          {
+            "key": "identity_context",
+            "value_json": "{\"identity_observed\":true,\"identity_refs\":[\"synthetic-user-42\"],\"role_context\":[]}"
+          }
+        ],
+        "spawned_capabilities": [
+          {
+            "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+            "trigger_reason": "Object access exists; function/role boundary for order retrieval is unproven.",
+            "evidence_refs": [
+              "request:case_005_t001",
+              "response:case_005_t001"
+            ]
+          }
+        ],
+        "priority_hint": "HIGH",
+        "confidence_score": 0.8
+      },
+      {
+        "activation_id": "act_2e5e7dfa_0003",
+        "capability_id": "API.SENSITIVE_EXPOSURE",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_005_t001"
+        ],
+        "confidence": "MEDIUM",
+        "reasoning_summary": "Response returns JSON with internal identifiers (order_id, owner identifier user-42, internal state field); sensitivity of exposure is unclear because only a minimal order detail document is observed.",
+        "evidence_refs": [
+          {
+            "ref": "response:case_005_t001",
+            "role": "response_body",
+            "excerpt_summary": "JSON body with order_id 2001, owner user-42, state OPEN",
+            "source": "REQUEST_RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "exposure_context",
+            "value_json": "{\"items\":[\"order_id\",\"owner\",\"state\"],\"sensitivity\":\"UNKNOWN\",\"exposure_locations\":[\"response_body\"],\"exposure_type\":\"internal_identifiers\"}"
+          },
+          {
+            "key": "endpoint_context",
+            "value_json": "{\"path\":\"/api/orders/{p0}\",\"method\":\"GET\",\"operation_intent\":\"order detail retrieval\"}"
+          },
+          {
+            "key": "response_context",
+            "value_json": "{\"content_type\":\"application/json\",\"status\":200,\"structure\":{\"order_id\":\"string\",\"owner\":\"string\",\"state\":\"string\",\"note\":\"string\"}}"
+          }
+        ],
+        "spawned_capabilities": [],
+        "priority_hint": "MEDIUM",
+        "confidence_score": 0.5
+      },
+      {
+        "activation_id": "act_2e5e7dfa_0004",
+        "capability_id": "API.PROPERTY_AUTHORIZATION",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_005_t001"
+        ],
+        "confidence": "MEDIUM",
+        "reasoning_summary": "Response exposes ownership (owner) and state properties of the order object, which are attribute-level authorization and business-control relevant, but this is a read-only response with no observed write context.",
+        "evidence_refs": [
+          {
+            "ref": "response:case_005_t001",
+            "role": "property_observation",
+            "excerpt_summary": "owner and state properties in order JSON",
+            "source": "REQUEST_RESPONSE"
+          }
+        ],
+        "slots": [
+          {
+            "key": "property_context",
+            "value_json": "{\"fields\":[\"order_id\",\"owner\",\"state\",\"note\"],\"sensitive_fields\":[\"owner\"],\"role_fields\":[],\"state_fields\":[\"state\"],\"observed_write_context\":\"UNKNOWN\"}"
+          },
+          {
+            "key": "object_context",
+            "value_json": "{\"type\":\"order\",\"references\":[\"2001\"],\"ownership\":{\"owner\":\"user-42\"}}"
+          },
+          {
+            "key": "operation_context",
+            "value_json": "{\"access_mode\":\"READ\",\"action\":\"read order detail\"}"
+          }
+        ],
+        "spawned_capabilities": [],
+        "priority_hint": "MEDIUM",
+        "confidence_score": 0.55
+      }
+    ],
+    "unmapped_clues": [],
+    "analysis_summary": "Single normalized interaction: authenticated GET of order object 2001 returning a JSON order document with owner user-42 and state OPEN. Capabilities activated relate to object-level authorization (object reference plus ownership context), conditional function-level/unauthenticated boundary and sensitive exposure/property authorization cues. No flow is established in this partition beyond an unrelated endpoint flow reference not usable as a workflow, so no FLOW-scope activations were made."
+  },
+  "note": "This is the unmodified JSON value obtained by production parse_model_json from raw message.content. A failed strict-validation parse is evidence only, not a committed Analyzer Output or a repair."
+}

@@ -1,0 +1,67 @@
+{
+  "analysis_id": "quality_analysis_827355515d0b4abeb6cad90337553cda",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 3,
+  "endpoint_count": 3,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 3,
+    "prepared_traffic_count": 3,
+    "covered_traffic_count": 3,
+    "covered_traffic_ids": [
+      "case_004_t001",
+      "case_004_t002",
+      "case_004_t003"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 3,
+    "flow_count": 1,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 11640.755,
+  "token_usage": {
+    "completion_tokens": 2841,
+    "prompt_tokens": 18550,
+    "total_tokens": 21391
+  },
+  "provider_calls": [
+    {
+      "partition_id": "run_20261201_180038:quality_analysis_827355515d0b4abeb6cad90337553cda:partition:0001",
+      "traffic_ids": [
+        "case_004_t001",
+        "case_004_t002",
+        "case_004_t003"
+      ],
+      "characters": 5731,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17257
+      },
+      "latency_ms": 11627.886,
+      "response_id": "02179611924144936c9f7178c1be0cbe06a3da7e7627df14294d8",
+      "token_usage": {
+        "completion_tokens": 2841,
+        "prompt_tokens": 18550,
+        "total_tokens": 21391
+      }
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": []
+  },
+  "status": "SUCCEEDED",
+  "output_artifact": "/Users/leefz/Downloads/decisionPentest/runs/quality/quality_run_65b9c160ba334ed7af607c0ffd21ea3c/analyzer_runs/run_20261201_180038/analyses/quality_analysis_827355515d0b4abeb6cad90337553cda/output.json"
+}

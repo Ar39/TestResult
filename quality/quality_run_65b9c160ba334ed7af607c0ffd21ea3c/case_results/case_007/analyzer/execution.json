@@ -1,0 +1,63 @@
+{
+  "analysis_id": "quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 1,
+  "endpoint_count": 1,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_007_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 8650.892,
+  "token_usage": {
+    "completion_tokens": 1691,
+    "prompt_tokens": 17369,
+    "total_tokens": 19060
+  },
+  "provider_calls": [
+    {
+      "partition_id": "run_20261201_180111:quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52:partition:0001",
+      "traffic_ids": [
+        "case_007_t001"
+      ],
+      "characters": 2177,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 16368
+      },
+      "latency_ms": 8642.913,
+      "response_id": "021796119274105ded15b18ef00df4e0e77cba3fd8c07b220f184",
+      "token_usage": {
+        "completion_tokens": 1691,
+        "prompt_tokens": 17369,
+        "total_tokens": 19060
+      }
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": []
+  },
+  "status": "SUCCEEDED",
+  "output_artifact": "/Users/leefz/Downloads/decisionPentest/runs/quality/quality_run_65b9c160ba334ed7af607c0ffd21ea3c/analyzer_runs/run_20261201_180111/analyses/quality_analysis_4f13d43ad7354ce5b07aa6022a67bf52/output.json"
+}

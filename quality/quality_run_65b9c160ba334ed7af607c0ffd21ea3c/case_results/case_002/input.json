@@ -1,0 +1,18 @@
+{
+  "quality_run_id": "quality_run_65b9c160ba334ed7af607c0ffd21ea3c",
+  "case_id": "case_002",
+  "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+  "dataset_version": "1.0.0",
+  "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+  "analyzer_run_id": "run_20261201_180021",
+  "analysis_id": "quality_analysis_959db5da900b48f09549183918118d24",
+  "traffic_ids": [
+    "case_002_t001"
+  ],
+  "run_config": {
+    "flows": {},
+    "max_characters": 200000
+  },
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash"
+}
