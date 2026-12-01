@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "preflight_id": "provider_7case_baseline_preflight_20261201T084243Z",
+  "timestamp_utc": "2026-12-01T08:42:43Z",
+  "status": "BLOCKED",
+  "quality_run_id": null,
+  "baseline_execution_started": false,
+  "network_calls_performed": 0,
+  "provider_call_count": 0,
+  "provider_attempt_count": 0,
+  "retry_count": 0,
+  "previous_artifacts_reused": false,
+  "previous_artifacts_modified": false,
+  "commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "expected_commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "tracked_working_tree_clean": true,
+  "provider": {
+    "provider_class": "OpenAICompatibleProvider",
+    "provider": "openai-compatible",
+    "model": "s-deepseek-v4.1-flash",
+    "api_key_configured": true,
+    "endpoint_host": "lab.iwhalecloud.com",
+    "endpoint_path": "/gpt-proxy/v1/chat/completions",
+    "semantic_timeout_configured_value": 10000.0,
+    "semantic_max_context_chars": 200000,
+    "semantic_context_window_tokens": 200000,
+    "semantic_output_reserve_tokens": 8192,
+    "semantic_safety_reserve_tokens": 1024,
+    "semantic_request_overhead_tokens": 512,
+    "available_input_tokens": 190272,
+    "state_root": "/Users/leefz/Downloads/decisionPentest/runs"
+  },
+  "dataset": {
+    "path": "tests/semantic_quality/dataset",
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+    "case_count": 7,
+    "case_order": ["case_001", "case_002", "case_003", "case_004", "case_005", "case_006", "case_007"],
+    "validation_result": "PASS",
+    "modified": false
+  },
+  "call_policy_verification": {
+    "required_policy": "exactly one real Provider invocation per case",
+    "expected_cases": 7,
+    "expected_total_calls_under_required_policy": 7,
+    "actual_calls_required_by_unchanged_runner": 9,
+    "exactly_one_call_per_case_satisfied": false,
+    "blocking_case_ids": ["case_005"],
+    "cases": [
+      {
+        "case_id": "case_001",
+        "traffic_count": 1,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_001_t001"], "characters": 1988}],
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_002",
+        "traffic_count": 1,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_002_t001"], "characters": 1749}],
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_003",
+        "traffic_count": 1,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_003_t001"], "characters": 2143}],
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_004",
+        "traffic_count": 3,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_004_t001", "case_004_t002", "case_004_t003"], "characters": 5647}],
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_005",
+        "traffic_count": 3,
+        "max_characters": 2800,
+        "partition_count": 3,
+        "required_provider_calls": 3,
+        "partitions": [
+          {"index": 1, "traffic_ids": ["case_005_t001"], "characters": 1938},
+          {"index": 2, "traffic_ids": ["case_005_t003"], "characters": 1897},
+          {"index": 3, "traffic_ids": ["case_005_t002"], "characters": 2344}
+        ],
+        "ground_truth_minimum_partition_count": 2,
+        "ground_truth_note": "The character budget is intentionally reduced to force multiple partitions.",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_006",
+        "traffic_count": 1,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_006_t001"], "characters": 2364}],
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "case_id": "case_007",
+        "traffic_count": 1,
+        "max_characters": 200000,
+        "partition_count": 1,
+        "required_provider_calls": 1,
+        "partitions": [{"index": 1, "traffic_ids": ["case_007_t001"], "characters": 2093}],
+        "status": "NOT_EXECUTED"
+      }
+    ]
+  },
+  "blocking_issue": {
+    "code": "provider_call_policy_conflicts_with_frozen_partitioning",
+    "detail": "The frozen case_005 run_config requires three production Context partitions and therefore three real Provider calls. The unchanged seven-case pipeline requires nine successful-path calls, which violates the explicit one-call-per-case policy. Satisfying one call per case would require changing frozen dataset or execution behavior.",
+    "quality_run_created": false,
+    "provider_invoked": false
+  },
+  "timeout_investigation": {
+    "configured_value": 10000.0,
+    "previous_description_as_milliseconds": "10000 ms",
+    "actual_httpx_unit": "seconds",
+    "httpx_connect_timeout_seconds": 10000.0,
+    "httpx_read_timeout_seconds": 10000.0,
+    "httpx_write_timeout_seconds": 10000.0,
+    "httpx_pool_timeout_seconds": 10000.0,
+    "previous_provider_latency_seconds": 13.182687,
+    "finding": "The previous approximately 13.18 second request is consistent with the configured transport timeout. HTTPX interprets 10000.0 as seconds, not milliseconds; this is not evidence of a 10 second wall-clock timeout being exceeded or of telemetry inconsistency.",
+    "configuration_changed": false,
+    "code_changed": false
+  },
+  "gate_results": {
+    "A_provider_execution": "NOT_EVALUATED",
+    "B_response_integrity": "NOT_EVALUATED",
+    "C_frozen_schema_integrity": "PASS",
+    "D_semantic_contract": "NOT_EVALUATED",
+    "E_artifact_integrity": "NOT_EVALUATED"
+  },
+  "aggregate_metrics": {
+    "capability_precision": null,
+    "capability_recall": null,
+    "capability_f1": null,
+    "expectation_accuracy": null,
+    "evidence_integrity": null,
+    "contract_failure_count": null,
+    "provider_failure_count": null,
+    "reason": "No baseline execution occurred; metrics are not fabricated from previous runs."
+  },
+  "recommended_resolution": {
+    "option_1": "Authorize the existing frozen pipeline with one Provider call per partition and zero retries: nine successful-path calls total, including three for case_005.",
+    "option_2": "Retain exactly one call per case only through a separately authorized change to dataset or execution behavior, with a new baseline SHA and integrity review. This is outside the current frozen evaluation phase.",
+    "phase_2f": "Do not start Phase 2F until the call-policy conflict is resolved and a real seven-case baseline completes."
+  }
+}
