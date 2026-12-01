@@ -1,0 +1,44 @@
+{
+  "quality_run_id": "quality_run_b3815f47896e41f2b685ec2b21293e95",
+  "case_id": "case_002",
+  "status": "FAILED",
+  "source": "semantic_analyzer",
+  "start_time": "2026-11-30T07:38:47.050Z",
+  "end_time": "2026-11-30T07:38:47.248Z",
+  "analyzer_run_id": "run_20261130_153847",
+  "analysis_id": "quality_analysis_aee9ece4ff7c46459271fc111a9b958e",
+  "analyzer_execution_ref": "analyzer_runs/run_20261130_153847/analyses/quality_analysis_aee9ece4ff7c46459271fc111a9b958e/execution.json",
+  "analyzer_artifacts_ref": "case_results/case_002/analyzer",
+  "raw_response_refs": [],
+  "latency_ms": 98.675,
+  "provider_calls": [
+    {
+      "partition_id": "run_20261130_153847:quality_analysis_aee9ece4ff7c46459271fc111a9b958e:partition:0001",
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "characters": 1833,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 14730
+      },
+      "latency_ms": 96.534
+    }
+  ],
+  "provider_attempt_count": 1,
+  "provider_call_count": 1,
+  "token_usage": {},
+  "token_usage_reported": false,
+  "failure": {
+    "code": "llm_http_404",
+    "detail": "response bytes=22"
+  },
+  "allow_retry": false,
+  "allow_provider_switch": false
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "case_id": "case_001",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_001:failure:001"
+  },
+  {
+    "case_id": "case_002",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_002:failure:001"
+  },
+  {
+    "case_id": "case_003",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_003:failure:001"
+  },
+  {
+    "case_id": "case_004",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_004:failure:001"
+  },
+  {
+    "case_id": "case_005",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_005:failure:001"
+  },
+  {
+    "case_id": "case_006",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_006:failure:001"
+  },
+  {
+    "case_id": "case_007",
+    "category": "CONTEXT_BUDGET_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: llm_context_window_exceeded",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_007:failure:001"
+  }
+]

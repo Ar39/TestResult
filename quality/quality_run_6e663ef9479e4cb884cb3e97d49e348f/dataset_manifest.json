@@ -1,0 +1,33 @@
+{
+  "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+  "dataset_version": "1.0.0",
+  "created_on": "2026-11-27",
+  "status": "CANDIDATE_PENDING_HUMAN_REVIEW",
+  "description": "Small independently labeled synthetic dataset for Semantic Analyzer evaluator development and offline integrity validation.",
+  "provenance": {
+    "traffic_type": "SYNTHETIC_TRAFFIC",
+    "ground_truth_origin": "INDEPENDENTLY_AUTHORED_FIXTURE_LABELS",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "real_credentials": false,
+    "analyzer_output_used_for_labels": false
+  },
+  "case_count": 7,
+  "traffic_record_count": 11,
+  "real_traffic_case_count": 0,
+  "category_coverage": ["A", "B", "C", "D", "E", "F", "G"],
+  "cases": [
+    {"case_id": "case_001", "path": "cases/case_001", "categories": ["A"], "traffic_count": 1},
+    {"case_id": "case_002", "path": "cases/case_002", "categories": ["B"], "traffic_count": 1},
+    {"case_id": "case_003", "path": "cases/case_003", "categories": ["C"], "traffic_count": 1},
+    {"case_id": "case_004", "path": "cases/case_004", "categories": ["D"], "traffic_count": 3},
+    {"case_id": "case_005", "path": "cases/case_005", "categories": ["E"], "traffic_count": 3},
+    {"case_id": "case_006", "path": "cases/case_006", "categories": ["F"], "traffic_count": 1},
+    {"case_id": "case_007", "path": "cases/case_007", "categories": ["G"], "traffic_count": 1}
+  ],
+  "limitations": [
+    "Ground Truth labels are independently authored fixture labels and have not yet received human review.",
+    "The dataset is intentionally small and is not statistically representative of real traffic.",
+    "No real Provider result, semantic quality score, or release-gate decision is included.",
+    "The dataset is not a replacement for real-traffic evaluation or downstream consumer validation."
+  ]
+}

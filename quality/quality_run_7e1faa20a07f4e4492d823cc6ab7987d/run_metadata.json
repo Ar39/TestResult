@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_7e1faa20a07f4e4492d823cc6ab7987d",
+  "harness_status": "COMPLETED",
+  "start_time": "2026-11-30T08:59:22.619Z",
+  "end_time": "2026-11-30T08:59:30.992Z",
+  "duration_ms": 8351.852,
+  "dataset_path": "/Users/leefz/Downloads/decisionPentest/tests/semantic_quality/dataset",
+  "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+  "dataset_version": "1.0.0",
+  "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+  "selected_case_ids": [
+    "case_001"
+  ],
+  "cases": {
+    "case_001": {
+      "status": "FAILED",
+      "source": "semantic_analyzer",
+      "analyzer_run_id": "run_20261130_165922",
+      "analysis_id": "quality_analysis_0f3f3a0345b7450ab87477c0b747c167",
+      "analyzer_execution_ref": "analyzer_runs/run_20261130_165922/analyses/quality_analysis_0f3f3a0345b7450ab87477c0b747c167/execution.json",
+      "analyzer_artifacts_ref": "case_results/case_001/analyzer",
+      "raw_response_refs": [
+        "analyzer_runs/run_20261130_165922/analyses/quality_analysis_0f3f3a0345b7450ab87477c0b747c167/raw/run_20261130_165922:quality_analysis_0f3f3a0345b7450ab87477c0b747c167:partition:0001.json"
+      ],
+      "latency_ms": 8177.113,
+      "provider_calls": [
+        {
+          "partition_id": "run_20261130_165922:quality_analysis_0f3f3a0345b7450ab87477c0b747c167:partition:0001",
+          "traffic_ids": [
+            "case_001_t001"
+          ],
+          "characters": 2072,
+          "provider_invoked": true,
+          "token_budget": {
+            "token_preflight": "PASS",
+            "available_input_tokens": 190272,
+            "context_window_tokens": 200000,
+            "output_reserve_tokens": 8192,
+            "safety_reserve_tokens": 1024,
+            "request_overhead_tokens": 512,
+            "estimated_input_tokens": 14790
+          },
+          "latency_ms": 8168.544,
+          "response_id": "0217960291636285787a83ac3c0a16f7060cd62855fd0a072f97e",
+          "token_usage": {
+            "completion_tokens": 1624,
+            "prompt_tokens": 16020,
+            "total_tokens": 17644
+          }
+        }
+      ],
+      "provider_attempt_count": 1,
+      "provider_call_count": 1,
+      "token_usage": {
+        "completion_tokens": 1624,
+        "prompt_tokens": 16020,
+        "total_tokens": 17644
+      },
+      "token_usage_reported": true,
+      "failure": {
+        "code": "semantic_validation_failed",
+        "detail": "6 validation issue(s)"
+      },
+      "allow_retry": false,
+      "allow_provider_switch": false
+    }
+  },
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "configured_provider": "openai-compatible",
+  "configured_model": "s-deepseek-v4.1-flash",
+  "provider_config": {
+    "semantic_timeout": 10000.0,
+    "semantic_context_window_tokens": 200000,
+    "semantic_output_reserve_tokens": 8192,
+    "semantic_safety_reserve_tokens": 1024,
+    "semantic_request_overhead_tokens": 512
+  },
+  "commit_sha": "4075bacce4047eb729dd12f644a0b2455968de5b",
+  "allow_retry": false,
+  "allow_provider_switch": false,
+  "provider_attempt_count": 1,
+  "provider_call_count": 1,
+  "provider_calls": [
+    {
+      "partition_id": "run_20261130_165922:quality_analysis_0f3f3a0345b7450ab87477c0b747c167:partition:0001",
+      "traffic_ids": [
+        "case_001_t001"
+      ],
+      "characters": 2072,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 14790
+      },
+      "latency_ms": 8168.544,
+      "response_id": "0217960291636285787a83ac3c0a16f7060cd62855fd0a072f97e",
+      "token_usage": {
+        "completion_tokens": 1624,
+        "prompt_tokens": 16020,
+        "total_tokens": 17644
+      }
+    }
+  ],
+  "token_usage": {
+    "completion_tokens": 1624,
+    "prompt_tokens": 16020,
+    "total_tokens": 17644
+  },
+  "token_usage_reported": true,
+  "token_usage_unreported_call_count": 0,
+  "analyzer_latency_ms": 8177.113,
+  "analyzer_latency_unreported_case_count": 0,
+  "harness_failure": null,
+  "evaluation_status": "FAIL",
+  "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+  "provider_execution_recorded": true
+}

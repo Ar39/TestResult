@@ -1,0 +1,326 @@
+{
+  "partitions": [
+    {
+      "traffic_context_id": "run_20261130_142411_03:quality_analysis_f973e19f16274f8eb363ba06905b732d",
+      "partition_id": "run_20261130_142411_03:quality_analysis_f973e19f16274f8eb363ba06905b732d:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_004_t001",
+        "case_004_t002",
+        "case_004_t003"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0001",
+        "endpoint:endpoint_0002",
+        "endpoint:endpoint_0003"
+      ],
+      "flow_refs": [
+        "flow:flow_checkout"
+      ],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0001",
+          "scheme": "https",
+          "host": "shop.example.invalid",
+          "method": "GET",
+          "path": "/api/carts/cart-41",
+          "traffic_ids": [
+            "case_004_t001"
+          ],
+          "path_examples": [
+            "/api/carts/cart-41"
+          ]
+        },
+        {
+          "endpoint_id": "endpoint_0002",
+          "scheme": "https",
+          "host": "shop.example.invalid",
+          "method": "GET",
+          "path": "/api/orders/order-900",
+          "traffic_ids": [
+            "case_004_t003"
+          ],
+          "path_examples": [
+            "/api/orders/order-900"
+          ]
+        },
+        {
+          "endpoint_id": "endpoint_0003",
+          "scheme": "https",
+          "host": "shop.example.invalid",
+          "method": "POST",
+          "path": "/api/orders/checkout",
+          "traffic_ids": [
+            "case_004_t002"
+          ],
+          "path_examples": [
+            "/api/orders/checkout"
+          ]
+        }
+      ],
+      "flows": [
+        {
+          "flow_id": "flow_checkout",
+          "traffic_ids": [
+            "case_004_t001",
+            "case_004_t002",
+            "case_004_t003"
+          ]
+        }
+      ],
+      "traffic": [
+        {
+          "traffic_id": "case_004_t001",
+          "target_ref": "traffic:case_004_t001",
+          "request_ref": "request:case_004_t001",
+          "response_ref": "response:case_004_t001",
+          "endpoint_ref": "endpoint:endpoint_0001",
+          "flow_ref": "flow:flow_checkout",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "shop.example.invalid",
+            "port": 443,
+            "path": "/api/carts/cart-41",
+            "raw_target": "/api/carts/cart-41",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "shop.example.invalid"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_004"
+              }
+            ],
+            "cookies": {},
+            "content_type": null,
+            "body": null
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"cart_id\":\"cart-41\",\"owner\":\"user-42\",\"currency\":\"USD\",\"items\":[{\"sku\":\"sku-9\",\"quantity\":1}]}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 95,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "cart_id": "cart-41",
+                "owner": "user-42",
+                "currency": "USD",
+                "items": [
+                  {
+                    "sku": "sku-9",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        },
+        {
+          "traffic_id": "case_004_t002",
+          "target_ref": "traffic:case_004_t002",
+          "request_ref": "request:case_004_t002",
+          "response_ref": "response:case_004_t002",
+          "endpoint_ref": "endpoint:endpoint_0003",
+          "flow_ref": "flow:flow_checkout",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "POST",
+            "scheme": "https",
+            "host": "shop.example.invalid",
+            "port": 443,
+            "path": "/api/orders/checkout",
+            "raw_target": "/api/orders/checkout",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "shop.example.invalid"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_004"
+              }
+            ],
+            "cookies": {},
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"cart_id\":\"cart-41\",\"quantity\":2,\"price\":50,\"discount\":20,\"currency\":\"USD\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 76,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "cart_id": "cart-41",
+                "quantity": 2,
+                "price": 50,
+                "discount": 20,
+                "currency": "USD"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "response": {
+            "available": true,
+            "status": 201,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"checkout_id\":\"chk-71\",\"order_id\":\"order-900\",\"state\":\"SUBMITTED\",\"charged\":80}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 80,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "checkout_id": "chk-71",
+                "order_id": "order-900",
+                "state": "SUBMITTED",
+                "charged": 80
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        },
+        {
+          "traffic_id": "case_004_t003",
+          "target_ref": "traffic:case_004_t003",
+          "request_ref": "request:case_004_t003",
+          "response_ref": "response:case_004_t003",
+          "endpoint_ref": "endpoint:endpoint_0002",
+          "flow_ref": "flow:flow_checkout",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "shop.example.invalid",
+            "port": 443,
+            "path": "/api/orders/order-900",
+            "raw_target": "/api/orders/order-900",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "shop.example.invalid"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_004"
+              }
+            ],
+            "cookies": {},
+            "content_type": null,
+            "body": null
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"order_id\":\"order-900\",\"state\":\"SUBMITTED\",\"owner\":\"user-42\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 62,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "order_id": "order-900",
+                "state": "SUBMITTED",
+                "owner": "user-42"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    }
+  ],
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 3,
+    "prepared_traffic_count": 3,
+    "covered_traffic_count": 3,
+    "covered_traffic_ids": [
+      "case_004_t001",
+      "case_004_t002",
+      "case_004_t003"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 3,
+    "flow_count": 1,
+    "partition_count": 1,
+    "exclusions": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "traffic_id": "case_002_t001",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "status.example.invalid",
+    "port": 443,
+    "path": "/api/health",
+    "raw_target": "/api/health",
+    "query": {},
+    "headers": [
+      {
+        "name": "Host",
+        "value": "status.example.invalid"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_002"
+      }
+    ],
+    "cookies": {},
+    "content_type": null,
+    "body": null
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"status\":\"ok\"}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 15,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "status": "ok"
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": false,
+    "principal_ref": null,
+    "credential_ref": null,
+    "auth_types": []
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

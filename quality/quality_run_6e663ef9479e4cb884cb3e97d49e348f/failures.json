@@ -1,0 +1,15 @@
+[
+  {
+    "case_id": "case_001",
+    "category": "CONTRACT_VALIDATION_FAILURE",
+    "failure_origin": "ENGINEERING",
+    "dimension": "analysis.artifact_loading",
+    "traffic_ids": [],
+    "expected": "A committed, contract-valid Analyzer artifact set",
+    "actual": "analysis is not a committed success: semantic_validation_failed",
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The case has no evaluable successful Analyzer artifact.",
+    "suggested_action": "Classify the engineering failure; do not score the missing output as all-inactive model behavior.",
+    "failure_id": "case_001:failure:001"
+  }
+]

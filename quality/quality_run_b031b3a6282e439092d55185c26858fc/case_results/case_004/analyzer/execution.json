@@ -1,0 +1,64 @@
+{
+  "analysis_id": "quality_analysis_f973e19f16274f8eb363ba06905b732d",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 3,
+  "endpoint_count": 3,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 3,
+    "prepared_traffic_count": 3,
+    "covered_traffic_count": 3,
+    "covered_traffic_ids": [
+      "case_004_t001",
+      "case_004_t002",
+      "case_004_t003"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 3,
+    "flow_count": 1,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 6.232,
+  "token_usage": {},
+  "provider_calls": [
+    {
+      "partition_id": "run_20261130_142411_03:quality_analysis_f973e19f16274f8eb363ba06905b732d:partition:0001",
+      "traffic_ids": [
+        "case_004_t001",
+        "case_004_t002",
+        "case_004_t003"
+      ],
+      "characters": 5737,
+      "token_budget": {
+        "token_preflight": "FAILED",
+        "available_input_tokens": 5272,
+        "context_window_tokens": 15000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "failure": {
+          "code": "llm_context_window_exceeded",
+          "detail": "estimated_input=15706 available_input=5272 window=15000"
+        },
+        "estimated_input_tokens": 15706
+      },
+      "latency_ms": 3.637
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "issues": []
+  },
+  "failure": {
+    "code": "llm_context_window_exceeded",
+    "detail": "estimated_input=15706 available_input=5272 window=15000"
+  },
+  "status": "FAILED",
+  "output_artifact": null
+}

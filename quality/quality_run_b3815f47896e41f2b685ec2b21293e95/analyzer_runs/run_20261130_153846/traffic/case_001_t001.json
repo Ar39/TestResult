@@ -1,0 +1,70 @@
+{
+  "traffic_id": "case_001_t001",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "shop.example.invalid",
+    "port": 443,
+    "path": "/api/orders/1001",
+    "raw_target": "/api/orders/1001?include=owner",
+    "query": {
+      "include": [
+        "owner"
+      ]
+    },
+    "headers": [
+      {
+        "name": "Host",
+        "value": "shop.example.invalid"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_001"
+      }
+    ],
+    "cookies": {},
+    "content_type": null,
+    "body": null
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"order_id\":\"1001\",\"owner\":\"user-42\",\"tenant\":\"acme\",\"status\":\"PAID\",\"total\":125.5}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 83,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "order_id": "1001",
+        "owner": "user-42",
+        "tenant": "acme",
+        "status": "PAID",
+        "total": 125.5
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": true,
+    "principal_ref": "synthetic-user-42",
+    "credential_ref": null,
+    "auth_types": [
+      "synthetic_session"
+    ]
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

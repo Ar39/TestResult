@@ -1,0 +1,93 @@
+{
+  "analysis_id": "quality_analysis_ac53618aadb441d38e229f85840ae210",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 1,
+  "endpoint_count": 1,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_001_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 11644.735,
+  "token_usage": {
+    "completion_tokens": 2294,
+    "prompt_tokens": 16488,
+    "total_tokens": 18782
+  },
+  "provider_calls": [
+    {
+      "partition_id": "run_20261130_180307:quality_analysis_ac53618aadb441d38e229f85840ae210:partition:0001",
+      "traffic_ids": [
+        "case_001_t001"
+      ],
+      "characters": 2072,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 15391
+      },
+      "latency_ms": 11633.91,
+      "response_id": "0217960329886332102fda90e1cb9873a64a9d7b4a0ebfe5890e0",
+      "token_usage": {
+        "completion_tokens": 2294,
+        "prompt_tokens": 16488,
+        "total_tokens": 18782
+      }
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "issues": [
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[1].slots.property_context.observed_write_context",
+        "reason": "expected Registry type object_or_unknown"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[3].slots.authentication_context.credential_present",
+        "reason": "expected Registry type boolean_or_unknown"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[3].evidence_refs[2].source",
+        "reason": "source is not allowed for this capability"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[3].evidence_refs[2].ref",
+        "reason": "unsupported normalized traffic evidence reference"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.unmapped_clues[0].evidence_refs[0].ref",
+        "reason": "unsupported normalized traffic evidence reference"
+      }
+    ]
+  },
+  "failure": {
+    "code": "semantic_validation_failed",
+    "detail": "5 validation issue(s)"
+  },
+  "status": "FAILED",
+  "output_artifact": null
+}

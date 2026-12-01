@@ -1,0 +1,98 @@
+{
+  "analysis_id": "quality_analysis_0f3f3a0345b7450ab87477c0b747c167",
+  "provider": "openai-compatible",
+  "model": "s-deepseek-v4.1-flash",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 1,
+  "endpoint_count": 1,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_001_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "latency_ms": 8177.113,
+  "token_usage": {
+    "completion_tokens": 1624,
+    "prompt_tokens": 16020,
+    "total_tokens": 17644
+  },
+  "provider_calls": [
+    {
+      "partition_id": "run_20261130_165922:quality_analysis_0f3f3a0345b7450ab87477c0b747c167:partition:0001",
+      "traffic_ids": [
+        "case_001_t001"
+      ],
+      "characters": 2072,
+      "provider_invoked": true,
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 14790
+      },
+      "latency_ms": 8168.544,
+      "response_id": "0217960291636285787a83ac3c0a16f7060cd62855fd0a072f97e",
+      "token_usage": {
+        "completion_tokens": 1624,
+        "prompt_tokens": 16020,
+        "total_tokens": 17644
+      }
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "issues": [
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[0].target_refs",
+        "reason": "target references do not match declared REQUEST scope"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[0].target_refs",
+        "reason": "REQUEST scope requires exactly one traffic target"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[1].target_refs",
+        "reason": "target references do not match declared REQUEST scope"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[1].target_refs",
+        "reason": "REQUEST scope requires exactly one traffic target"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[2].target_refs",
+        "reason": "target references do not match declared REQUEST scope"
+      },
+      {
+        "path": "llm-response.json",
+        "location": "$.capability_activations[2].target_refs",
+        "reason": "REQUEST scope requires exactly one traffic target"
+      }
+    ]
+  },
+  "failure": {
+    "code": "semantic_validation_failed",
+    "detail": "6 validation issue(s)"
+  },
+  "status": "FAILED",
+  "output_artifact": null
+}
