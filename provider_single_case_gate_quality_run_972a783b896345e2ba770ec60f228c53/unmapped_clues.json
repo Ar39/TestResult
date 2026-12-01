@@ -1,0 +1,39 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_f1bedf_001",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_001_t001"
+    ],
+    "clue_type": "owner_expansion_parameter",
+    "description": "Request uses include=owner query parameter to expand the returned order object with ownership data; the authorization decision for this expansion is not evidenced.",
+    "observed_values": [
+      "include=owner",
+      "owner=user-42"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_001_t001",
+        "role": "expansion_parameter",
+        "excerpt_summary": "query include=owner",
+        "source": "REQUEST"
+      },
+      {
+        "ref": "response:case_001_t001",
+        "role": "expanded_field_returned",
+        "excerpt_summary": "owner field present in response",
+        "source": "RESPONSE"
+      }
+    ],
+    "related_capability_ids": [
+      "API.PROPERTY_AUTHORIZATION",
+      "ACCESS.OBJECT_AUTHORIZATION"
+    ],
+    "mapping_status": "PARTIAL",
+    "mapping_confidence": 0.6,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "MEDIUM",
+    "review_notes": "Only one synthetic request captured; no baseline of unauthorized variant available to assess whether include expansion is access-controlled."
+  }
+]

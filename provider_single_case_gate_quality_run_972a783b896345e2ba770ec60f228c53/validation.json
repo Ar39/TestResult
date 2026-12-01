@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "provider_single_case_gate_quality_run_972a783b896345e2ba770ec60f228c53",
+  "quality_run_id": "quality_run_972a783b896345e2ba770ec60f228c53",
+  "case_id": "case_001",
+  "run_id": "run_20261201_140054",
+  "analysis_id": "quality_analysis_f1bedf1ddda14028960f139124e44584",
+  "commit_sha": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "provider_execution": {
+    "provider": "openai-compatible",
+    "model": "s-deepseek-v4.1-flash",
+    "provider_invoked": true,
+    "provider_execution_recorded": true,
+    "http_status": 200,
+    "http_status_evidence": "httpx execution log: HTTP/1.1 200 OK",
+    "response_id": "021796104857226b0da9397d5dde97d2efee638067b547c5f20c8",
+    "provider_attempt_count": 1,
+    "provider_call_count": 1,
+    "retry_count": 0,
+    "allow_retry": false,
+    "allow_provider_switch": false,
+    "provider_latency_ms": 13182.687,
+    "analyzer_latency_ms": 13192.038,
+    "quality_run_duration_ms": 13566.92,
+    "token_usage": {
+      "prompt_tokens": 17349,
+      "completion_tokens": 2075,
+      "total_tokens": 19424
+    },
+    "token_usage_reported": true,
+    "token_usage_unreported_call_count": 0
+  },
+  "response_integrity": {
+    "raw_response_artifact": "provider_raw_response.json",
+    "raw_response_file_sha256": "d3cd705d596a70fb0dd134ce8613bdd826d6a207c566de4d77c7d3166e18afda",
+    "raw_content_sha256": "7951fde75bbf9c32db286030a17f285917f1c834bf46b0db96c4267464a43826",
+    "raw_content_characters": 7374,
+    "raw_message_content_preserved": true,
+    "full_http_envelope_persisted": false,
+    "http_envelope_note": "The production adapter persists complete message.content; HTTP status is in the execution log and response ID/usage are in execution metadata.",
+    "json_parse": "PASS",
+    "truncation_or_parse_error": false,
+    "semantic_json_extraction_or_repair": false,
+    "transport_processing": "Production OpenAI envelope parsing followed by the declared transport-slot restoration and optional-envelope null stripping; no field completion or semantic value replacement.",
+    "raw_content_used_for_independent_revalidation": true,
+    "revalidated_output_equals_saved_output": true,
+    "revalidated_clues_equal_saved_clues": true
+  },
+  "request_reconstruction": {
+    "artifact": "provider_request.json",
+    "capture_mode": "DETERMINISTICALLY_RECONSTRUCTED_LOGICAL_REQUEST",
+    "raw_http_request_capture": false,
+    "provider_calls_caused_by_reconstruction": 0,
+    "context_reconstruction_equals_saved_context": true,
+    "request_body_canonical_sha256": "2da6120bcac331b75eed2bce53752f48cb81471629ed1c27b6599bc9e12f614a",
+    "system_prompt_sha256": "e13d2569c139d4dcd67a575e989c3ff470f2a32b1df54e57dd905ea9c99ab062",
+    "user_prompt_sha256": "c9d36d2fe74583ec19792b34d6a1fa055444f16c6b40c6a25a5d939fa94b092e",
+    "strict_provider_schema_canonical_sha256": "5b68729fad3406d2e5f8f69cded3289d53e7d1b815c5642625f8952fb93f3ea7"
+  },
+  "semantic_contract": {
+    "original_validation": {
+      "valid": true,
+      "issues": []
+    },
+    "independent_raw_response_revalidation": {
+      "valid": true,
+      "issues": []
+    },
+    "activation_count": 4,
+    "unmapped_clue_count": 1,
+    "all_slot_types_valid": true,
+    "all_evidence_sources_allowed": true,
+    "all_minimum_refs_met": true,
+    "all_scope_target_checks_pass": true,
+    "unsupported_evidence_namespaces": [],
+    "activations": [
+      {
+        "index": 0,
+        "activation_id": "act_f1bedf_001",
+        "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": ["traffic:case_001_t001"],
+        "evidence": [
+          {"ref": "request:case_001_t001", "source": "REQUEST"},
+          {"ref": "response:case_001_t001", "source": "RESPONSE"}
+        ],
+        "minimum_refs": 1,
+        "actual_refs": 2,
+        "valid": true
+      },
+      {
+        "index": 1,
+        "activation_id": "act_f1bedf_002",
+        "capability_id": "API.PROPERTY_AUTHORIZATION",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": ["traffic:case_001_t001"],
+        "evidence": [
+          {"ref": "response:case_001_t001", "source": "RESPONSE"}
+        ],
+        "minimum_refs": 1,
+        "actual_refs": 1,
+        "valid": true
+      },
+      {
+        "index": 2,
+        "activation_id": "act_f1bedf_003",
+        "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": ["traffic:case_001_t001"],
+        "evidence": [
+          {"ref": "request:case_001_t001", "source": "REQUEST"},
+          {"ref": "response:case_001_t001", "source": "RESPONSE"}
+        ],
+        "allowed_sources": ["REQUEST", "RESPONSE", "REQUEST_RESPONSE", "RELATED_REQUEST"],
+        "minimum_refs": 1,
+        "actual_refs": 2,
+        "valid": true
+      },
+      {
+        "index": 3,
+        "activation_id": "act_f1bedf_004",
+        "capability_id": "BUSINESS.VALUE_INTEGRITY",
+        "activation": "active",
+        "scope": "REQUEST",
+        "target_refs": ["traffic:case_001_t001"],
+        "evidence": [
+          {"ref": "response:case_001_t001", "source": "RESPONSE"}
+        ],
+        "minimum_refs": 1,
+        "actual_refs": 1,
+        "valid": true
+      }
+    ],
+    "unmapped_clue": {
+      "clue_id": "clue_f1bedf_001",
+      "scope": "REQUEST",
+      "target_refs": ["traffic:case_001_t001"],
+      "evidence": [
+        {"ref": "request:case_001_t001", "source": "REQUEST"},
+        {"ref": "response:case_001_t001", "source": "RESPONSE"}
+      ],
+      "minimum_refs": 1,
+      "actual_refs": 2,
+      "valid": true
+    }
+  },
+  "previous_failure_regressions": [
+    {
+      "issue": "observed_write_context was null for object_or_unknown",
+      "actual_path": "$.capability_activations[1].slots.property_context.observed_write_context",
+      "actual_value": "UNKNOWN",
+      "actual_json_type": "string",
+      "previous_error_present": false,
+      "validator_result": "PASS"
+    },
+    {
+      "issue": "credential_present was lowercase unknown for boolean_or_unknown",
+      "actual_path": "$.capability_activations[2].slots.authentication_context.credential_present",
+      "actual_value": true,
+      "actual_json_type": "boolean",
+      "previous_error_present": false,
+      "validator_result": "PASS"
+    },
+    {
+      "issue": "AUTH.UNAUTHENTICATED_ACCESS used disallowed SESSION_CONTEXT source",
+      "actual_path": "$.capability_activations[2].evidence_refs[*].source",
+      "actual_value": ["REQUEST", "RESPONSE"],
+      "allowed_sources": ["REQUEST", "RESPONSE", "REQUEST_RESPONSE", "RELATED_REQUEST"],
+      "previous_error_present": false,
+      "validator_result": "PASS"
+    },
+    {
+      "issue": "AUTH.UNAUTHENTICATED_ACCESS used session_context evidence ref",
+      "actual_path": "$.capability_activations[2].evidence_refs[*].ref",
+      "actual_value": ["request:case_001_t001", "response:case_001_t001"],
+      "previous_error_present": false,
+      "validator_result": "PASS"
+    },
+    {
+      "issue": "Unmapped Clue used traffic evidence ref",
+      "actual_path": "$.unmapped_clues[0].evidence_refs[*].ref",
+      "actual_value": ["request:case_001_t001", "response:case_001_t001"],
+      "actual_sources": ["REQUEST", "RESPONSE"],
+      "previous_error_present": false,
+      "validator_result": "PASS"
+    }
+  ],
+  "semantic_quality_observation": {
+    "evaluation_status": "FAIL",
+    "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+    "presence_precision": 0.25,
+    "presence_recall": 1.0,
+    "presence_f1": 0.4,
+    "expectation_level_accuracy": 0.0,
+    "evidence_integrity": 0.2,
+    "mechanical_failure_count": 4,
+    "human_review_item_count": 3,
+    "not_verifiable_item_count": 1,
+    "failure_codes": ["EVIDENCE_VALIDATION_FAILURE", "SEMANTIC_FALSE_POSITIVE"],
+    "note": "Semantic Quality evaluation is separate from the Provider Contract Gate and did not pass."
+  },
+  "gate_results": {
+    "A_provider_execution": "PASS",
+    "B_response_integrity": "PASS",
+    "C_frozen_schema_integrity": "PASS",
+    "D_semantic_contract": "PASS",
+    "E_artifact_integrity": "PASS"
+  },
+  "final_verdict": "PASS"
+}

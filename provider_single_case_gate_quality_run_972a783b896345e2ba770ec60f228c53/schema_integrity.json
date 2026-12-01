@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "quality_run_id": "quality_run_972a783b896345e2ba770ec60f228c53",
+  "case_id": "case_001",
+  "commit_sha_pre_execution": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "commit_sha_recorded_by_run": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "commit_sha_post_execution": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "recovery_fix_1_ancestor": "0692b4eb27a02d1aa4997d2b4e2be5b763d63bcf",
+  "recovery_fix_2_commit": "86ef0d8d32025eea946987c56c0b020ade3101ee",
+  "tracked_working_tree_clean_pre_execution": true,
+  "tracked_working_tree_clean_post_execution": true,
+  "offline_contract_tests": {
+    "command": "uv run pytest tests/test_semantic_analyzer.py tests/test_semantic_strict_schema.py -q",
+    "passed": 127,
+    "failed": 0
+  },
+  "frozen_contracts": {
+    "semantic_analyzer_output_v2.schema.json": {
+      "contract_version": "2.0.0",
+      "expected_git_blob_sha1": "10e76248eb91bc5e38b53c7dd2b4626726e18d94",
+      "actual_git_blob_sha1_pre_execution": "10e76248eb91bc5e38b53c7dd2b4626726e18d94",
+      "actual_git_blob_sha1_post_execution": "10e76248eb91bc5e38b53c7dd2b4626726e18d94",
+      "sha256": "ffd210d510a309e8d7d3f248501a63302eef4df9a01109869be583090144ce9a",
+      "unchanged": true
+    },
+    "unmapped_clue_v2.schema.json": {
+      "contract_version": "2.0.0",
+      "expected_git_blob_sha1": "488633933167b9f4a5d9ea3e60dc094193c1af52",
+      "actual_git_blob_sha1_pre_execution": "488633933167b9f4a5d9ea3e60dc094193c1af52",
+      "actual_git_blob_sha1_post_execution": "488633933167b9f4a5d9ea3e60dc094193c1af52",
+      "sha256": "b6a31f9d24a188c2b46cdca21d3011343d54748086acd27a756c67fae14de0ec",
+      "unchanged": true
+    },
+    "runtime_question_v2.schema.json": {
+      "contract_version": "2.0.0",
+      "expected_git_blob_sha1": "932e539f88b6079c53a8e0ef811c9d72222a9e6a",
+      "actual_git_blob_sha1_pre_execution": "932e539f88b6079c53a8e0ef811c9d72222a9e6a",
+      "actual_git_blob_sha1_post_execution": "932e539f88b6079c53a8e0ef811c9d72222a9e6a",
+      "sha256": "db1cb73a52cdc8bf8e9d683a3c461bb427f43208c9a5683ce28a5a52d09589dc",
+      "unchanged": true
+    },
+    "capability_registry.json": {
+      "registry_id": "pentest_question_capabilities",
+      "registry_version": "1.0.0",
+      "expected_git_blob_sha1": "c87c695ca5e0ad8979dbca0f32ac4a3c8af1477c",
+      "actual_git_blob_sha1_pre_execution": "c87c695ca5e0ad8979dbca0f32ac4a3c8af1477c",
+      "actual_git_blob_sha1_post_execution": "c87c695ca5e0ad8979dbca0f32ac4a3c8af1477c",
+      "sha256": "403bda9c01a5695c1a4380f47c636898ea51b63f779bee5ee645a21f5788df57",
+      "unchanged": true
+    }
+  },
+  "implementation_versions": {
+    "strict_schema.py": {
+      "version": "source at commit 86ef0d8d32025eea946987c56c0b020ade3101ee",
+      "git_blob_sha1_pre_execution": "81f287435d5f8960c3c7187cb01d8fb457f4e06a",
+      "git_blob_sha1_post_execution": "81f287435d5f8960c3c7187cb01d8fb457f4e06a",
+      "sha256": "d67d751416236751cde6fb62b94a72fa597d8bf235a58a92453beab9b6e722d4",
+      "unchanged": true
+    },
+    "validation.py": {
+      "version": "source at commit 86ef0d8d32025eea946987c56c0b020ade3101ee",
+      "git_blob_sha1_pre_execution": "19bdbad6c98d8984672f4ccd88d738d46cbbd8da",
+      "git_blob_sha1_post_execution": "19bdbad6c98d8984672f4ccd88d738d46cbbd8da",
+      "sha256": "e395f494e3e15e599c02d6ffc9acea01d57dfd4d9125a081ce07809fbda88a0b",
+      "unchanged": true
+    },
+    "prompts.py": {
+      "version": "source at commit 86ef0d8d32025eea946987c56c0b020ade3101ee",
+      "git_blob_sha1_pre_execution": "3548950e16dbca59d1c466ff8f4387ccc66ebd02",
+      "git_blob_sha1_post_execution": "3548950e16dbca59d1c466ff8f4387ccc66ebd02",
+      "sha256": "75d9762761a57cd225ea5a698b43bdc9d3f32055ab52d5bdbda033c0a8d2a24f",
+      "unchanged": true
+    },
+    "strict_provider_schema": {
+      "version": "dynamically derived from frozen V2 schemas at the recorded commit",
+      "canonical_sha256": "5b68729fad3406d2e5f8f69cded3289d53e7d1b815c5642625f8952fb93f3ea7",
+      "request_body_canonical_sha256": "2da6120bcac331b75eed2bce53752f48cb81471629ed1c27b6599bc9e12f614a"
+    }
+  },
+  "dataset_integrity": {
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "selected_case_ids": ["case_001"],
+    "case_provenance": "SYNTHETIC_TRAFFIC",
+    "case_input_unchanged": true,
+    "traffic_json": {
+      "git_blob_sha1": "c1cfa723f1a65c2006ff8d3ad47ddf8fae1d6411",
+      "sha256": "685cfdd040edcd93d19207c0524b16f41755748bdc32766e6fe244ef65499743"
+    },
+    "ground_truth_json": {
+      "git_blob_sha1": "9cf416cae77bbde87f0f6efc94b8664f126d3705",
+      "sha256": "9edce711707261fb95ac5ef2d35713a3a0c848e1d98635331efa2344dc46cfc9"
+    }
+  },
+  "provider_configuration": {
+    "provider": "openai-compatible",
+    "model": "s-deepseek-v4.1-flash",
+    "api_key_configured": true,
+    "endpoint_host": "lab.iwhalecloud.com",
+    "endpoint_path": "/gpt-proxy/v1/chat/completions",
+    "semantic_timeout": 10000.0,
+    "semantic_max_context_chars": 200000,
+    "semantic_context_window_tokens": 200000,
+    "semantic_output_reserve_tokens": 8192,
+    "semantic_safety_reserve_tokens": 1024,
+    "semantic_request_overhead_tokens": 512,
+    "available_input_tokens": 190272
+  },
+  "result": "PASS"
+}
