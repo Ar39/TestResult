@@ -1,0 +1,31 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_394504ea_synthetic_markers",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_001_t001"
+    ],
+    "clue_type": "synthetic_traffic_marker",
+    "description": "Traffic contains an X-Synthetic-Case header and source 'semantic_quality_synthetic' with a synthetic auth principal, indicating test/quality-analysis data rather than production traffic.",
+    "observed_values": [
+      "case_001",
+      "semantic_quality_synthetic",
+      "synthetic-user-42"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_001_t001",
+        "role": "synthetic case header and synthetic auth context",
+        "excerpt_summary": "X-Synthetic-Case: case_001; auth_context synthetic_session",
+        "source": "REQUEST"
+      }
+    ],
+    "related_capability_ids": [],
+    "mapping_status": "UNMAPPED",
+    "mapping_confidence": 0.9,
+    "recommended_action": "IGNORE_WITH_REASON",
+    "risk_hint": "LOW",
+    "review_notes": "Quality/synthetic dataset marker; not a security issue and not actionable beyond test-data awareness."
+  }
+]

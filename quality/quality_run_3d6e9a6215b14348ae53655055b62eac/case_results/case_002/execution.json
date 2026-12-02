@@ -1,0 +1,127 @@
+{
+  "quality_run_id": "quality_run_3d6e9a6215b14348ae53655055b62eac",
+  "case_id": "case_002",
+  "status": "SUCCEEDED",
+  "source": "semantic_analyzer",
+  "start_time": "2026-12-02T06:01:42.040Z",
+  "end_time": "2026-12-02T06:01:47.960Z",
+  "analyzer_run_id": "run_20261202_140142",
+  "analysis_id": "quality_analysis_bb2fb0b857114437afee7027d69f1055",
+  "analyzer_execution_ref": "analyzer_runs/run_20261202_140142/analyses/quality_analysis_bb2fb0b857114437afee7027d69f1055/execution.json",
+  "analyzer_artifacts_ref": "case_results/case_002/analyzer",
+  "analysis_status": "COMPLETE",
+  "partition_records": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_140142:quality_analysis_bb2fb0b857114437afee7027d69f1055:partition:0001",
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 1833,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "021796191303757d2b4a9cc3ec9d1688705a38c8b6fa4c3a2fe56",
+      "raw_response_ref": "raw/run_20261202_140142:quality_analysis_bb2fb0b857114437afee7027d69f1055:partition:0001.json",
+      "latency_ms": 5717.611,
+      "token_usage": {
+        "completion_tokens": 636,
+        "prompt_tokens": 18957,
+        "total_tokens": 19593
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17625
+      }
+    }
+  ],
+  "partition_summary": {
+    "prepared_partition_count": 1,
+    "attempted_partition_count": 1,
+    "provider_call_count": 1,
+    "response_received_count": 1,
+    "raw_response_count": 1,
+    "parse_success_count": 1,
+    "parse_failed_partition_count": 0,
+    "validation_success_count": 1,
+    "validation_failed_partition_count": 0,
+    "validated_partition_count": 1,
+    "budget_failed_partition_count": 0,
+    "provider_failed_partition_count": 0,
+    "persistence_failed_partition_count": 0,
+    "not_executed_partition_count": 0
+  },
+  "partition_record_status": "RECORDED",
+  "raw_response_refs": [
+    "analyzer_runs/run_20261202_140142/analyses/quality_analysis_bb2fb0b857114437afee7027d69f1055/raw/run_20261202_140142:quality_analysis_bb2fb0b857114437afee7027d69f1055:partition:0001.json"
+  ],
+  "provider_attempt_count": 1,
+  "provider_call_count": 1,
+  "latency_ms": 5720.102,
+  "provider_calls": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_140142:quality_analysis_bb2fb0b857114437afee7027d69f1055:partition:0001",
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 1833,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "021796191303757d2b4a9cc3ec9d1688705a38c8b6fa4c3a2fe56",
+      "raw_response_ref": "raw/run_20261202_140142:quality_analysis_bb2fb0b857114437afee7027d69f1055:partition:0001.json",
+      "latency_ms": 5717.611,
+      "token_usage": {
+        "completion_tokens": 636,
+        "prompt_tokens": 18957,
+        "total_tokens": 19593
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 190272,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 8192,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17625
+      }
+    }
+  ],
+  "token_usage": {
+    "completion_tokens": 636,
+    "prompt_tokens": 18957,
+    "total_tokens": 19593
+  },
+  "token_usage_reported": true,
+  "failure": null,
+  "allow_retry": false,
+  "allow_provider_switch": false
+}

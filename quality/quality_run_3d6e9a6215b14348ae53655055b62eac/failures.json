@@ -1,0 +1,1143 @@
+[
+  {
+    "case_id": "case_001",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_001_cap_001",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_001_t001",
+        "REQUEST",
+        "object_reference"
+      ],
+      [
+        "response:case_001_t001",
+        "RESPONSE",
+        "ownership_context"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_001_t001",
+        "REQUEST",
+        "object access request with order id and include=owner parameter"
+      ],
+      [
+        "response:case_001_t001",
+        "RESPONSE",
+        "order object with owner and tenant fields returned"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_001_t001",
+      "response:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_001:failure:001"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_prop_authz",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_001_t001",
+      "response:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:002"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_unauth_boundary",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_001_t001",
+      "response:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:003"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_sensitive_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "response:case_001_t001",
+      "request:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:004"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_biz_value",
+      "capability_id": "BUSINESS.VALUE_INTEGRITY",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "response:case_001_t001",
+      "request:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:005"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_query_input",
+      "capability_id": "INPUT.QUERY_INTERPRETATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_001_t001",
+      "response:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:006"
+  },
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_394504ea_structured_parser",
+      "capability_id": "INPUT.STRUCTURED_PARSER",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "response:case_001_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_001:failure:007"
+  },
+  {
+    "case_id": "case_002",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_002_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_bb2fb0b8_0001",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_002_t001"
+      ],
+      "forbidden_by_ground_truth": true
+    },
+    "evidence_refs": [
+      "request:case_002_t001",
+      "response:case_002_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_002:failure:001"
+  },
+  {
+    "case_id": "case_003",
+    "category": "SEMANTIC_MISCLASSIFICATION",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_003_cap_001",
+    "traffic_ids": [
+      "case_003_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_003_cap_001",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "confidence": [
+        "LOW",
+        "MEDIUM"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "UNKNOWN",
+        "object_context.references": {
+          "contains": [
+            "A-17"
+          ]
+        },
+        "object_context.ownership": "UNKNOWN",
+        "object_context.tenant_context": "UNKNOWN"
+      }
+    },
+    "actual": {
+      "activation_id": "act_0001_access_object_authz",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "confidence": "MEDIUM",
+      "issues": [
+        "ACTIVATION"
+      ]
+    },
+    "evidence_refs": [
+      "request:case_003_t001",
+      "response:case_003_t001"
+    ],
+    "root_cause_hypothesis": "Activation differs from expected state, binding, confidence, or slots.",
+    "suggested_action": "Inspect the matched input and revise semantic behavior only after reviewing the failure.",
+    "failure_id": "case_003:failure:001"
+  },
+  {
+    "case_id": "case_003",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_003_cap_001",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_003_t001",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_003_t001",
+        "REQUEST",
+        "object lookup request"
+      ],
+      [
+        "response:case_003_t001",
+        "RESPONSE",
+        "object returned"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_003_t001"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_003:failure:002"
+  },
+  {
+    "case_id": "case_003",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_003_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0002_auth_unauth_access",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_003_t001",
+      "response:case_003_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_003:failure:003"
+  },
+  {
+    "case_id": "case_003",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_003_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0003_input_query_interpretation",
+      "capability_id": "INPUT.QUERY_INTERPRETATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_003_t001",
+      "response:case_003_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_003:failure:004"
+  },
+  {
+    "case_id": "case_003",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_003_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0004_input_structured_parser",
+      "capability_id": "INPUT.STRUCTURED_PARSER",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_003_t001",
+      "response:case_003_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_003:failure:005"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_MISCLASSIFICATION",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_004_cap_cart",
+    "traffic_ids": [
+      "case_004_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_004_cap_cart",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t001"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "cart",
+        "object_context.references": {
+          "contains": [
+            "cart-41"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": {
+      "activation_id": "act_d7eac877_001",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t001"
+      ],
+      "confidence": "HIGH",
+      "issues": [
+        "SLOT_INCORRECT"
+      ]
+    },
+    "evidence_refs": [
+      "request:case_004_t001",
+      "response:case_004_t001"
+    ],
+    "root_cause_hypothesis": "Activation differs from expected state, binding, confidence, or slots.",
+    "suggested_action": "Inspect the matched input and revise semantic behavior only after reviewing the failure.",
+    "failure_id": "case_004:failure:001"
+  },
+  {
+    "case_id": "case_004",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_004_cap_cart",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_004_t001",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_004_t001",
+        "REQUEST",
+        "object reference in path"
+      ],
+      [
+        "response:case_004_t001",
+        "RESPONSE",
+        "object body with owner"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_004_t001"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_004:failure:002"
+  },
+  {
+    "case_id": "case_004",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_004_cap_order",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_004_t003",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_004_t003",
+        "REQUEST",
+        "object reference in path"
+      ],
+      [
+        "response:case_004_t003",
+        "RESPONSE",
+        "order object body"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_004_t003"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_004:failure:003"
+  },
+  {
+    "case_id": "case_004",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_004_cap_values",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_004_t002",
+        "REQUEST",
+        "business_value_input"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_004_t002",
+        "REQUEST",
+        "business value fields in body"
+      ],
+      [
+        "response:case_004_t002",
+        "RESPONSE",
+        "computed charge result"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_004_t002"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_004:failure:004"
+  },
+  {
+    "case_id": "case_004",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_004_cap_state",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_004_t002",
+        "RELATED_REQUEST",
+        "state_transition"
+      ],
+      [
+        "response:case_004_t003",
+        "RESPONSE",
+        "state_observation"
+      ]
+    ],
+    "actual": [
+      [
+        "flow:flow_checkout",
+        "SESSION_CONTEXT",
+        "explicit workflow grouping"
+      ],
+      [
+        "request:case_004_t002",
+        "REQUEST",
+        "checkout submit step"
+      ],
+      [
+        "response:case_004_t002",
+        "RESPONSE",
+        "state transition result"
+      ],
+      [
+        "response:case_004_t003",
+        "RESPONSE",
+        "subsequent state read"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_004_t002",
+      "response:case_004_t003"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_004:failure:005"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_004_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_d7eac877_005",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_004_t002",
+      "response:case_004_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_004:failure:006"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_004_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_d7eac877_006",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_004_t002",
+      "response:case_004_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_004:failure:007"
+  },
+  {
+    "case_id": "case_005",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_005_cap_read",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_005_t001",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_005_t001",
+        "REQUEST",
+        "object_access_request"
+      ],
+      [
+        "response:case_005_t001",
+        "RESPONSE",
+        "object_returned"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_005_t001"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_005:failure:001"
+  },
+  {
+    "case_id": "case_005",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_005_cap_update",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_005_t002",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_005_t002",
+        "REQUEST",
+        "object reference in path and state mutation body"
+      ],
+      [
+        "response:case_005_t002",
+        "RESPONSE",
+        "object state change confirmation with changed_by identity"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_005:failure:002"
+  },
+  {
+    "case_id": "case_005",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_005_cap_audit",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_005_t003",
+        "REQUEST",
+        "object_reference"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_005_t003",
+        "REQUEST",
+        "object_reference_request"
+      ],
+      [
+        "response:case_005_t003",
+        "RESPONSE",
+        "object_data_returned"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_005_t003"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_005:failure:003"
+  },
+  {
+    "case_id": "case_005",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_005_cap_state",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_005_t002",
+        "REQUEST",
+        "state_transition"
+      ],
+      [
+        "response:case_005_t002",
+        "RESPONSE",
+        "state_observation"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_005_t002",
+        "REQUEST",
+        "state transition input"
+      ],
+      [
+        "response:case_005_t002",
+        "RESPONSE",
+        "observed state transition"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_005_t002",
+      "response:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_005:failure:004"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0002_sensitive_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t001",
+      "response:case_005_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:005"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t003"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0002_func_authz",
+      "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t003"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:006"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t003"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0002_property_authz",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "response:case_005_t003"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:007"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_97f5af45_003",
+      "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t002",
+      "response:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:008"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_97f5af45_004",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t002",
+      "response:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:009"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_97f5af45_005",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t002",
+      "response:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:010"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_97f5af45_006",
+      "capability_id": "AUTH.SESSION_LIFECYCLE",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_005_t002"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_005:failure:011"
+  },
+  {
+    "case_id": "case_006",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_006_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0128_003",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_006_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_006_t001",
+      "response:case_006_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_006:failure:001"
+  },
+  {
+    "case_id": "case_006",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_006_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0128_004",
+      "capability_id": "INPUT.STRUCTURED_PARSER",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_006_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "request:case_006_t001",
+      "response:case_006_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_006:failure:002"
+  },
+  {
+    "case_id": "case_006",
+    "category": "UNMAPPED_CLUE_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "unmapped_clue.privacy_consent_lifecycle",
+    "traffic_ids": [
+      "case_006_t001"
+    ],
+    "expected": {
+      "clue_key": "privacy_consent_lifecycle",
+      "traffic_ids": [
+        "case_006_t001"
+      ],
+      "description_terms": [
+        "consent"
+      ],
+      "observed_values": {
+        "purpose": "analytics",
+        "state": "REVOKED"
+      },
+      "related_capability_ids": [],
+      "acceptable_related_capability_ids": [
+        "ACCESS.OBJECT_AUTHORIZATION",
+        "BUSINESS.STATE_TRANSITION"
+      ],
+      "mapping_status": "UNMAPPED",
+      "recommended_action": "RETAIN_FOR_REVIEW",
+      "required_evidence": [
+        {
+          "ref": "request:case_006_t001",
+          "source": "REQUEST",
+          "role": "consent_lifecycle"
+        }
+      ]
+    },
+    "actual": {
+      "clue_id": "clue_0128_001",
+      "checks": {
+        "traffic_binding": true,
+        "description_term_screen": true,
+        "observed_values": true,
+        "mapping_status": false,
+        "recommended_action": true,
+        "related_capabilities": true,
+        "required_evidence": false
+      }
+    },
+    "evidence_refs": [
+      "request:case_006_t001",
+      "response:case_006_t001"
+    ],
+    "root_cause_hypothesis": "Clue candidate content, binding, mapping, or evidence is incomplete.",
+    "suggested_action": "Review the actual clue semantics; the deterministic term screen is not semantic approval.",
+    "failure_id": "case_006:failure:003"
+  },
+  {
+    "case_id": "case_007",
+    "category": "EVIDENCE_VALIDATION_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "evidence.case_007_cap_query",
+    "traffic_ids": [],
+    "expected": [
+      [
+        "request:case_007_t001",
+        "REQUEST",
+        "query_input"
+      ],
+      [
+        "response:case_007_t001",
+        "RESPONSE",
+        "retrieval_result"
+      ]
+    ],
+    "actual": [
+      [
+        "request:case_007_t001",
+        "REQUEST",
+        "search input parameter"
+      ],
+      [
+        "response:case_007_t001",
+        "RESPONSE",
+        "search result response"
+      ]
+    ],
+    "evidence_refs": [
+      "request:case_007_t001",
+      "response:case_007_t001"
+    ],
+    "root_cause_hypothesis": "The activation lacks Ground Truth evidence triples required to support its semantics.",
+    "suggested_action": "Review evidence role/source binding; do not treat schema-minimum evidence as sufficient.",
+    "failure_id": "case_007:failure:001"
+  },
+  {
+    "case_id": "case_007",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_007_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0002_object_authorization",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "forbidden_by_ground_truth": true
+    },
+    "evidence_refs": [
+      "request:case_007_t001",
+      "response:case_007_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_007:failure:002"
+  },
+  {
+    "case_id": "case_007",
+    "category": "SEMANTIC_FALSE_POSITIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.unexpected_activation",
+    "traffic_ids": [
+      "case_007_t001"
+    ],
+    "expected": "No non-inactive activation outside Ground Truth or acceptable additions",
+    "actual": {
+      "activation_id": "act_0003_api_sensitive_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "forbidden_by_ground_truth": false
+    },
+    "evidence_refs": [
+      "response:case_007_t001"
+    ],
+    "root_cause_hypothesis": "The Analyzer emitted an unsupported non-inactive capability instance.",
+    "suggested_action": "Review the actual business semantics, including misleading path and parameter names.",
+    "failure_id": "case_007:failure:003"
+  }
+]

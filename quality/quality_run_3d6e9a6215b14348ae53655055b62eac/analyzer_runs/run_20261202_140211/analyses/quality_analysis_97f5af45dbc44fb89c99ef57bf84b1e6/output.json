@@ -1,0 +1,608 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_97f5af45dbc44fb89c99ef57bf84b1e6",
+  "traffic_context_id": "run_20261202_140211:quality_analysis_97f5af45dbc44fb89c99ef57bf84b1e6",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [
+    {
+      "activation_id": "act_0001_object_authz",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t001"
+      ],
+      "confidence": "HIGH",
+      "reasoning_summary": "GET /api/orders/2001 returns a single order object with an owner field, indicating object-level access with a potential ownership boundary tied to the authenticated principal.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t001",
+          "role": "object_access_request",
+          "excerpt_summary": "GET /api/orders/2001 with synthetic session",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t001",
+          "role": "object_returned",
+          "excerpt_summary": "JSON order detail with order_id, owner, state",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "order",
+          "references": [
+            "2001"
+          ],
+          "ownership": {
+            "owner": "user-42"
+          },
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "read_order_detail",
+          "target": {
+            "order_id": "2001"
+          }
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.8
+    },
+    {
+      "activation_id": "act_0002_sensitive_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Response exposes order details including owner identifier and internal state; sensitivity context is unclear as values appear low-sensitivity placeholder data.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t001",
+          "role": "request_context",
+          "excerpt_summary": "GET /api/orders/2001",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t001",
+          "role": "response_body",
+          "excerpt_summary": "JSON with order_id, owner user-42, state OPEN",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "exposure_context": {
+          "items": [
+            "order_id",
+            "owner",
+            "state",
+            "note"
+          ],
+          "sensitivity": "UNKNOWN",
+          "exposure_locations": [
+            "response_body"
+          ],
+          "exposure_type": "UNKNOWN"
+        },
+        "endpoint_context": {
+          "path": "/api/orders/{p0}",
+          "method": "GET",
+          "operation_intent": "read_order_detail"
+        },
+        "response_context": {
+          "content_type": "application/json",
+          "status": 200,
+          "structure": {
+            "order_id": "string",
+            "owner": "string",
+            "state": "string",
+            "note": "string"
+          }
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.4
+    },
+    {
+      "activation_id": "act_0002_object_authz",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "GET /api/orders/2001/audit reads an order-specific audit trail identified by a direct object reference (order id 2001) and returns order events. This is an object-level read with an ownership boundary that warrants assessment; the authenticated principal (synthetic-user-42) is not shown to own the referenced order.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t003",
+          "role": "object_reference_request",
+          "excerpt_summary": "GET /api/orders/2001/audit referencing order object 2001",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t003",
+          "role": "object_data_returned",
+          "excerpt_summary": "200 JSON containing order_id 2001 and event list",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "order",
+          "references": [
+            "2001"
+          ],
+          "ownership": "UNKNOWN",
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "audit_read",
+          "target": {
+            "type": "order",
+            "reference": "2001"
+          }
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [
+        {
+          "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+          "trigger_reason": "Audit-trail retrieval is a sensitive function whose role/permission boundary may restrict who may read order audit events.",
+          "evidence_refs": [
+            "request:case_005_t003",
+            "response:case_005_t003"
+          ]
+        },
+        {
+          "capability_id": "API.PROPERTY_AUTHORIZATION",
+          "trigger_reason": "Response exposes order property order_id and event state list; attribute-level authorization context is relevant.",
+          "evidence_refs": [
+            "response:case_005_t003"
+          ]
+        }
+      ],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.6
+    },
+    {
+      "activation_id": "act_0002_func_authz",
+      "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "The 'audit' sub-resource implies a sensitive/privileged record-retrieval function that may have role restrictions, but no explicit role or privilege clues are observed in the traffic; activation is conditional on whether audit access is restricted by role.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t003",
+          "role": "function_invocation",
+          "excerpt_summary": "GET audit endpoint for order 2001",
+          "source": "REQUEST"
+        }
+      ],
+      "slots": {
+        "operation_context": {
+          "action": "read_order_audit",
+          "target": {
+            "type": "order_audit",
+            "reference": "2001"
+          },
+          "sensitivity": "UNKNOWN"
+        },
+        "authorization_context": {
+          "role_clues": [],
+          "privilege_clues": [],
+          "permission_model": "UNKNOWN"
+        },
+        "identity_context": {
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.4
+    },
+    {
+      "activation_id": "act_0002_property_authz",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "The response exposes order state data (order_id and event list) belonging to a business object. This is a read-only exposure with no writable fields and no role/ownership properties observed, so property-level authorization relevance is conditional.",
+      "evidence_refs": [
+        {
+          "ref": "response:case_005_t003",
+          "role": "property_exposure",
+          "excerpt_summary": "JSON properties order_id and events returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "property_context": {
+          "fields": [
+            "order_id",
+            "events"
+          ],
+          "sensitive_fields": [],
+          "role_fields": [],
+          "state_fields": [
+            "events"
+          ],
+          "observed_write_context": "UNKNOWN"
+        },
+        "object_context": {
+          "type": "order",
+          "references": [
+            "2001"
+          ],
+          "ownership": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "read_order_audit"
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.35
+    },
+    {
+      "activation_id": "act_97f5af45_001",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": "HIGH",
+      "reasoning_summary": "PUT /api/orders/2001/status mutates a specific business object (order 2001) identified by a path object reference; response echoes order_id and changed_by, indicating an ownership/identity boundary that warrants object-level authorization assessment.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "object reference in path and state mutation body",
+          "excerpt_summary": "PUT /api/orders/2001/status with JSON body state=CLOSED",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t002",
+          "role": "object state change confirmation with changed_by identity",
+          "excerpt_summary": "order_id 2001, previous_state OPEN, state CLOSED, changed_by user-42",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "order",
+          "references": [
+            "2001"
+          ],
+          "ownership": "UNKNOWN",
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "UPDATE",
+          "action": "update_order_status",
+          "target": "UNKNOWN"
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [
+        {
+          "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+          "trigger_reason": "State-changing order operation may carry role/privilege boundary",
+          "evidence_refs": [
+            "request:case_005_t002",
+            "response:case_005_t002"
+          ]
+        },
+        {
+          "capability_id": "BUSINESS.STATE_TRANSITION",
+          "trigger_reason": "Order state transition OPEN->CLOSED observed",
+          "evidence_refs": [
+            "request:case_005_t002",
+            "response:case_005_t002"
+          ]
+        }
+      ],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.8
+    },
+    {
+      "activation_id": "act_97f5af45_002",
+      "capability_id": "BUSINESS.STATE_TRANSITION",
+      "activation": "active",
+      "scope": "ENDPOINT",
+      "target_refs": [
+        "endpoint:endpoint_0003"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Endpoint PUT /api/orders/{p0}/status is a state-machine transition for orders; request supplies target state CLOSED and response reports previous_state OPEN -> CLOSED, showing a stateful business workflow transition. No explicit flow was supplied, so scope is ENDPOINT.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "state transition input",
+          "excerpt_summary": "body sets state=CLOSED",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t002",
+          "role": "observed state transition",
+          "excerpt_summary": "previous_state OPEN, state CLOSED",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "state_context": {
+          "fields": [
+            "state"
+          ],
+          "observed_states": [
+            "OPEN",
+            "CLOSED"
+          ],
+          "state_semantics": "order_status_enum"
+        },
+        "workflow_context": {
+          "transitions": [
+            "OPEN->CLOSED"
+          ],
+          "steps": [
+            "update_status"
+          ],
+          "dependencies": [],
+          "related_endpoints": []
+        },
+        "replay_context": {
+          "indicators": {},
+          "operation_repeatability": "UNKNOWN"
+        }
+      },
+      "spawned_capabilities": [
+        {
+          "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+          "trigger_reason": "State transition targets a specific order object",
+          "evidence_refs": [
+            "request:case_005_t002",
+            "response:case_005_t002"
+          ]
+        }
+      ],
+      "priority_hint": "HIGH",
+      "confidence_score": 0.65
+    },
+    {
+      "activation_id": "act_97f5af45_003",
+      "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Status change operation on an order (closing order with a reason) is a sensitive business function; response identifies changed_by, suggesting a privilege boundary for who may perform the transition. Role model unclear.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "privileged status-change operation",
+          "excerpt_summary": "PUT order status to CLOSED",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t002",
+          "role": "actor attribution",
+          "excerpt_summary": "changed_by user-42",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "operation_context": {
+          "action": "update_order_status",
+          "target": "UNKNOWN",
+          "sensitivity": "order_state_mutation"
+        },
+        "authorization_context": {
+          "role_clues": [],
+          "privilege_clues": [
+            "changed_by attribution"
+          ],
+          "permission_model": "UNKNOWN"
+        },
+        "identity_context": {
+          "identity_refs": [
+            "synthetic-user-42"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.55
+    },
+    {
+      "activation_id": "act_97f5af45_004",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "Request body writes a business-control property (state) on the order object; writable state/reason attributes may have attribute-level authorization semantics.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "writable state property",
+          "excerpt_summary": "JSON body fields state, reason",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t002",
+          "role": "state property echo",
+          "excerpt_summary": "state CLOSED returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "property_context": {
+          "fields": [
+            "state",
+            "reason"
+          ],
+          "sensitive_fields": [
+            "state"
+          ],
+          "role_fields": [],
+          "state_fields": [
+            "state"
+          ],
+          "observed_write_context": "UNKNOWN"
+        },
+        "object_context": {
+          "type": "order",
+          "references": [
+            "2001"
+          ],
+          "ownership": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "UPDATE",
+          "action": "update_order_status"
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.55
+    },
+    {
+      "activation_id": "act_97f5af45_005",
+      "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Sensitive order-status mutation is identity-dependent; traffic shows a synthetic session, but lifecycle of session enforcement cannot be verified from this single request.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "sensitive operation",
+          "excerpt_summary": "order status PUT",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_005_t002",
+          "role": "successful mutation",
+          "excerpt_summary": "200 with state CLOSED",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "endpoint_context": {
+          "path": "/api/orders/{p0}/status",
+          "method": "PUT",
+          "endpoint_id": "endpoint_0003"
+        },
+        "operation_context": {
+          "intent": "update_order_status",
+          "resource_type": "order",
+          "sensitivity": "order_state_mutation"
+        },
+        "authentication_context": {
+          "credential_present": "UNKNOWN",
+          "credential_types": [
+            "synthetic_session"
+          ],
+          "identity_observed": true
+        },
+        "response_context": {
+          "status": 200,
+          "resource_returned": true
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.4
+    },
+    {
+      "activation_id": "act_97f5af45_006",
+      "capability_id": "AUTH.SESSION_LIFECYCLE",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Auth context indicates an authenticated principal via synthetic_session, but no credential or lifecycle operation (login/logout/refresh) is captured here.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_005_t002",
+          "role": "authenticated request under session",
+          "excerpt_summary": "auth_context authenticated true, synthetic_session",
+          "source": "REQUEST"
+        }
+      ],
+      "slots": {
+        "credential_context": {
+          "locations": [],
+          "format_hints": {},
+          "credential_types": [
+            "synthetic_session"
+          ],
+          "identity_binding": "UNKNOWN"
+        },
+        "session_flow": {
+          "related_endpoints": [],
+          "observed_steps": [],
+          "lifecycle_operations": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.3
+    }
+  ],
+  "unmapped_clues": [
+    {
+      "clue_id": "clue_0002_flow_ref_mismatch",
+      "mapping_status": "UNMAPPED"
+    }
+  ],
+  "analysis_summary": "Validated 3 independent partitions; no cross-partition semantic merge was inferred."
+}

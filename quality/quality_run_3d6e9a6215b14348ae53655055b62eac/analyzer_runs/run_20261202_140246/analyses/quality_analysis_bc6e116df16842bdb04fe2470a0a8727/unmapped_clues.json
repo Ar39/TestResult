@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_0001_unauthenticated_search",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_007_t001"
+    ],
+    "clue_type": "unauthenticated_api_access",
+    "description": "A search API under /api/ is reachable with no credentials (auth_context.authenticated=false) and returns user/article data; if this endpoint is intended to be protected, unauthenticated access would be a boundary concern, though the help.example.invalid host and query values suggest a public help search.",
+    "observed_values": [
+      "authenticated=false",
+      "status=200",
+      "path=/api/user/search"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_007_t001",
+        "role": "unauthenticated request",
+        "excerpt_summary": "No cookies/auth headers present",
+        "source": "REQUEST"
+      },
+      {
+        "ref": "response:case_007_t001",
+        "role": "successful unauthenticated response",
+        "excerpt_summary": "200 with article result",
+        "source": "RESPONSE"
+      }
+    ],
+    "related_capability_ids": [
+      "AUTH.UNAUTHENTICATED_ACCESS",
+      "ACCESS.FUNCTION_AUTHORIZATION"
+    ],
+    "mapping_status": "PARTIAL",
+    "mapping_confidence": 0.4,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "LOW",
+    "review_notes": "Public help-search semantics make an access-control concern unlikely; verify intended exposure of /api endpoints on this host."
+  }
+]

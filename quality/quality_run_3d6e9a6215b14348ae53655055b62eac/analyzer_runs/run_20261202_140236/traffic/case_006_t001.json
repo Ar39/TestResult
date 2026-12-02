@@ -1,0 +1,83 @@
+{
+  "traffic_id": "case_006_t001",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "POST",
+    "scheme": "https",
+    "host": "privacy.example.invalid",
+    "port": 443,
+    "path": "/api/privacy/consent/revoke",
+    "raw_target": "/api/privacy/consent/revoke",
+    "query": {},
+    "headers": [
+      {
+        "name": "Host",
+        "value": "privacy.example.invalid"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_006"
+      }
+    ],
+    "cookies": {},
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"consent_id\":\"consent-22\",\"purpose\":\"analytics\",\"revoked\":true}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 64,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "consent_id": "consent-22",
+        "purpose": "analytics",
+        "revoked": true
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"consent_id\":\"consent-22\",\"analytics\":\"REVOKED\",\"recorded\":true}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 65,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "consent_id": "consent-22",
+        "analytics": "REVOKED",
+        "recorded": true
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": true,
+    "principal_ref": "synthetic-privacy-user",
+    "credential_ref": null,
+    "auth_types": [
+      "synthetic_session"
+    ]
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

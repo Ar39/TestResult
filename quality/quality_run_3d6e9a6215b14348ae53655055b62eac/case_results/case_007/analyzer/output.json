@@ -1,0 +1,186 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_bc6e116df16842bdb04fe2470a0a8727",
+  "traffic_context_id": "run_20261202_140246:quality_analysis_bc6e116df16842bdb04fe2470a0a8727",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [
+    {
+      "activation_id": "act_0001_query_interpretation",
+      "capability_id": "INPUT.QUERY_INTERPRETATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "GET /api/user/search takes a user-controlled 'user_id' query parameter and returns a JSON result set echoing the query with a result_count and took_ms, indicating backend retrieval/search semantics behind the input.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_007_t001",
+          "role": "search input parameter",
+          "excerpt_summary": "Query params user_id and view on /api/user/search",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_007_t001",
+          "role": "search result response",
+          "excerpt_summary": "JSON with query, result_count, results array, took_ms",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "input_context": {
+          "parameters": [
+            "user_id",
+            "view"
+          ],
+          "input_locations": [
+            "query"
+          ],
+          "input_semantics": {
+            "user_id": "search term echoed back as query",
+            "view": "display context"
+          }
+        },
+        "processing_context": {
+          "query_operations": [
+            "search"
+          ],
+          "retrieval_semantics": "keyword/token lookup returning matching articles",
+          "backend_context": "UNKNOWN"
+        },
+        "response_context": {
+          "behavioral_hints": {
+            "echoes_query": true,
+            "result_count": 1
+          },
+          "structure": {
+            "fields": [
+              "query",
+              "result_count",
+              "results",
+              "took_ms"
+            ]
+          }
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.6
+    },
+    {
+      "activation_id": "act_0002_object_authorization",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "The request addresses a user-named resource (user_id) resolved to an article object (article_id) and returns it unauthenticated; an object lookup boundary with ownership/authorization semantics is plausible though this appears to be public help content.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_007_t001",
+          "role": "object reference input",
+          "excerpt_summary": "user_id=getting-started used as object identifier",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_007_t001",
+          "role": "object returned",
+          "excerpt_summary": "Single article object {article_id,title} returned",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "article",
+          "references": [
+            "getting-started"
+          ],
+          "ownership": "UNKNOWN",
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "READ",
+          "action": "search_lookup",
+          "target": {
+            "article_id": "getting-started"
+          }
+        },
+        "identity_context": {
+          "identity_observed": false,
+          "identity_refs": [],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.35
+    },
+    {
+      "activation_id": "act_0003_api_sensitive_exposure",
+      "capability_id": "API.SENSITIVE_EXPOSURE",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "The JSON response exposes a query-echo field and timing (took_ms) plus internal article identifiers; sensitivity is low for help content but the query echo and timing could aid enumeration, so exposure warrants a light check.",
+      "evidence_refs": [
+        {
+          "ref": "response:case_007_t001",
+          "role": "response body inspection",
+          "excerpt_summary": "JSON echoes query, article_id, and took_ms timing",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "exposure_context": {
+          "items": [
+            "query",
+            "article_id",
+            "took_ms"
+          ],
+          "sensitivity": {
+            "level": "LOW",
+            "note": "help article content appears public"
+          },
+          "exposure_locations": [
+            "response_body"
+          ],
+          "exposure_type": "input_echo_and_timing"
+        },
+        "endpoint_context": {
+          "path": "/api/user/search",
+          "method": "GET",
+          "operation_intent": "search"
+        },
+        "response_context": {
+          "content_type": "application/json",
+          "status": 200,
+          "structure": {
+            "fields": [
+              "query",
+              "result_count",
+              "results",
+              "took_ms"
+            ]
+          }
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.3
+    }
+  ],
+  "unmapped_clues": [
+    {
+      "clue_id": "clue_0001_unauthenticated_search",
+      "mapping_status": "PARTIAL"
+    }
+  ],
+  "analysis_summary": "Single unauthenticated GET /api/user/search on help.example.invalid with user_id/view query parameters returning a JSON article lookup. Query/search retrieval semantics are clearly present (INPUT.QUERY_INTERPRETATION active). Object-reference and minor exposure signals exist but at low sensitivity given help-content semantics, so those are conditional. No file, execution, callback, or workflow semantics were observed. An unauthenticated-access clue is retained for review rather than a strong activation."
+}

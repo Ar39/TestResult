@@ -1,0 +1,32 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_0002_flow_ref_mismatch",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_005_t003"
+    ],
+    "clue_type": "data_quality_reference_mismatch",
+    "description": "The traffic record carries flow_ref flow:unrelated_endpoint_0002, but the partition supplies no flows, so no Flow is established. Workflow semantics must not be inferred from this field; noted for data-quality review only.",
+    "observed_values": [
+      "flow:unrelated_endpoint_0002",
+      "flows_supplied=0"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_005_t003",
+        "role": "source_partition_metadata",
+        "excerpt_summary": "flow_ref present but flow_refs list empty",
+        "source": "REQUEST"
+      }
+    ],
+    "related_capability_ids": [
+      "BUSINESS.STATE_TRANSITION"
+    ],
+    "mapping_status": "UNMAPPED",
+    "mapping_confidence": 0.2,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "LOW",
+    "review_notes": "No capability activation derived from this field; flagging only the inconsistency between flow_ref and the empty flow partition."
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_0128_001",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_006_t001"
+    ],
+    "clue_type": "privacy_consent_management",
+    "description": "Request performs a privacy consent revocation for a specific consent record and a named purpose (analytics). Consent management operations may carry integrity concerns (revoking/altering another principal's consent, purpose scoping). The registry has no dedicated privacy-consent capability; related only to object/state capabilities.",
+    "observed_values": [
+      "consent-22",
+      "analytics",
+      true,
+      "REVOKED"
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_006_t001",
+        "role": "consent revocation request",
+        "excerpt_summary": "consent_id=consent-22, purpose=analytics, revoked=true",
+        "source": "REQUEST"
+      },
+      {
+        "ref": "response:case_006_t001",
+        "role": "consent state confirmation",
+        "excerpt_summary": "analytics=REVOKED, recorded=true",
+        "source": "RESPONSE"
+      }
+    ],
+    "related_capability_ids": [
+      "ACCESS.OBJECT_AUTHORIZATION",
+      "BUSINESS.STATE_TRANSITION"
+    ],
+    "mapping_status": "PARTIAL",
+    "mapping_confidence": 0.4,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "MEDIUM",
+    "review_notes": "Synthetic quality case; consent record ownership and cross-principal revocation behavior not observable in traffic."
+  }
+]

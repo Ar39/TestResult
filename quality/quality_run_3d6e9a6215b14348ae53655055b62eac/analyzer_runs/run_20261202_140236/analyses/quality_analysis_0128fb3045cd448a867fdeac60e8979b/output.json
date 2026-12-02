@@ -1,0 +1,266 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_0128fb3045cd448a867fdeac60e8979b",
+  "traffic_context_id": "run_20261202_140236:quality_analysis_0128fb3045cd448a867fdeac60e8979b",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [
+    {
+      "activation_id": "act_0128_001",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_006_t001"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "The request revokes a specific consent object identified by consent_id in the JSON body, and the response confirms mutation of that same object. Accessing/modifying a per-record object (consent-22) implies an object ownership/authorization boundary worth assessing; ownership context itself is not observable.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_006_t001",
+          "role": "object reference in body",
+          "excerpt_summary": "POST /api/privacy/consent/revoke with consent_id=consent-22, purpose=analytics, revoked=true",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_006_t001",
+          "role": "object mutation confirmation",
+          "excerpt_summary": "200 OK returning consent_id=consent-22 with analytics=REVOKED and recorded=true",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "object_context": {
+          "type": "consent_record",
+          "references": [
+            "consent-22"
+          ],
+          "ownership": "UNKNOWN",
+          "tenant_context": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "UPDATE",
+          "action": "revoke_consent",
+          "target": {
+            "consent_id": "consent-22",
+            "purpose": "analytics"
+          }
+        },
+        "identity_context": {
+          "identity_observed": true,
+          "identity_refs": [
+            "synthetic-privacy-user"
+          ],
+          "role_context": []
+        }
+      },
+      "spawned_capabilities": [
+        {
+          "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+          "trigger_reason": "Object mutation operation may have function-level authorization boundaries",
+          "evidence_refs": [
+            "request:case_006_t001",
+            "response:case_006_t001"
+          ]
+        }
+      ],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.6
+    },
+    {
+      "activation_id": "act_0128_002",
+      "capability_id": "BUSINESS.STATE_TRANSITION",
+      "activation": "active",
+      "scope": "ENDPOINT",
+      "target_refs": [
+        "endpoint:endpoint_0001"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "The operation transitions a consent record to a REVOKED state (response analytics=REVOKED, recorded=true), a business/privacy state change with transition semantics. Only a single step is observed, so workflow completeness is unclear.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_006_t001",
+          "role": "state change request",
+          "excerpt_summary": "revoked=true requested for consent-22 purpose analytics",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_006_t001",
+          "role": "resulting state confirmation",
+          "excerpt_summary": "analytics=REVOKED, recorded=true",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "state_context": {
+          "fields": [
+            "revoked",
+            "analytics"
+          ],
+          "observed_states": [
+            "REVOKED"
+          ],
+          "state_semantics": "consent revocation state change"
+        },
+        "workflow_context": {
+          "transitions": [
+            {
+              "from": "UNKNOWN",
+              "to": "REVOKED"
+            }
+          ],
+          "steps": [
+            "revoke"
+          ],
+          "dependencies": [],
+          "related_endpoints": [
+            "/api/privacy/consent/revoke"
+          ]
+        },
+        "replay_context": {
+          "indicators": {
+            "idempotency_key_observed": false
+          },
+          "operation_repeatability": "UNKNOWN"
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.55
+    },
+    {
+      "activation_id": "act_0128_003",
+      "capability_id": "API.PROPERTY_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_006_t001"
+      ],
+      "confidence": "MEDIUM",
+      "reasoning_summary": "The JSON request body writes the state property 'revoked' and identifies purpose 'analytics' against a specific consent object; the response reflects these property changes. Writable state properties on a consent object have attribute-level authorization relevance.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_006_t001",
+          "role": "writable properties",
+          "excerpt_summary": "body fields consent_id, purpose, revoked",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_006_t001",
+          "role": "response property relationship",
+          "excerpt_summary": "response echoes consent_id and analytics=REVOKED",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "property_context": {
+          "fields": [
+            "consent_id",
+            "purpose",
+            "revoked"
+          ],
+          "sensitive_fields": [
+            "revoked",
+            "purpose"
+          ],
+          "role_fields": [],
+          "state_fields": [
+            "revoked"
+          ],
+          "observed_write_context": {
+            "method": "POST",
+            "properties_written": [
+              "revoked",
+              "purpose"
+            ]
+          }
+        },
+        "object_context": {
+          "type": "consent_record",
+          "references": [
+            "consent-22"
+          ],
+          "ownership": "UNKNOWN"
+        },
+        "operation_context": {
+          "access_mode": "UPDATE",
+          "action": "revoke_consent"
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "MEDIUM",
+      "confidence_score": 0.55
+    },
+    {
+      "activation_id": "act_0128_004",
+      "capability_id": "INPUT.STRUCTURED_PARSER",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_006_t001"
+      ],
+      "confidence": "LOW",
+      "reasoning_summary": "Both request and response use application/json structured payloads parsed into typed fields (booleans, strings). The structured-payload signal is present but server-side parser semantics are not directly observable, so relevance is conditional.",
+      "evidence_refs": [
+        {
+          "ref": "request:case_006_t001",
+          "role": "structured request body",
+          "excerpt_summary": "application/json body with consent_id, purpose, revoked",
+          "source": "REQUEST"
+        },
+        {
+          "ref": "response:case_006_t001",
+          "role": "structured response body",
+          "excerpt_summary": "application/json response body",
+          "source": "RESPONSE"
+        }
+      ],
+      "slots": {
+        "payload_context": {
+          "content_type": "application/json",
+          "format_hints": [
+            "json"
+          ],
+          "type_metadata": [
+            "boolean",
+            "string"
+          ],
+          "structure": {
+            "consent_id": "string",
+            "purpose": "string",
+            "revoked": "boolean"
+          },
+          "parser_semantics": "UNKNOWN"
+        },
+        "input_context": {
+          "parameters": [
+            "consent_id",
+            "purpose",
+            "revoked"
+          ],
+          "input_locations": [
+            "body"
+          ]
+        },
+        "response_context": {
+          "content_type": "application/json",
+          "structure": {
+            "consent_id": "string",
+            "analytics": "string",
+            "recorded": "boolean"
+          }
+        }
+      },
+      "spawned_capabilities": [],
+      "priority_hint": "LOW",
+      "confidence_score": 0.35
+    }
+  ],
+  "unmapped_clues": [
+    {
+      "clue_id": "clue_0128_001",
+      "mapping_status": "PARTIAL"
+    }
+  ],
+  "analysis_summary": "Single captured interaction: POST /api/privacy/consent/revoke on privacy.example.invalid revokes consent-22 for purpose 'analytics' and the response confirms state REVOKED. Authenticated context is present (synthetic_session) but no real credentials are observable. Activations cover object authorization, business state transition, property authorization, and conditional structured parser relevance. An unmapped privacy-consent-management clue is retained for review. No vulnerability is asserted."
+}

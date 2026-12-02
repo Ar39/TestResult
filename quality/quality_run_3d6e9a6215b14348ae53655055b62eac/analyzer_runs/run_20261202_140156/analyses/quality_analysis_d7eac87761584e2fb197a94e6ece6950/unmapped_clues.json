@@ -1,0 +1,42 @@
+[
+  {
+    "schema_version": "2.0.0",
+    "clue_id": "clue_d7eac877_001",
+    "scope": "REQUEST",
+    "target_refs": [
+      "traffic:case_004_t002"
+    ],
+    "clue_type": "client_supplied_price_and_discount",
+    "description": "Checkout request supplies both price (50) and discount (20) alongside quantity 2 and currency USD, while the response reports charged=80. Client-controlled price/discount values feeding a server charge are a business-logic integrity concern worth manual review.",
+    "observed_values": [
+      50,
+      20,
+      2,
+      "USD",
+      80
+    ],
+    "evidence_refs": [
+      {
+        "ref": "request:case_004_t002",
+        "role": "client business values",
+        "excerpt_summary": "price 50, discount 20, quantity 2",
+        "source": "REQUEST"
+      },
+      {
+        "ref": "response:case_004_t002",
+        "role": "charged amount",
+        "excerpt_summary": "charged 80",
+        "source": "RESPONSE"
+      }
+    ],
+    "related_capability_ids": [
+      "BUSINESS.VALUE_INTEGRITY",
+      "API.PROPERTY_AUTHORIZATION"
+    ],
+    "mapping_status": "MAPPED",
+    "mapping_confidence": 0.85,
+    "recommended_action": "RETAIN_FOR_REVIEW",
+    "risk_hint": "MEDIUM",
+    "review_notes": "Represented by BUSINESS.VALUE_INTEGRITY; charge-vs-input consistency (e.g., 2*50 vs 50-20) is not verifiable from this single capture."
+  }
+]
