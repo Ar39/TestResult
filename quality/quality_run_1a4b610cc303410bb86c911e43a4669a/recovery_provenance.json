@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Phase 2F-2 Recovery Fix offline test and artifact provenance",
+  "git": {
+    "commit_sha": "fbe1b95511c2d67a1395358d1354a2be39fb7fd0",
+    "working_tree_clean": false,
+    "commit_sha_scope": "Base commit only. The dirty working tree contains the Recovery Fix and is not represented completely by this SHA.",
+    "modified_or_untracked_paths": [
+      "src/decision_pentest/semantic/analyzer.py",
+      "src/decision_pentest/semantic/partition_contract.py",
+      "src/decision_pentest/semantic/quality.py",
+      "src/decision_pentest/semantic/quality_runner.py",
+      "tests/test_semantic_analyzer.py",
+      "tests/semantic_quality/test_partition_contract.py",
+      "tests/semantic_quality/test_evaluator.py",
+      "tests/semantic_quality/test_quality_runner.py"
+    ],
+    "commit_or_push_performed": false
+  },
+  "dataset": {
+    "path": "tests/semantic_quality/dataset",
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "fingerprint_sha256": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "modified": false,
+    "validation_result": "PASS: 7 selected cases"
+  },
+  "schema_registry_sha256": {
+    "contracts/v2/registry/capability_registry.json": "403bda9c01a5695c1a4380f47c636898ea51b63f779bee5ee645a21f5788df57",
+    "contracts/v2/schemas/semantic_analyzer_output_v2.schema.json": "ffd210d510a309e8d7d3f248501a63302eef4df9a01109869be583090144ce9a",
+    "contracts/v2/schemas/runtime_question_v2.schema.json": "db1cb73a52cdc8bf8e9d683a3c461bb427f43208c9a5683ce28a5a52d09589dc",
+    "contracts/v2/schemas/unmapped_clue_v2.schema.json": "b6a31f9d24a188c2b46cdca21d3011343d54748086acd27a756c67fae14de0ec"
+  },
+  "source_and_test_sha256": {
+    "src/decision_pentest/semantic/analyzer.py": "905df405cd84fa586ae4b8bb81f549cc1336bf30796e66d0692e4981336466ce",
+    "src/decision_pentest/semantic/partition_contract.py": "7c56d35e407f9e88c3dd30b9de89ecd499ea76444f4baadb773554c3f6940f81",
+    "src/decision_pentest/semantic/quality.py": "de5e2d2fdeda19c6810ba6e35686a3fa08b5fcd416ae9d97e34da6663bfc1ed8",
+    "src/decision_pentest/semantic/quality_runner.py": "12f590e73f864b8cac58e1199d2472a30abbb1c11d71287f75f5662184840371",
+    "tests/test_semantic_analyzer.py": "8dc22b7bf6e1509ddd77061b9857ba133e9280f2bdf8a8efe8f7917f3bc8fd62",
+    "tests/semantic_quality/test_partition_contract.py": "620b37947bb9df4b0bae4c6eeda7e5c68c38890698d7942d8527409bd400f589",
+    "tests/semantic_quality/test_evaluator.py": "a645ca2aa0a7b667c7ffc75d7193ac08c6aa66d60f0b763553ae17b7edd8834c",
+    "tests/semantic_quality/test_quality_runner.py": "9174605e1cbeebf18aac6143372abbe25e9407b6d73fe60918a9ec2383b58e06"
+  },
+  "test_commands": [
+    {
+      "command": "uv run pytest tests/test_semantic_analyzer.py tests/semantic_quality/test_evaluator.py tests/semantic_quality/test_quality_runner.py -q",
+      "timing": "Baseline before changes",
+      "passed": 176,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/test_semantic_analyzer.py -k partition_prompt_failure -q",
+      "timing": "Final Prompt attribution tests",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 109
+    },
+    {
+      "command": "uv run pytest tests/semantic_quality/test_partition_contract.py -q",
+      "timing": "Shared Validator tests",
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/semantic_quality/test_evaluator.py -q",
+      "timing": "Evaluator tests before the final empty-message-only Analyzer hardening; final combined and full suites also passed",
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/semantic_quality/test_quality_runner.py -q",
+      "timing": "Quality Runner tests before the final empty-message-only Analyzer hardening; final combined and full suites also passed",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/test_semantic_analyzer.py -q",
+      "timing": "Analyzer suite before two empty-message parameters were added; final combined and full suites include the final file",
+      "passed": 113,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/test_semantic_analyzer.py tests/semantic_quality/test_partition_contract.py tests/semantic_quality/test_evaluator.py tests/semantic_quality/test_quality_runner.py -q",
+      "timing": "Final focused suites on final source",
+      "passed": 219,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest tests/semantic_quality tests/test_semantic_*.py -q",
+      "timing": "Final complete Semantic suite on final source",
+      "passed": 303,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "uv run pytest -q",
+      "timing": "Final full project suite on final source",
+      "passed": 958,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3
+    },
+    {
+      "command": "uv run ruff check src/decision_pentest/semantic/analyzer.py src/decision_pentest/semantic/partition_contract.py src/decision_pentest/semantic/quality.py src/decision_pentest/semantic/quality_runner.py tests/test_semantic_analyzer.py tests/semantic_quality/test_partition_contract.py tests/semantic_quality/test_evaluator.py tests/semantic_quality/test_quality_runner.py",
+      "timing": "Final modified-file lint",
+      "result": "PASS"
+    },
+    {
+      "command": "uv run decision-pentest semantic-quality validate --dataset tests/semantic_quality/dataset",
+      "timing": "Offline dataset validation",
+      "result": "PASS",
+      "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7"
+    }
+  ],
+  "non_gating_existing_issues": [
+    {
+      "command": "uv run mypy",
+      "result": "NOT EXECUTED: project configuration supplies no default mypy target"
+    },
+    {
+      "command": "uv run mypy src/decision_pentest",
+      "result": "FAILED: 80 existing errors in 22 files; new partition_contract.py was not listed",
+      "action": "No unrelated source or type configuration was changed"
+    },
+    {
+      "command": "uv run ruff check .",
+      "result": "FAILED: 18 existing lint errors outside the modified files",
+      "action": "Modified-file Ruff check passed; no unrelated cleanup was performed"
+    }
+  ],
+  "official_offline_runs": {
+    "provider": "quality-offline-provider",
+    "model": "quality-offline-model",
+    "real_provider_calls": 0,
+    "normal": {
+      "quality_run_id": "quality_run_1a4b610cc303410bb86c911e43a4669a",
+      "path": "runs/quality/quality_run_1a4b610cc303410bb86c911e43a4669a",
+      "harness_status": "COMPLETED",
+      "evaluation_status": "FAIL",
+      "evaluation_note": "Deterministic offline transport-valid responses are not a semantic quality baseline; all seven cases entered metrics evaluation.",
+      "evaluated_case_count": 7,
+      "offline_resume_without_provider_construction": "PASS",
+      "partition_summary": {
+        "prepared_partition_count": 9,
+        "attempted_partition_count": 9,
+        "provider_call_count": 9,
+        "response_received_count": 9,
+        "raw_response_count": 9,
+        "parse_success_count": 9,
+        "parse_failed_partition_count": 0,
+        "validation_success_count": 9,
+        "validation_failed_partition_count": 0,
+        "validated_partition_count": 9,
+        "prompt_failed_partition_count": 0,
+        "budget_failed_partition_count": 0,
+        "provider_failed_partition_count": 0,
+        "persistence_failed_partition_count": 0,
+        "not_executed_partition_count": 0
+      },
+      "provider_attempt_count": 9,
+      "provider_call_count": 9,
+      "internal_raw_response_count": 9,
+      "copied_raw_response_count": 9
+    },
+    "first_prompt_failure": {
+      "quality_run_id": "quality_run_072f1fbc573e4642b961b303e8ee7bdb",
+      "path": "runs/quality/quality_run_072f1fbc573e4642b961b303e8ee7bdb",
+      "partition_statuses": ["PROMPT_FAILED", "NOT_EXECUTED", "NOT_EXECUTED"],
+      "provider_call_count": 0,
+      "raw_response_count": 0,
+      "metrics_included": false,
+      "failure_category": "CONTEXT_PREPARATION_FAILURE",
+      "empty_exception_message_handling": "PASS"
+    },
+    "second_prompt_failure": {
+      "quality_run_id": "quality_run_0f21f743554b4013bd30a85c35fcd7ac",
+      "path": "runs/quality/quality_run_0f21f743554b4013bd30a85c35fcd7ac",
+      "partition_statuses": ["VALIDATED", "PROMPT_FAILED", "NOT_EXECUTED"],
+      "provider_call_count": 1,
+      "raw_response_count": 1,
+      "metrics_included": false,
+      "failure_category": "CONTEXT_PREPARATION_FAILURE"
+    }
+  },
+  "offline_repeatability_check": {
+    "comparison_run_id": "quality_run_84cf55d09f9a4072994332d7c73d1c76",
+    "result": "PASS",
+    "detail": "Metrics and case outcomes are identical after normalizing run/partition IDs and timing. The unnormalized comparison differed only at 12 run-specific Partition ID fields.",
+    "baseline_limit": "This is a repeated offline-run consistency check, not a real-Provider quality baseline comparison."
+  },
+  "exploratory_runs_retained": [
+    {
+      "quality_run_id": "quality_run_84cf55d09f9a4072994332d7c73d1c76",
+      "role": "Initial normal offline run and forbidden-Provider resume"
+    },
+    {
+      "quality_run_id": "quality_run_9841c212984e442282e111e9b1a8ee96",
+      "role": "Initial verification script used an incorrect global counter and raised NameError on the first Prompt; the Analyzer correctly persisted PROMPT_FAILED with zero Provider calls. The assertion expected the second Partition, so that command exited nonzero. The run is retained and not used as the official second-Partition case."
+    },
+    {
+      "quality_run_id": "quality_run_e70ac5ea9a5f4ec384f863e8bf11d2b4",
+      "role": "Corrected exploratory second-Prompt failure run"
+    }
+  ],
+  "historical_compatibility": {
+    "run_id": "quality_run_3d6e9a6215b14348ae53655055b62eac",
+    "result": "REJECTED BY NEW CONTRACT",
+    "reason": "Historical partition_summary lacks prompt_failed_partition_count; copied case_results also predate local Raw Artifact copies.",
+    "action": "No migration, repair, generated response, or historical run overwrite was performed.",
+    "legacy_note": "Artifacts with no Partition execution fields retain the pre-existing explicit LEGACY/UNAVAILABLE compatibility path; the strict shared contract applies to new-format Partition execution records."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_d21aca3a677e4a1db4e4a7d58286fad8",
+  "traffic_context_id": "run_20261202_163214:quality_analysis_d21aca3a677e4a1db4e4a7d58286fad8",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [],
+  "unmapped_clues": [],
+  "analysis_summary": "Deterministic offline transport-valid response; not a quality baseline."
+}

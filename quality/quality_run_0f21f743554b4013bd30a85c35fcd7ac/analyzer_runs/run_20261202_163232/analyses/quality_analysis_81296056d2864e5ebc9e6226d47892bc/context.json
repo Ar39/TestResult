@@ -1,0 +1,343 @@
+{
+  "partitions": [
+    {
+      "traffic_context_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc",
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001",
+      "partition_index": 1,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t001"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0001"
+      ],
+      "flow_refs": [],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0001",
+          "scheme": "https",
+          "host": "orders.example.invalid",
+          "method": "GET",
+          "path": "/api/orders/{p0}",
+          "traffic_ids": [
+            "case_005_t001"
+          ],
+          "path_examples": [
+            "/api/orders/2001"
+          ]
+        }
+      ],
+      "flows": [],
+      "traffic": [
+        {
+          "traffic_id": "case_005_t001",
+          "target_ref": "traffic:case_005_t001",
+          "request_ref": "request:case_005_t001",
+          "response_ref": "response:case_005_t001",
+          "endpoint_ref": "endpoint:endpoint_0001",
+          "flow_ref": "flow:unrelated_endpoint_0001",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "orders.example.invalid",
+            "port": 443,
+            "path": "/api/orders/2001",
+            "raw_target": "/api/orders/2001",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "orders.example.invalid"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_005"
+              }
+            ],
+            "cookies": {},
+            "content_type": null,
+            "body": null
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"order_id\":\"2001\",\"owner\":\"user-42\",\"state\":\"OPEN\",\"note\":\"order detail\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 74,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "order_id": "2001",
+                "owner": "user-42",
+                "state": "OPEN",
+                "note": "order detail"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    },
+    {
+      "traffic_context_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc",
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0002",
+      "partition_index": 2,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t003"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0002"
+      ],
+      "flow_refs": [],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0002",
+          "scheme": "https",
+          "host": "orders.example.invalid",
+          "method": "GET",
+          "path": "/api/orders/{p0}/audit",
+          "traffic_ids": [
+            "case_005_t003"
+          ],
+          "path_examples": [
+            "/api/orders/2001/audit"
+          ]
+        }
+      ],
+      "flows": [],
+      "traffic": [
+        {
+          "traffic_id": "case_005_t003",
+          "target_ref": "traffic:case_005_t003",
+          "request_ref": "request:case_005_t003",
+          "response_ref": "response:case_005_t003",
+          "endpoint_ref": "endpoint:endpoint_0002",
+          "flow_ref": "flow:unrelated_endpoint_0002",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "orders.example.invalid",
+            "port": 443,
+            "path": "/api/orders/2001/audit",
+            "raw_target": "/api/orders/2001/audit",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "orders.example.invalid"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_005"
+              }
+            ],
+            "cookies": {},
+            "content_type": null,
+            "body": null
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"order_id\":\"2001\",\"events\":[\"OPEN\",\"CLOSED\"]}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 46,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "order_id": "2001",
+                "events": [
+                  "OPEN",
+                  "CLOSED"
+                ]
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    },
+    {
+      "traffic_context_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc",
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0003",
+      "partition_index": 3,
+      "partition_count": 3,
+      "traffic_ids": [
+        "case_005_t002"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0003"
+      ],
+      "flow_refs": [],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0003",
+          "scheme": "https",
+          "host": "orders.example.invalid",
+          "method": "PUT",
+          "path": "/api/orders/{p0}/status",
+          "traffic_ids": [
+            "case_005_t002"
+          ],
+          "path_examples": [
+            "/api/orders/2001/status"
+          ]
+        }
+      ],
+      "flows": [],
+      "traffic": [
+        {
+          "traffic_id": "case_005_t002",
+          "target_ref": "traffic:case_005_t002",
+          "request_ref": "request:case_005_t002",
+          "response_ref": "response:case_005_t002",
+          "endpoint_ref": "endpoint:endpoint_0003",
+          "flow_ref": "flow:unrelated_endpoint_0003",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "PUT",
+            "scheme": "https",
+            "host": "orders.example.invalid",
+            "port": 443,
+            "path": "/api/orders/2001/status",
+            "raw_target": "/api/orders/2001/status",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "orders.example.invalid"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_005"
+              }
+            ],
+            "cookies": {},
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"state\":\"CLOSED\",\"reason\":\"customer resolved\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 47,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "state": "CLOSED",
+                "reason": "customer resolved"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": null,
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"order_id\":\"2001\",\"previous_state\":\"OPEN\",\"state\":\"CLOSED\",\"changed_by\":\"user-42\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 83,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "order_id": "2001",
+                "previous_state": "OPEN",
+                "state": "CLOSED",
+                "changed_by": "user-42"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-user-42",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    }
+  ],
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 3,
+    "prepared_traffic_count": 3,
+    "covered_traffic_count": 3,
+    "covered_traffic_ids": [
+      "case_005_t001",
+      "case_005_t003",
+      "case_005_t002"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 3,
+    "flow_count": 0,
+    "partition_count": 3,
+    "exclusions": []
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "analysis_id": "quality_analysis_50d39707a7e0400eabc4242e3e9f4085",
+  "provider": "quality-offline-provider",
+  "model": "quality-offline-model",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 1,
+  "endpoint_count": 1,
+  "partition_count": 1,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_002_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  },
+  "analysis_status": "COMPLETE",
+  "partition_records": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001",
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 1833,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "offline-2",
+      "raw_response_ref": "raw/run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001.json",
+      "latency_ms": 19.015,
+      "token_usage": {
+        "prompt_tokens": 7,
+        "completion_tokens": 3,
+        "total_tokens": 10
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 182080,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 16384,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17625
+      }
+    }
+  ],
+  "partition_summary": {
+    "prepared_partition_count": 1,
+    "attempted_partition_count": 1,
+    "provider_call_count": 1,
+    "response_received_count": 1,
+    "raw_response_count": 1,
+    "parse_success_count": 1,
+    "parse_failed_partition_count": 0,
+    "validation_success_count": 1,
+    "validation_failed_partition_count": 0,
+    "validated_partition_count": 1,
+    "prompt_failed_partition_count": 0,
+    "budget_failed_partition_count": 0,
+    "provider_failed_partition_count": 0,
+    "persistence_failed_partition_count": 0,
+    "not_executed_partition_count": 0
+  },
+  "artifact_manifest": {
+    "context": "context.json",
+    "output": "output.json",
+    "unmapped_clues": "unmapped_clues.json",
+    "execution": "execution.json",
+    "raw_responses": [
+      {
+        "partition_id": "run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001",
+        "path": "raw/run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001.json"
+      }
+    ]
+  },
+  "latency_ms": 30.816,
+  "token_usage": {
+    "prompt_tokens": 7,
+    "completion_tokens": 3,
+    "total_tokens": 10
+  },
+  "provider_calls": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001",
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 1833,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "offline-2",
+      "raw_response_ref": "raw/run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001.json",
+      "latency_ms": 19.015,
+      "token_usage": {
+        "prompt_tokens": 7,
+        "completion_tokens": 3,
+        "total_tokens": 10
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 182080,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 16384,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17625
+      }
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": []
+  },
+  "status": "SUCCEEDED",
+  "output_artifact": "/Users/leefz/Downloads/decisionPentest/runs/quality/quality_run_1a4b610cc303410bb86c911e43a4669a/analyzer_runs/run_20261202_163215/analyses/quality_analysis_50d39707a7e0400eabc4242e3e9f4085/output.json"
+}

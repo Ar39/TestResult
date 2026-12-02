@@ -1,0 +1,83 @@
+{
+  "traffic_id": "case_005_t002",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "PUT",
+    "scheme": "https",
+    "host": "orders.example.invalid",
+    "port": 443,
+    "path": "/api/orders/2001/status",
+    "raw_target": "/api/orders/2001/status",
+    "query": {},
+    "headers": [
+      {
+        "name": "Host",
+        "value": "orders.example.invalid"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_005"
+      }
+    ],
+    "cookies": {},
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"state\":\"CLOSED\",\"reason\":\"customer resolved\"}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 47,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "state": "CLOSED",
+        "reason": "customer resolved"
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": null,
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"order_id\":\"2001\",\"previous_state\":\"OPEN\",\"state\":\"CLOSED\",\"changed_by\":\"user-42\"}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 83,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "order_id": "2001",
+        "previous_state": "OPEN",
+        "state": "CLOSED",
+        "changed_by": "user-42"
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": true,
+    "principal_ref": "synthetic-user-42",
+    "credential_ref": null,
+    "auth_types": [
+      "synthetic_session"
+    ]
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

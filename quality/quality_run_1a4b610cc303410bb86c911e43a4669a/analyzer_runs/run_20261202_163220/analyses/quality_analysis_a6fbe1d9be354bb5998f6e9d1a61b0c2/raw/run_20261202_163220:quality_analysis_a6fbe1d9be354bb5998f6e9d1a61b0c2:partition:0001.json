@@ -1,0 +1,3 @@
+{
+  "content": "{\"schema_version\": \"2.0.0\", \"analysis_id\": \"quality_analysis_a6fbe1d9be354bb5998f6e9d1a61b0c2\", \"traffic_context_id\": \"run_20261202_163220:quality_analysis_a6fbe1d9be354bb5998f6e9d1a61b0c2\", \"registry_id\": \"pentest_question_capabilities\", \"registry_version\": \"1.0.0\", \"capability_activations\": [], \"unmapped_clues\": [], \"analysis_summary\": \"Deterministic offline transport-valid response; not a quality baseline.\"}"
+}

@@ -1,0 +1,138 @@
+{
+  "partitions": [
+    {
+      "traffic_context_id": "run_20261202_163220:quality_analysis_a6fbe1d9be354bb5998f6e9d1a61b0c2",
+      "partition_id": "run_20261202_163220:quality_analysis_a6fbe1d9be354bb5998f6e9d1a61b0c2:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_006_t001"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0001"
+      ],
+      "flow_refs": [],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0001",
+          "scheme": "https",
+          "host": "privacy.example.invalid",
+          "method": "POST",
+          "path": "/api/privacy/consent/revoke",
+          "traffic_ids": [
+            "case_006_t001"
+          ],
+          "path_examples": [
+            "/api/privacy/consent/revoke"
+          ]
+        }
+      ],
+      "flows": [],
+      "traffic": [
+        {
+          "traffic_id": "case_006_t001",
+          "target_ref": "traffic:case_006_t001",
+          "request_ref": "request:case_006_t001",
+          "response_ref": "response:case_006_t001",
+          "endpoint_ref": "endpoint:endpoint_0001",
+          "flow_ref": "flow:unrelated_endpoint_0001",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "POST",
+            "scheme": "https",
+            "host": "privacy.example.invalid",
+            "port": 443,
+            "path": "/api/privacy/consent/revoke",
+            "raw_target": "/api/privacy/consent/revoke",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "privacy.example.invalid"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_006"
+              }
+            ],
+            "cookies": {},
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"consent_id\":\"consent-22\",\"purpose\":\"analytics\",\"revoked\":true}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 64,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "consent_id": "consent-22",
+                "purpose": "analytics",
+                "revoked": true
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": "OK",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"consent_id\":\"consent-22\",\"analytics\":\"REVOKED\",\"recorded\":true}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 65,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "consent_id": "consent-22",
+                "analytics": "REVOKED",
+                "recorded": true
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": true,
+            "principal_ref": "synthetic-privacy-user",
+            "credential_ref": null,
+            "auth_types": [
+              "synthetic_session"
+            ]
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    }
+  ],
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_006_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  }
+}

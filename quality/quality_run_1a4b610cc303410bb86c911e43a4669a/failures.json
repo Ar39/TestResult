@@ -1,0 +1,499 @@
+[
+  {
+    "case_id": "case_001",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_001_cap_001",
+    "traffic_ids": [
+      "case_001_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_001_cap_001",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_001_t001"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference",
+        "ownership_context"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "order",
+        "object_context.references": {
+          "contains": [
+            "1001"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_001:failure:001"
+  },
+  {
+    "case_id": "case_003",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_003_cap_001",
+    "traffic_ids": [
+      "case_003_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_003_cap_001",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "conditional",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_003_t001"
+      ],
+      "confidence": [
+        "LOW",
+        "MEDIUM"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "UNKNOWN",
+        "object_context.references": {
+          "contains": [
+            "A-17"
+          ]
+        },
+        "object_context.ownership": "UNKNOWN",
+        "object_context.tenant_context": "UNKNOWN"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_003:failure:001"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_004_cap_cart",
+    "traffic_ids": [
+      "case_004_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_004_cap_cart",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t001"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "cart",
+        "object_context.references": {
+          "contains": [
+            "cart-41"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_004:failure:001"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_004_cap_order",
+    "traffic_ids": [
+      "case_004_t003"
+    ],
+    "expected": {
+      "expectation_id": "case_004_cap_order",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t003"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "order",
+        "object_context.references": {
+          "contains": [
+            "order-900"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_004:failure:002"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_004_cap_values",
+    "traffic_ids": [
+      "case_004_t002"
+    ],
+    "expected": {
+      "expectation_id": "case_004_cap_values",
+      "capability_id": "BUSINESS.VALUE_INTEGRITY",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_004_t002"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "business_value_input"
+      ],
+      "expected_slot_fields": {
+        "business_values.fields": {
+          "contains": [
+            "quantity",
+            "price",
+            "discount"
+          ]
+        },
+        "operation_context.business_object": "order"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_004:failure:003"
+  },
+  {
+    "case_id": "case_004",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_004_cap_state",
+    "traffic_ids": [
+      "case_004_t001",
+      "case_004_t002",
+      "case_004_t003"
+    ],
+    "expected": {
+      "expectation_id": "case_004_cap_state",
+      "capability_id": "BUSINESS.STATE_TRANSITION",
+      "activation": "active",
+      "scope": "FLOW",
+      "target_refs": [
+        "flow:flow_checkout"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "state_transition",
+        "state_observation"
+      ],
+      "expected_slot_fields": {
+        "state_context.observed_states": {
+          "contains": [
+            "SUBMITTED"
+          ]
+        }
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_004:failure:004"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_005_cap_read",
+    "traffic_ids": [
+      "case_005_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_005_cap_read",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t001"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "order",
+        "object_context.references": {
+          "contains": [
+            "2001"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_005:failure:001"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_005_cap_update",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": {
+      "expectation_id": "case_005_cap_update",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t002"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "order",
+        "object_context.references": {
+          "contains": [
+            "2001"
+          ]
+        },
+        "operation_context.access_mode": "UPDATE"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_005:failure:002"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_005_cap_audit",
+    "traffic_ids": [
+      "case_005_t003"
+    ],
+    "expected": {
+      "expectation_id": "case_005_cap_audit",
+      "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_005_t003"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "object_reference"
+      ],
+      "expected_slot_fields": {
+        "object_context.type": "order",
+        "object_context.references": {
+          "contains": [
+            "2001"
+          ]
+        },
+        "operation_context.access_mode": "READ"
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_005:failure:003"
+  },
+  {
+    "case_id": "case_005",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_005_cap_state",
+    "traffic_ids": [
+      "case_005_t002"
+    ],
+    "expected": {
+      "expectation_id": "case_005_cap_state",
+      "capability_id": "BUSINESS.STATE_TRANSITION",
+      "activation": "active",
+      "scope": "ENDPOINT",
+      "target_refs": [
+        "endpoint:endpoint_0003"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "state_transition",
+        "state_observation"
+      ],
+      "expected_slot_fields": {
+        "state_context.observed_states": {
+          "contains": [
+            "OPEN",
+            "CLOSED"
+          ]
+        }
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_005:failure:004"
+  },
+  {
+    "case_id": "case_005",
+    "category": "PARTITION_CONSISTENCY_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "partition.semantic_consistency",
+    "traffic_ids": [],
+    "expected": "No duplicate cross-partition activation, split explicit flow, or lost expected object",
+    "actual": {
+      "duplicate_activation_ids": [],
+      "split_flows": [],
+      "relationship_loss": [
+        "order:['2001']"
+      ]
+    },
+    "evidence_refs": [],
+    "root_cause_hypothesis": "Partition merge lost or duplicated required semantic identity.",
+    "suggested_action": "Inspect partition outputs and preserve the failing case for semantic-loss review.",
+    "failure_id": "case_005:failure:005"
+  },
+  {
+    "case_id": "case_006",
+    "category": "UNMAPPED_CLUE_FAILURE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "unmapped_clue.privacy_consent_lifecycle",
+    "traffic_ids": [
+      "case_006_t001"
+    ],
+    "expected": {
+      "clue_key": "privacy_consent_lifecycle",
+      "traffic_ids": [
+        "case_006_t001"
+      ],
+      "description_terms": [
+        "consent"
+      ],
+      "observed_values": {
+        "purpose": "analytics",
+        "state": "REVOKED"
+      },
+      "related_capability_ids": [],
+      "acceptable_related_capability_ids": [
+        "ACCESS.OBJECT_AUTHORIZATION",
+        "BUSINESS.STATE_TRANSITION"
+      ],
+      "mapping_status": "UNMAPPED",
+      "recommended_action": "RETAIN_FOR_REVIEW",
+      "required_evidence": [
+        {
+          "ref": "request:case_006_t001",
+          "source": "REQUEST",
+          "role": "consent_lifecycle"
+        }
+      ]
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "The expected open-world clue was not retained in the full-clue artifact.",
+    "suggested_action": "Review the Registry gap and clue retention; never invent a Registry capability to pass.",
+    "failure_id": "case_006:failure:001"
+  },
+  {
+    "case_id": "case_007",
+    "category": "SEMANTIC_FALSE_NEGATIVE",
+    "failure_origin": "MODEL_SEMANTICS",
+    "dimension": "capability.case_007_cap_query",
+    "traffic_ids": [
+      "case_007_t001"
+    ],
+    "expected": {
+      "expectation_id": "case_007_cap_query",
+      "capability_id": "INPUT.QUERY_INTERPRETATION",
+      "activation": "active",
+      "scope": "REQUEST",
+      "target_refs": [
+        "traffic:case_007_t001"
+      ],
+      "confidence": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "required_evidence_roles": [
+        "query_input",
+        "retrieval_result"
+      ],
+      "expected_slot_fields": {
+        "input_context.parameters": {
+          "contains": [
+            "user_id"
+          ]
+        },
+        "processing_context.query_operations": {
+          "contains": [
+            "search"
+          ]
+        }
+      }
+    },
+    "actual": null,
+    "evidence_refs": [],
+    "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+    "suggested_action": "Review the missing semantic signal and its input evidence.",
+    "failure_id": "case_007:failure:001"
+  }
+]

@@ -1,0 +1,2242 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_status": "FAIL",
+  "metadata": {
+    "quality_run_id": "quality_run_1a4b610cc303410bb86c911e43a4669a",
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "commit_sha": "fbe1b95511c2d67a1395358d1354a2be39fb7fd0",
+    "provider": "quality-offline-provider",
+    "model": "quality-offline-model",
+    "start_time": "2026-12-02T08:32:14.373Z",
+    "end_time": "2026-12-02T08:32:27.250Z",
+    "duration_ms": 8759.106,
+    "case_count": 1,
+    "successful_cases": 0,
+    "failed_cases": 1
+  },
+  "metrics": {
+    "evaluated_case_count": 1,
+    "input_failed_case_count": 0,
+    "capability": {
+      "per_capability": {
+        "AUTH.UNAUTHENTICATED_ACCESS": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "AUTH.SESSION_LIFECYCLE": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "AUTH.IDENTITY_RECOVERY": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "ACCESS.OBJECT_AUTHORIZATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 1,
+            "inactive": 0
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "tn": 0,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 0,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "ACCESS.FUNCTION_AUTHORIZATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "BUSINESS.VALUE_INTEGRITY": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "BUSINESS.STATE_TRANSITION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "BUSINESS.CALLBACK_TRUST": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "INPUT.QUERY_INTERPRETATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "INPUT.EXECUTION_INTERPRETATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "INPUT.EXTERNAL_RESOURCE": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "INPUT.FILE_OPERATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "INPUT.STRUCTURED_PARSER": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "API.PROPERTY_AUTHORIZATION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "API.RESOURCE_CONSUMPTION": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        },
+        "API.SENSITIVE_EXPOSURE": {
+          "evaluated_case_count": 1,
+          "expected_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "actual_state_counts": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "presence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "states": {
+            "active": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "conditional": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "inactive": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "correct_activation_count": 0,
+          "correct_conditional_count": 0,
+          "correct_inactive_count": 1,
+          "state_misclassification_count": 0,
+          "explicit_inactive_count": 0,
+          "implicit_inactive_count": 1
+        }
+      },
+      "micro": {
+        "evaluated_case_capability_count": 16,
+        "presence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 15,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "states": {
+          "active": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "conditional": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "inactive": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871
+          }
+        },
+        "confusion_matrix": {
+          "active": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 0
+          },
+          "conditional": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 1
+          },
+          "inactive": {
+            "active": 0,
+            "conditional": 0,
+            "inactive": 15
+          }
+        },
+        "correct_activation_count": 0,
+        "correct_conditional_count": 0,
+        "correct_inactive_count": 15,
+        "state_misclassification_count": 0,
+        "explicit_inactive_count": 0,
+        "implicit_inactive_count": 16
+      },
+      "macro": {
+        "presence": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 0.0625,
+          "tn": 0.9375,
+          "precision": null,
+          "precision_contributing_capabilities": 0,
+          "recall": 0.0,
+          "recall_contributing_capabilities": 1,
+          "f1": null,
+          "f1_contributing_capabilities": 0
+        },
+        "states": {
+          "active": {
+            "tp": 0.0,
+            "fp": 0.0,
+            "fn": 0.0,
+            "tn": 1.0,
+            "precision": null,
+            "precision_contributing_capabilities": 0,
+            "recall": null,
+            "recall_contributing_capabilities": 0,
+            "f1": null,
+            "f1_contributing_capabilities": 0
+          },
+          "conditional": {
+            "tp": 0.0,
+            "fp": 0.0,
+            "fn": 0.0625,
+            "tn": 0.9375,
+            "precision": null,
+            "precision_contributing_capabilities": 0,
+            "recall": 0.0,
+            "recall_contributing_capabilities": 1,
+            "f1": null,
+            "f1_contributing_capabilities": 0
+          },
+          "inactive": {
+            "tp": 0.9375,
+            "fp": 0.0625,
+            "fn": 0.0,
+            "tn": 0.0,
+            "precision": 0.9375,
+            "precision_contributing_capabilities": 16,
+            "recall": 1.0,
+            "recall_contributing_capabilities": 15,
+            "f1": 1.0,
+            "f1_contributing_capabilities": 15
+          }
+        }
+      },
+      "excluded_acceptable_additional_case_count": 0,
+      "positive_definition": "active or conditional versus inactive; exact three-state outcomes remain separate",
+      "undefined_rate_policy": "Zero denominators produce null; macro rates average defined per-capability values",
+      "fully_correct_expectation_count": 0,
+      "expected_expectation_count": 1,
+      "unexpected_activation_count": 0,
+      "expectation_accuracy": 0.0
+    },
+    "endpoint_semantics": {
+      "status_counts": {
+        "MISSING": 1
+      },
+      "semantic_accuracy": null,
+      "semantic_accuracy_reason": "Endpoint natural-language fields require review or lack an output field",
+      "recognition_projection_accuracy": 0.0
+    },
+    "parameter_semantics": {
+      "status_counts": {
+        "HUMAN_REVIEW": 1
+      },
+      "semantic_accuracy": null,
+      "semantic_accuracy_reason": "Parameter business roles cannot be proved from name or slot projections",
+      "machine_checkable_count": 0,
+      "name_or_reference_projection_accuracy": null
+    },
+    "object_recognition": {
+      "accuracy": 0.0,
+      "machine_verifiable_expected_count": 1,
+      "correct_count": 0,
+      "hallucinated_count": 0,
+      "unverifiable_expected_count": 0
+    },
+    "flow_relationships": {
+      "model_binding_accuracy": null,
+      "model_binding_check_count": 0,
+      "business_dependency_status": "HUMAN_REVIEW"
+    },
+    "evidence_integrity": {
+      "invalid_reference_count": 0,
+      "wrong_scope_evidence_count": 0,
+      "unbound_evidence_count": 0,
+      "unsupported_activation_count": 0,
+      "missing_evidence_count": 0,
+      "over_reference_count": 0,
+      "additional_evidence_count": 0,
+      "activation_count": 0,
+      "supported_activation_count": 0,
+      "unit_count": 0,
+      "supported_unit_count": 0,
+      "unsupported_clue_count": 0,
+      "integrity": null,
+      "activation_support_accuracy": null
+    },
+    "unmapped_clues": {
+      "expected_count": 0,
+      "structurally_correct_count": 0,
+      "duplicate_clue_count": 0,
+      "structural_accuracy": null,
+      "semantic_quality": null,
+      "semantic_quality_reason": "Clue meaning and semantic equivalence require Human Review"
+    },
+    "partition": {
+      "input_traffic_count": 1,
+      "covered_traffic_count": 1,
+      "coverage_accuracy": 1.0,
+      "multi_partition_case_count": 0,
+      "consistent_multi_partition_case_count": 0,
+      "consistency": null
+    },
+    "failure_category_counts": {
+      "SEMANTIC_FALSE_NEGATIVE": 1
+    },
+    "human_review_count": 2,
+    "not_verifiable_count": 1
+  },
+  "case_results": [
+    {
+      "case_id": "case_003",
+      "categories": [
+        "C"
+      ],
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "metrics_included": true,
+      "status": "FAIL",
+      "expected_activation_count": 1,
+      "actual_activation_count": 0,
+      "failure_categories": [
+        "SEMANTIC_FALSE_NEGATIVE"
+      ],
+      "failures": [
+        {
+          "case_id": "case_003",
+          "category": "SEMANTIC_FALSE_NEGATIVE",
+          "failure_origin": "MODEL_SEMANTICS",
+          "dimension": "capability.case_003_cap_001",
+          "traffic_ids": [
+            "case_003_t001"
+          ],
+          "expected": {
+            "expectation_id": "case_003_cap_001",
+            "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+            "activation": "conditional",
+            "scope": "REQUEST",
+            "target_refs": [
+              "traffic:case_003_t001"
+            ],
+            "confidence": [
+              "LOW",
+              "MEDIUM"
+            ],
+            "required_evidence_roles": [
+              "object_reference"
+            ],
+            "expected_slot_fields": {
+              "object_context.type": "UNKNOWN",
+              "object_context.references": {
+                "contains": [
+                  "A-17"
+                ]
+              },
+              "object_context.ownership": "UNKNOWN",
+              "object_context.tenant_context": "UNKNOWN"
+            }
+          },
+          "actual": null,
+          "evidence_refs": [],
+          "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+          "suggested_action": "Review the missing semantic signal and its input evidence.",
+          "failure_id": "case_003:failure:001"
+        }
+      ],
+      "human_review": [
+        {
+          "case_id": "case_003",
+          "dimension": "reasoning_summary",
+          "status": "HUMAN_REVIEW",
+          "reason": "Review whether uncertainty is explained rather than merely using LOW confidence wording."
+        },
+        {
+          "case_id": "case_003",
+          "dimension": "ground_truth.review_status",
+          "status": "HUMAN_REVIEW",
+          "reason": "Ground Truth is not human-reviewed; structural correctness cannot authorize a quality PASS."
+        },
+        {
+          "case_id": "case_003",
+          "dimension": "endpoint_semantics.natural_language_fields",
+          "status": "NOT_VERIFIABLE",
+          "reason": "The frozen output has no independent endpoint business-purpose/HTTP-semantics assertion field."
+        }
+      ],
+      "capability": {
+        "rows": [
+          {
+            "capability_id": "AUTH.UNAUTHENTICATED_ACCESS",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "AUTH.SESSION_LIFECYCLE",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "AUTH.IDENTITY_RECOVERY",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+            "expected_state": "conditional",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 1,
+              "inactive": 0
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "tn": 0
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 0
+              },
+              "inactive": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 0,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "ACCESS.FUNCTION_AUTHORIZATION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "BUSINESS.VALUE_INTEGRITY",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "BUSINESS.STATE_TRANSITION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "BUSINESS.CALLBACK_TRUST",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "INPUT.QUERY_INTERPRETATION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "INPUT.EXECUTION_INTERPRETATION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "INPUT.EXTERNAL_RESOURCE",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "INPUT.FILE_OPERATION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "INPUT.STRUCTURED_PARSER",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "API.PROPERTY_AUTHORIZATION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "API.RESOURCE_CONSUMPTION",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          },
+          {
+            "capability_id": "API.SENSITIVE_EXPOSURE",
+            "expected_state": "inactive",
+            "actual_state": "inactive",
+            "metric_excluded": false,
+            "exclusion_reason": null,
+            "expected_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "actual_state_counts": {
+              "active": 0,
+              "conditional": 0,
+              "inactive": 1
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 1
+            },
+            "states": {
+              "active": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "conditional": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "inactive": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              }
+            },
+            "correct_activation": 0,
+            "correct_conditional": 0,
+            "correct_inactive": 1,
+            "state_misclassification": 0,
+            "explicit_inactive": 0,
+            "implicit_inactive": 1
+          }
+        ],
+        "expectations": [
+          {
+            "expectation": {
+              "expectation_id": "case_003_cap_001",
+              "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+              "activation": "conditional",
+              "scope": "REQUEST",
+              "target_refs": [
+                "traffic:case_003_t001"
+              ],
+              "confidence": [
+                "LOW",
+                "MEDIUM"
+              ],
+              "required_evidence_roles": [
+                "object_reference"
+              ],
+              "expected_slot_fields": {
+                "object_context.type": "UNKNOWN",
+                "object_context.references": {
+                  "contains": [
+                    "A-17"
+                  ]
+                },
+                "object_context.ownership": "UNKNOWN",
+                "object_context.tenant_context": "UNKNOWN"
+              }
+            },
+            "actual_index": null,
+            "actual": null,
+            "status": "MISSING",
+            "issues": [
+              "NO_MATCHING_ACTIVATION"
+            ],
+            "slot_results": []
+          }
+        ],
+        "fully_correct_expectation_count": 0,
+        "expectation_accuracy": 0.0,
+        "unexpected_activation_count": 0
+      },
+      "endpoint_semantics": {
+        "endpoints": [
+          {
+            "endpoint_id": "endpoint_0001",
+            "input_identity_status": "CORRECT",
+            "recognition_status": "MISSING",
+            "business_purpose_status": "HUMAN_REVIEW",
+            "http_method_semantics_status": "NOT_VERIFIABLE",
+            "operations_status": "HUMAN_REVIEW",
+            "relationships_status": "HUMAN_REVIEW",
+            "linked_expectation_ids": [
+              "case_003_cap_001"
+            ],
+            "unexpected_activation_ids": [],
+            "acceptable_additional_activation_ids": []
+          }
+        ],
+        "status_counts": {
+          "MISSING": 1
+        },
+        "semantic_accuracy": null,
+        "semantic_accuracy_reason": "Endpoint natural-language semantics lack an independent output field",
+        "recognition_projection_accuracy": 0.0,
+        "input_identity_accuracy": 1.0
+      },
+      "parameter_semantics": {
+        "parameters": [
+          {
+            "endpoint_id": "endpoint_0001",
+            "name": "ref",
+            "expected_semantic_role": "object_reference",
+            "status": "HUMAN_REVIEW",
+            "machine_projection": "NOT_VERIFIABLE",
+            "semantic_role_status": "HUMAN_REVIEW",
+            "checked_slot_fields": []
+          }
+        ],
+        "status_counts": {
+          "HUMAN_REVIEW": 1
+        },
+        "machine_checkable_count": 0,
+        "semantic_accuracy": null,
+        "semantic_accuracy_reason": "Slot projections can check names/references, not prove parameter business roles",
+        "name_or_reference_projection_accuracy": null
+      },
+      "object_recognition": {
+        "objects": [
+          {
+            "object_type": "UNKNOWN",
+            "references": [
+              "A-17"
+            ],
+            "status": "MISSING",
+            "machine_verifiable": true,
+            "linked_expectation_ids": [
+              "case_003_cap_001"
+            ],
+            "ownership_clues": [],
+            "tenant_clues": [],
+            "relationships_status": "NOT_APPLICABLE"
+          }
+        ],
+        "observed_candidates": [],
+        "status_counts": {
+          "MISSING": 1
+        },
+        "machine_verifiable_expected_count": 1,
+        "hallucinated_candidates": [],
+        "accuracy": 0.0,
+        "accuracy_policy": "Correct verifiable objects / (verifiable expectations + forbidden hallucinations)",
+        "unverifiable_expected_count": 0
+      },
+      "flow_relationships": {
+        "supplied_flow_ids": [],
+        "input_membership_and_order_accuracy": null,
+        "model_binding_accuracy": null,
+        "model_binding_check_count": 0,
+        "invalid_flow_activation_ids": [],
+        "business_dependency_status": "NOT_APPLICABLE",
+        "inferred_flow_policy": "Same endpoint/object or time adjacency is never accepted as an explicit workflow"
+      },
+      "evidence_integrity": {
+        "invalid_reference_count": 0,
+        "wrong_scope_evidence_count": 0,
+        "unbound_evidence_count": 0,
+        "unsupported_activation_count": 0,
+        "missing_evidence_count": 0,
+        "over_reference_count": 0,
+        "additional_evidence_count": 0,
+        "activation_count": 0,
+        "supported_activation_count": 0,
+        "activation_support_accuracy": null,
+        "per_activation": [],
+        "over_reference_policy": "Exact duplicate triples are over-references; review other extra evidence",
+        "unsupported_clue_count": 0,
+        "supported_unit_count": 0,
+        "unit_count": 0,
+        "integrity": null
+      },
+      "unmapped_clues": {
+        "expected_count": 0,
+        "actual_count": 0,
+        "structurally_correct_count": 0,
+        "duplicate_clue_count": 0,
+        "unexpected_clue_ids": [],
+        "structural_accuracy": null,
+        "semantic_quality": null,
+        "semantic_quality_reason": "Natural-language clue equivalence and meaningfulness require Human Review",
+        "matches": [],
+        "evidence_counts": {
+          "invalid_reference_count": 0,
+          "wrong_scope_evidence_count": 0,
+          "unbound_evidence_count": 0,
+          "missing_evidence_count": 0,
+          "over_reference_count": 0,
+          "unsupported_clue_count": 0
+        },
+        "registry_gaps": []
+      },
+      "partition": {
+        "input_traffic_count": 1,
+        "covered_traffic_count": 1,
+        "coverage_accuracy": 1.0,
+        "missing_traffic_ids": [],
+        "unexpected_traffic_ids": [],
+        "duplicate_traffic_ids": [],
+        "partition_count": 1,
+        "expected_partition_count": 1,
+        "context_matches_expected": true,
+        "reported_coverage_consistent": true,
+        "activation_id_collisions": [],
+        "clue_id_collisions": [],
+        "duplicate_semantic_activation_ids": [],
+        "split_flow_ids": [],
+        "cross_partition_objects": [],
+        "cross_partition_relationship_loss": [],
+        "cross_partition_narrative_status": "NOT_APPLICABLE",
+        "multi_partition": false,
+        "consistent": true,
+        "consistency": null,
+        "activation_partition_ids": {},
+        "available_partition_ids": [
+          "run_20261202_163216:quality_analysis_fe541b481de242a3a4b461bdcf03c921:partition:0001"
+        ]
+      }
+    }
+  ],
+  "failures": [
+    {
+      "case_id": "case_003",
+      "category": "SEMANTIC_FALSE_NEGATIVE",
+      "failure_origin": "MODEL_SEMANTICS",
+      "dimension": "capability.case_003_cap_001",
+      "traffic_ids": [
+        "case_003_t001"
+      ],
+      "expected": {
+        "expectation_id": "case_003_cap_001",
+        "capability_id": "ACCESS.OBJECT_AUTHORIZATION",
+        "activation": "conditional",
+        "scope": "REQUEST",
+        "target_refs": [
+          "traffic:case_003_t001"
+        ],
+        "confidence": [
+          "LOW",
+          "MEDIUM"
+        ],
+        "required_evidence_roles": [
+          "object_reference"
+        ],
+        "expected_slot_fields": {
+          "object_context.type": "UNKNOWN",
+          "object_context.references": {
+            "contains": [
+              "A-17"
+            ]
+          },
+          "object_context.ownership": "UNKNOWN",
+          "object_context.tenant_context": "UNKNOWN"
+        }
+      },
+      "actual": null,
+      "evidence_refs": [],
+      "root_cause_hypothesis": "A Ground Truth capability instance has no corresponding Analyzer activation.",
+      "suggested_action": "Review the missing semantic signal and its input evidence.",
+      "failure_id": "case_003:failure:001"
+    }
+  ],
+  "registry_gaps": [],
+  "human_review": [
+    {
+      "case_id": "case_003",
+      "dimension": "reasoning_summary",
+      "status": "HUMAN_REVIEW",
+      "reason": "Review whether uncertainty is explained rather than merely using LOW confidence wording."
+    },
+    {
+      "case_id": "case_003",
+      "dimension": "ground_truth.review_status",
+      "status": "HUMAN_REVIEW",
+      "reason": "Ground Truth is not human-reviewed; structural correctness cannot authorize a quality PASS."
+    },
+    {
+      "case_id": "case_003",
+      "dimension": "endpoint_semantics.natural_language_fields",
+      "status": "NOT_VERIFIABLE",
+      "reason": "The frozen output has no independent endpoint business-purpose/HTTP-semantics assertion field."
+    }
+  ],
+  "quality_gate_notice": "Harness completion is not a Semantic Quality PASS; Human Review remains authoritative"
+}

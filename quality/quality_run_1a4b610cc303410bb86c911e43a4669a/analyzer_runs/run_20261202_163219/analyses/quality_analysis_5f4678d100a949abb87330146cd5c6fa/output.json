@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_id": "quality_analysis_5f4678d100a949abb87330146cd5c6fa",
+  "traffic_context_id": "run_20261202_163219:quality_analysis_5f4678d100a949abb87330146cd5c6fa",
+  "registry_id": "pentest_question_capabilities",
+  "registry_version": "1.0.0",
+  "capability_activations": [],
+  "unmapped_clues": [],
+  "analysis_summary": "Validated 3 independent partitions; no cross-partition semantic merge was inferred."
+}

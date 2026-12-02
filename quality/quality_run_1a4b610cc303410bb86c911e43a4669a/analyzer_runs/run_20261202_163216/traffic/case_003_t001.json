@@ -1,0 +1,80 @@
+{
+  "traffic_id": "case_003_t001",
+  "source": "semantic_quality_synthetic",
+  "request": {
+    "method": "POST",
+    "scheme": "https",
+    "host": "records.example.invalid",
+    "port": 443,
+    "path": "/api/records/lookup",
+    "raw_target": "/api/records/lookup",
+    "query": {},
+    "headers": [
+      {
+        "name": "Host",
+        "value": "records.example.invalid"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "X-Synthetic-Case",
+        "value": "case_003"
+      }
+    ],
+    "cookies": {},
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"ref\":\"A-17\"}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 14,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "ref": "A-17"
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "response": {
+    "available": true,
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "content_type": "application/json",
+    "body": {
+      "raw": "{\"status\":\"ok\",\"ref\":\"A-17\"}",
+      "content_type": "application/json",
+      "charset": null,
+      "binary": false,
+      "size_bytes": 28,
+      "truncated": false,
+      "form": null,
+      "json_value": {
+        "status": "ok",
+        "ref": "A-17"
+      },
+      "xml_paths": null,
+      "parse_warnings": []
+    }
+  },
+  "auth_context": {
+    "authenticated": true,
+    "principal_ref": "synthetic-principal-a",
+    "credential_ref": null,
+    "auth_types": [
+      "synthetic_session"
+    ]
+  },
+  "artifacts": [],
+  "parse_warnings": []
+}

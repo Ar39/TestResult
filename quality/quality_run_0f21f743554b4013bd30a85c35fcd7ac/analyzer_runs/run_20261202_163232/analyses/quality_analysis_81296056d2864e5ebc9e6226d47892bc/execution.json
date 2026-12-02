@@ -1,0 +1,210 @@
+{
+  "analysis_id": "quality_analysis_81296056d2864e5ebc9e6226d47892bc",
+  "provider": "quality-offline-provider",
+  "model": "quality-offline-model",
+  "registry_path": "/Users/leefz/Downloads/decisionPentest/contracts/v2/registry/capability_registry.json",
+  "registry_version": "1.0.0",
+  "input_traffic_count": 3,
+  "endpoint_count": 3,
+  "partition_count": 3,
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 3,
+    "prepared_traffic_count": 3,
+    "covered_traffic_count": 3,
+    "covered_traffic_ids": [
+      "case_005_t001",
+      "case_005_t003",
+      "case_005_t002"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 3,
+    "flow_count": 0,
+    "partition_count": 3,
+    "exclusions": []
+  },
+  "analysis_status": "PARTIAL",
+  "partition_records": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001",
+      "traffic_ids": [
+        "case_005_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 2022,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "offline-1",
+      "raw_response_ref": "raw/run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001.json",
+      "latency_ms": 15.348,
+      "token_usage": {
+        "prompt_tokens": 7,
+        "completion_tokens": 3,
+        "total_tokens": 10
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 182080,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 16384,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17672
+      }
+    },
+    {
+      "partition_index": 2,
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0002",
+      "traffic_ids": [
+        "case_005_t003"
+      ],
+      "endpoint_ids": [
+        "endpoint_0002"
+      ],
+      "flow_ids": [],
+      "characters": 1981,
+      "status": "PROMPT_FAILED",
+      "attempted": false,
+      "provider_invoked": false,
+      "response_received": false,
+      "parse_status": "NOT_ATTEMPTED",
+      "validation_status": "NOT_ATTEMPTED",
+      "failure_stage": "PROMPT",
+      "failure_code": "semantic_prompt_failed",
+      "failure_detail": "Phase 2F-2 final offline second-Prompt failure",
+      "exception_type": "RuntimeError",
+      "response_id": null,
+      "raw_response_ref": null,
+      "latency_ms": null,
+      "token_usage": null,
+      "token_budget": null
+    },
+    {
+      "partition_index": 3,
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0003",
+      "traffic_ids": [
+        "case_005_t002"
+      ],
+      "endpoint_ids": [
+        "endpoint_0003"
+      ],
+      "flow_ids": [],
+      "characters": 2428,
+      "status": "NOT_EXECUTED",
+      "attempted": false,
+      "provider_invoked": false,
+      "response_received": false,
+      "parse_status": "NOT_ATTEMPTED",
+      "validation_status": "NOT_ATTEMPTED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": null,
+      "raw_response_ref": null,
+      "latency_ms": null,
+      "token_usage": null,
+      "token_budget": null
+    }
+  ],
+  "partition_summary": {
+    "prepared_partition_count": 3,
+    "attempted_partition_count": 1,
+    "provider_call_count": 1,
+    "response_received_count": 1,
+    "raw_response_count": 1,
+    "parse_success_count": 1,
+    "parse_failed_partition_count": 0,
+    "validation_success_count": 1,
+    "validation_failed_partition_count": 0,
+    "validated_partition_count": 1,
+    "prompt_failed_partition_count": 1,
+    "budget_failed_partition_count": 0,
+    "provider_failed_partition_count": 0,
+    "persistence_failed_partition_count": 0,
+    "not_executed_partition_count": 1
+  },
+  "artifact_manifest": {
+    "context": "context.json",
+    "output": null,
+    "unmapped_clues": null,
+    "execution": "execution.json",
+    "raw_responses": [
+      {
+        "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001",
+        "path": "raw/run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001.json"
+      }
+    ]
+  },
+  "latency_ms": 26.012,
+  "token_usage": {
+    "prompt_tokens": 7,
+    "completion_tokens": 3,
+    "total_tokens": 10
+  },
+  "provider_calls": [
+    {
+      "partition_index": 1,
+      "partition_id": "run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001",
+      "traffic_ids": [
+        "case_005_t001"
+      ],
+      "endpoint_ids": [
+        "endpoint_0001"
+      ],
+      "flow_ids": [],
+      "characters": 2022,
+      "status": "VALIDATED",
+      "attempted": true,
+      "provider_invoked": true,
+      "response_received": true,
+      "parse_status": "PASSED",
+      "validation_status": "PASSED",
+      "failure_stage": null,
+      "failure_code": null,
+      "failure_detail": null,
+      "exception_type": null,
+      "response_id": "offline-1",
+      "raw_response_ref": "raw/run_20261202_163232:quality_analysis_81296056d2864e5ebc9e6226d47892bc:partition:0001.json",
+      "latency_ms": 15.348,
+      "token_usage": {
+        "prompt_tokens": 7,
+        "completion_tokens": 3,
+        "total_tokens": 10
+      },
+      "token_budget": {
+        "token_preflight": "PASS",
+        "available_input_tokens": 182080,
+        "context_window_tokens": 200000,
+        "output_reserve_tokens": 16384,
+        "safety_reserve_tokens": 1024,
+        "request_overhead_tokens": 512,
+        "estimated_input_tokens": 17672
+      }
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "issues": []
+  },
+  "failure": {
+    "code": "semantic_prompt_failed",
+    "detail": "Phase 2F-2 final offline second-Prompt failure",
+    "stage": "PROMPT"
+  },
+  "status": "FAILED",
+  "output_artifact": null
+}

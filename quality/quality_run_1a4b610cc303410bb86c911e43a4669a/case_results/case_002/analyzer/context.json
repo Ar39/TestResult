@@ -1,0 +1,115 @@
+{
+  "partitions": [
+    {
+      "traffic_context_id": "run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085",
+      "partition_id": "run_20261202_163215:quality_analysis_50d39707a7e0400eabc4242e3e9f4085:partition:0001",
+      "partition_index": 1,
+      "partition_count": 1,
+      "traffic_ids": [
+        "case_002_t001"
+      ],
+      "endpoint_refs": [
+        "endpoint:endpoint_0001"
+      ],
+      "flow_refs": [],
+      "endpoints": [
+        {
+          "endpoint_id": "endpoint_0001",
+          "scheme": "https",
+          "host": "status.example.invalid",
+          "method": "GET",
+          "path": "/api/health",
+          "traffic_ids": [
+            "case_002_t001"
+          ],
+          "path_examples": [
+            "/api/health"
+          ]
+        }
+      ],
+      "flows": [],
+      "traffic": [
+        {
+          "traffic_id": "case_002_t001",
+          "target_ref": "traffic:case_002_t001",
+          "request_ref": "request:case_002_t001",
+          "response_ref": "response:case_002_t001",
+          "endpoint_ref": "endpoint:endpoint_0001",
+          "flow_ref": "flow:unrelated_endpoint_0001",
+          "source": "semantic_quality_synthetic",
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "status.example.invalid",
+            "port": 443,
+            "path": "/api/health",
+            "raw_target": "/api/health",
+            "query": {},
+            "headers": [
+              {
+                "name": "Host",
+                "value": "status.example.invalid"
+              },
+              {
+                "name": "X-Synthetic-Case",
+                "value": "case_002"
+              }
+            ],
+            "cookies": {},
+            "content_type": null,
+            "body": null
+          },
+          "response": {
+            "available": true,
+            "status": 200,
+            "reason": "OK",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "content_type": "application/json",
+            "body": {
+              "raw": "{\"status\":\"ok\"}",
+              "content_type": "application/json",
+              "charset": null,
+              "binary": false,
+              "size_bytes": 15,
+              "truncated": false,
+              "form": null,
+              "json_value": {
+                "status": "ok"
+              },
+              "xml_paths": null,
+              "parse_warnings": []
+            }
+          },
+          "auth_context": {
+            "authenticated": false,
+            "principal_ref": null,
+            "credential_ref": null,
+            "auth_types": []
+          },
+          "parse_warnings": []
+        }
+      ],
+      "relationship_note": "Only supplied flow IDs represent workflows; endpoint grouping does not establish a workflow."
+    }
+  ],
+  "coverage": {
+    "status": "COMPLETE",
+    "input_traffic_count": 1,
+    "prepared_traffic_count": 1,
+    "covered_traffic_count": 1,
+    "covered_traffic_ids": [
+      "case_002_t001"
+    ],
+    "missing_traffic_ids": [],
+    "duplicate_assignments": [],
+    "endpoint_count": 1,
+    "flow_count": 0,
+    "partition_count": 1,
+    "exclusions": []
+  }
+}
