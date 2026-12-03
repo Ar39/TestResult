@@ -1,0 +1,136 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1R — Human Decision Resolution & Freeze Amendment",
+  "created_at": "2026-12-03T09:35:29Z",
+  "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "allowed_human_statuses": [
+    "APPROVED",
+    "REJECTED",
+    "NEEDS_REVISION",
+    "PENDING"
+  ],
+  "human_reviewer": {
+    "identity": null,
+    "decision_evidence": null,
+    "decision_timestamp": null,
+    "decision_input_received": false
+  },
+  "approval_policy": {
+    "automatic_approval_applied": false,
+    "deterministic_audit_verified_promoted_to_human_approved": false,
+    "human_status_semantics": "PENDING records the absence of an explicit human decision; it is not approval or rejection.",
+    "source_provenance_update_authorization_status": "PENDING",
+    "source_ground_truth_provenance_modified": false,
+    "source_dataset_manifest_modified": false
+  },
+  "cases": [
+    {
+      "case_id": "case_001",
+      "deterministic_audit_status": "VERIFIED",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "9edce711707261fb95ac5ef2d35713a3a0c848e1d98635331efa2344dc46cfc9",
+      "case_sha256": "7890d139b18abb3c00d5a6203d295c852a85b3e7a2103e35dd25159a43c945c4",
+      "open_human_review_dimensions": [
+        "endpoint_semantics.business_purpose"
+      ],
+      "human_decision_reference": null,
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_002",
+      "deterministic_audit_status": "VERIFIED",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "ef958c7acf0f067787421e07f78dc316321706db740250e2647849a5276a312b",
+      "case_sha256": "83a414175ab3935faeb549a02ea2e23f2ee0a566ba0172b8ff0ea513ec1efe6e",
+      "open_human_review_dimensions": [
+        "unmapped_clues"
+      ],
+      "human_decision_reference": null,
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_003",
+      "deterministic_audit_status": "VERIFIED",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "19026665ef7eb15a084323668ef13dff4d87c46daaf524a02139b9611c58177a",
+      "case_sha256": "40e4cf682763c3ea03c2d6ab1ad77cb5edfc93347b19afc70208a97cca7f0642",
+      "open_human_review_dimensions": [
+        "reasoning_summary"
+      ],
+      "human_decision_reference": null,
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_004",
+      "deterministic_audit_status": "VERIFIED",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "9b9719b741d9cc0272bb875c695f2cb0e5c9f08073135b9e9fb6b2c6490867ba",
+      "case_sha256": "47f6d1f0a56cc4c6ee10a23a570267c2751565724692e4c4545f50a69879b1e8",
+      "open_human_review_dimensions": [
+        "flow.business_dependencies"
+      ],
+      "human_decision_reference": null,
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_005",
+      "deterministic_audit_status": "NEEDS_REVISION",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "00f71de04a26c1b065d4593886fe38acb3bb015898e22bd17815fd024fff9c88",
+      "case_sha256": "ecaad267e4d3e3aa610245205b899f60099b384f2c956a88ac0cc780f9a5c06f",
+      "open_human_review_dimensions": [
+        "partition_expectations.expected_cross_partition_objects",
+        "cross-partition observation cardinality, independent local Activation requirement, Evidence binding, and aggregation ownership"
+      ],
+      "human_decision_reference": "case_005_decision.md",
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_006",
+      "deterministic_audit_status": "NEEDS_REVISION",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "d47793aadb2a72b2f548fcf23be580683ea79a18cc114ade216073a5a28f101f",
+      "case_sha256": "ced310a9bce8c8f350ba9c570a4cc7cb473139e77947c05dcfb59d6936a542e0",
+      "open_human_review_dimensions": [
+        "unmapped_clues.privacy_consent_lifecycle intent/result scope",
+        "unmapped_clues.privacy_consent_lifecycle.required_evidence"
+      ],
+      "human_decision_reference": "case_006_decision.md",
+      "source_provenance_modified": false
+    },
+    {
+      "case_id": "case_007",
+      "deterministic_audit_status": "VERIFIED",
+      "human_review_status": "PENDING",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "ground_truth_sha256": "8da19b5aed404fd387e22a3ef5be56a3147fd3190ddab7349898ce9a6ee39308",
+      "case_sha256": "840ec4c1c16cd521f1a9289b7d45b14cea47069052f9c8b96b0be415a573cf41",
+      "open_human_review_dimensions": [
+        "endpoint_semantics.business_purpose"
+      ],
+      "human_decision_reference": null,
+      "source_provenance_modified": false
+    }
+  ],
+  "decision_counts": {
+    "APPROVED": 0,
+    "REJECTED": 0,
+    "NEEDS_REVISION": 0,
+    "PENDING": 7
+  },
+  "overall_human_review_status": "PENDING",
+  "source_dataset": {
+    "manifest_path": "tests/semantic_quality/dataset/manifest.json",
+    "manifest_sha256": "66a4d87022da5a3b3989e9c6ddab3a7acf7cc27d83bbd854aa82a902321eae31",
+    "status": "CANDIDATE_PENDING_HUMAN_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7"
+  },
+  "phase_2h_2_authorization": "NO-GO"
+}
