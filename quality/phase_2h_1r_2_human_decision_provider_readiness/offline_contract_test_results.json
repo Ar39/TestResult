@@ -1,0 +1,119 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1R-2 — Human Decision Resolution & Provider Preflight Readiness",
+  "created_at": "2026-12-03T12:08:04Z",
+  "test_mode": "OFFLINE_MOCK_AND_LOCAL_CONTRACT_ONLY",
+  "source_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -I -m pytest -p no:cacheprovider -q tests/test_semantic_llm.py tests/test_semantic_storage.py tests/test_semantic_analyzer.py tests/test_semantic_strict_schema.py tests/semantic_quality/test_quality_runner.py tests/semantic_quality/test_evaluator.py",
+  "working_directory": "decisionPentest repository root",
+  "status": "PASS",
+  "passed": 262,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 38.06,
+  "raw_log": "offline_contract_tests.txt",
+  "provider_network_calls_executed": 0,
+  "live_provider_execution": "NOT_EXECUTED",
+  "coverage": [
+    {
+      "test_id": "PCT-01",
+      "requirement": "Provider request success",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_llm.py::test_structured_request_and_response",
+        "tests/test_semantic_llm.py::test_real_strict_schema_is_sent_verbatim_without_json_mode"
+      ],
+      "assertions": "One mocked request; strict json_schema is sent verbatim; model/max_tokens/messages and response ID/usage/content are handled; all four HTTP timeout stages equal the configured seconds."
+    },
+    {
+      "test_id": "PCT-02",
+      "requirement": "Provider Timeout",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_llm.py::test_timeout_has_no_silent_retry",
+        "tests/test_semantic_analyzer.py::test_llm_failure_preserves_error_detail",
+        "tests/test_semantic_analyzer.py::test_partition_provider_failure_has_terminal_records_and_no_merge"
+      ],
+      "assertions": "ReadTimeout becomes llm_timeout; one call only; no retry/fallback; failed partition is terminal and no merged success output is committed."
+    },
+    {
+      "test_id": "PCT-03",
+      "requirement": "Provider returns invalid JSON",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_llm.py::test_provider_failures_have_one_call_and_no_fallback[invalid-json]",
+        "tests/test_semantic_analyzer.py::test_malformed_json_rejected_without_repair",
+        "tests/test_semantic_analyzer.py::test_partition_parse_failure_preserves_malformed_raw_and_stops"
+      ],
+      "assertions": "Invalid Provider envelope JSON raises llm_invalid_json. Invalid model message.content raises semantic_validation_failed without repair; message.content raw text is persisted before parsing; no success output is committed."
+    },
+    {
+      "test_id": "PCT-04",
+      "requirement": "Provider response missing fields",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_llm.py::test_provider_failures_have_one_call_and_no_fallback[missing-choice]",
+        "tests/test_semantic_llm.py::test_provider_failures_have_one_call_and_no_fallback[malformed-message]",
+        "tests/test_semantic_analyzer.py::test_missing_required_registry_slot_is_rejected_after_transport"
+      ],
+      "assertions": "Missing choices/content and missing required semantic fields fail closed; no fallback or valid-output claim."
+    },
+    {
+      "test_id": "PCT-05",
+      "requirement": "Schema-incompatible Provider result",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_analyzer.py::test_invalid_semantic_output_is_failure_not_success",
+        "tests/test_semantic_analyzer.py::test_first_partition_contract_failure_is_fail_fast_without_success_artifacts",
+        "tests/test_semantic_analyzer.py::test_partition_strict_failure_preserves_invalid_raw_without_repair",
+        "tests/test_semantic_strict_schema.py"
+      ],
+      "assertions": "Transport and Registry contract violations are rejected without repair; fail-fast prevents Merge and success artifacts; invalid message.content remains available for diagnosis."
+    },
+    {
+      "test_id": "PCT-06",
+      "requirement": "Raw Response persistence",
+      "status": "PASS_OFFLINE_MECHANISM_ONLY",
+      "evidence_tests": [
+        "tests/test_semantic_analyzer.py::test_partition_records_full_success_derives_summary_and_commits_in_order",
+        "tests/test_semantic_analyzer.py::test_partition_parse_failure_preserves_malformed_raw_and_stops",
+        "tests/test_semantic_analyzer.py::test_partition_strict_failure_preserves_invalid_raw_without_repair",
+        "tests/test_semantic_storage.py"
+      ],
+      "assertions": "Per-partition message.content is persisted before parse/validation; malformed and strict-invalid content is preserved; success commit is atomic and non-overwriting. No real Provider persistence test was executed."
+    },
+    {
+      "test_id": "PCT-07",
+      "requirement": "Raw Response / Analyzer Output association",
+      "status": "PASS_OFFLINE_PATH_AND_ID_BINDING_ONLY",
+      "evidence_tests": [
+        "tests/test_semantic_analyzer.py::test_partition_records_full_success_derives_summary_and_commits_in_order",
+        "tests/semantic_quality/test_quality_runner.py::test_dangling_raw_response_reference_fails_closed_without_provider",
+        "tests/semantic_quality/test_quality_runner.py::test_invalid_raw_response_artifacts_fail_closed_without_repair"
+      ],
+      "assertions": "Run/analysis/partition IDs, context, execution partition records, raw refs, and output manifest associate successful artifacts; dangling or invalid raw references fail closed. This is not a live end-to-end verification or full HTTP-envelope hash binding."
+    },
+    {
+      "test_id": "PCT-08",
+      "requirement": "Provider Error fail-closed behavior",
+      "status": "PASS_OFFLINE",
+      "evidence_tests": [
+        "tests/test_semantic_llm.py::test_provider_failures_have_one_call_and_no_fallback",
+        "tests/test_semantic_llm.py::test_transport_error_has_no_retry_or_fallback",
+        "tests/test_semantic_analyzer.py::test_partition_provider_failure_has_terminal_records_and_no_merge",
+        "tests/semantic_quality/test_quality_runner.py::test_terminal_corruption_is_fail_closed_and_never_repaired_with_provider"
+      ],
+      "assertions": "Errors become typed failures; no empty-semantic success, silent retry, Provider switch, semantic repair, or committed output on failure."
+    }
+  ],
+  "additional_offline_probe": {
+    "artifact": "provider_timeout_probe.json",
+    "status": "PASS",
+    "result": "Actual Settings value 10000.0 seconds reached the mocked httpx request timeout extensions for connect/read/write/pool."
+  },
+  "limitations": [
+    "No real endpoint availability, Provider/model identity, strict Structured Output compatibility, or live Raw Response persistence was tested.",
+    "The persisted Raw Response is message.content, not the complete HTTP response envelope.",
+    "These tests do not resolve Case 005/006 semantics or approve Ground Truth."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1R-2 — Human Decision Resolution & Provider Preflight Readiness",
+  "created_at": "2026-12-03T12:08:04Z",
+  "source_repository": {
+    "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+    "audit_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+    "head_matches_audit_commit": true,
+    "frozen_path_diff_from_audit_commit": false,
+    "working_tree_source_changes": false
+  },
+  "prior_phase_verification": {
+    "testresult_commit": "0c9ac7a5663a388677f04f86b65454b522bf8235",
+    "payload_checksum_files_verified": 8,
+    "payload_checksum_failures": 0,
+    "cloned_prior_phase_matches_local_prior_phase_bytes": true
+  },
+  "dataset": {
+    "formal_load": "PASS",
+    "case_count": 7,
+    "traffic_record_count": 11,
+    "fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "matches_prior_freeze": true,
+    "manifest_sha256": "66a4d87022da5a3b3989e9c6ddab3a7acf7cc27d83bbd854aa82a902321eae31",
+    "matches_prior_freeze_manifest": true
+  },
+  "frozen_sources": {
+    "registry_sha256": "403bda9c01a5695c1a4380f47c636898ea51b63f779bee5ee645a21f5788df57",
+    "registry_matches_prior_freeze": true,
+    "schema_set_fingerprint": "7a89fe27c4a13df87c7c3d4477b44ae066258bfc4ebd3dcffb65f15b65966bbe",
+    "schema_set_matches_prior_freeze": true,
+    "prompt_source_sha256": "64e877ace4cee7a763dfef8e6a8ff40f1f05a2fc8d5e36553739c0b96211819e",
+    "prompt_source_matches_prior_freeze": true,
+    "system_prompt_sha256": "e13d2569c139d4dcd67a575e989c3ff470f2a32b1df54e57dd905ea9c99ab062",
+    "system_prompt_matches_prior_freeze": true,
+    "analyzer_sha256": "905df405cd84fa586ae4b8bb81f549cc1336bf30796e66d0692e4981336466ce",
+    "analyzer_matches_prior_freeze": true,
+    "provider_implementation_sha256": "c43ba352715eb93c41d272c50ccf03e75db5a8cab2100721b4f6533242287547",
+    "raw_response_storage_implementation_sha256": "e2cef009b409c8f547b0467fb0a218861770df7195cb50b72794e10eb69c85a8",
+    "quality_runner_implementation_sha256": "12f590e73f864b8cac58e1199d2472a30abbb1c11d71287f75f5662184840371"
+  },
+  "prompt_version": {
+    "explicit_version_declared": false,
+    "current_status": "NOT_EXPLICITLY_DECLARED",
+    "proposed_version": "semantic_analyzer_prompt_v2",
+    "proposal_status": "NOT_APPROVED",
+    "prompt_content_changed": false
+  },
+  "ground_truth_amendment": "NO_CHANGES",
+  "real_provider_calls_executed": 0,
+  "live_provider_execution": "NOT_EXECUTED",
+  "offline_contract_tests": {
+    "status": "PASS",
+    "passed": 262,
+    "failed": 0,
+    "duration_seconds": 38.06,
+    "log": "offline_contract_tests.txt"
+  },
+  "phase_2h_2_executed": false
+}
