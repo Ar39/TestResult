@@ -1,0 +1,157 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "record_type": "PENDING_RESOLUTION_REGISTER",
+  "phase": "Phase 2H-1R-2 — Human Decision Resolution & Provider Preflight Readiness",
+  "record_generated_at": "2026-12-03T12:08:04Z",
+  "human_decision_input_received": false,
+  "automatic_approval_applied": false,
+  "proposal_promoted_to_ground_truth": false,
+  "allowed_human_decisions": [
+    "APPROVE_PROPOSED",
+    "REJECT_PROPOSED",
+    "MODIFY_PROPOSED",
+    "DEFER"
+  ],
+  "pending_decisions": [
+    {
+      "decision_id": "HD-2H1R2-C005",
+      "subject": "Case 005 Cross-Partition Semantics",
+      "reviewer": null,
+      "reviewer_status": "NOT_PROVIDED",
+      "decision": "PENDING",
+      "rationale": "No explicit human decision input was supplied. The proposed ALL_LISTED_PARTITIONS, partition-local Activation/Evidence, Evaluator-owned aggregation contract remains only a proposal.",
+      "timestamp": null,
+      "timestamp_status": "NOT_PROVIDED",
+      "proposal_status": "NOT_APPROVED",
+      "proposal_record": "case_005_human_decision_record.md",
+      "resolution_record_status": "NOT_GENERATED_AWAITING_HUMAN_INPUT",
+      "ground_truth_amendment": "NO_CHANGES"
+    },
+    {
+      "decision_id": "HD-2H1R2-C006",
+      "subject": "Case 006 Intent and Result Semantics",
+      "reviewer": null,
+      "reviewer_status": "NOT_PROVIDED",
+      "decision": "PENDING",
+      "rationale": "No explicit human decision input was supplied. Proposed Option B (Intent + Result), Response Evidence for REVOKED, UNMAPPED, and RETAIN_FOR_REVIEW remains only a proposal.",
+      "timestamp": null,
+      "timestamp_status": "NOT_PROVIDED",
+      "proposal_status": "NOT_APPROVED",
+      "proposal_record": "case_006_human_decision_record.md",
+      "resolution_record_status": "NOT_GENERATED_AWAITING_HUMAN_INPUT",
+      "ground_truth_amendment": "NO_CHANGES"
+    },
+    {
+      "decision_id": "HD-2H1R2-PROVIDER-TIMEOUT",
+      "subject": "Provider Timeout",
+      "reviewer": null,
+      "reviewer_status": "NOT_PROVIDED",
+      "decision": "PENDING",
+      "rationale": "The current 10000-second value is verified, but the proposed 120-second value has not received human approval.",
+      "timestamp": null,
+      "timestamp_status": "NOT_PROVIDED",
+      "proposal_status": "NOT_APPROVED",
+      "proposal_record": "provider_preflight_proposed.json",
+      "resolution_record_status": "NOT_GENERATED_AWAITING_HUMAN_INPUT",
+      "frozen_configuration_modified": false
+    },
+    {
+      "decision_id": "HD-2H1R2-PROMPT-VERSION",
+      "subject": "Prompt Version Traceability",
+      "reviewer": null,
+      "reviewer_status": "NOT_PROVIDED",
+      "decision": "PENDING",
+      "rationale": "Only content/source hashes exist. The proposed semantic_analyzer_prompt_v2 label is not approved or applied; Prompt bytes remain unchanged.",
+      "timestamp": null,
+      "timestamp_status": "NOT_PROVIDED",
+      "proposal_status": "NOT_APPROVED",
+      "proposal_record": "provider_preflight_proposed.json",
+      "resolution_record_status": "NOT_GENERATED_AWAITING_HUMAN_INPUT",
+      "prompt_content_modified": false
+    },
+    {
+      "decision_id": "HD-2H1R2-PROVIDER-TEMPERATURE",
+      "subject": "Provider-default Temperature acceptance",
+      "reviewer": null,
+      "reviewer_status": "NOT_PROVIDED",
+      "decision": "PENDING",
+      "rationale": "The prior-phase decision remains unresolved; Temperature is still omitted and its effective value is the Provider default.",
+      "timestamp": null,
+      "timestamp_status": "NOT_PROVIDED",
+      "proposal_status": "NOT_APPROVED",
+      "resolution_record_status": "NOT_GENERATED_AWAITING_HUMAN_INPUT",
+      "frozen_configuration_modified": false
+    }
+  ],
+  "ground_truth_approvals": [
+    {
+      "decision_id": "HD-2H1R2-GT-C001",
+      "case_id": "case_001",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C002",
+      "case_id": "case_002",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C003",
+      "case_id": "case_003",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C004",
+      "case_id": "case_004",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C005",
+      "case_id": "case_005",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied; semantic decision HD-2H1R2-C005 also remains pending.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C006",
+      "case_id": "case_006",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied; semantic decision HD-2H1R2-C006 also remains pending.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "decision_id": "HD-2H1R2-GT-C007",
+      "case_id": "case_007",
+      "reviewer": null,
+      "decision": "PENDING",
+      "rationale": "No explicit human Ground Truth approval was supplied.",
+      "timestamp": null,
+      "source_provenance": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "resolution_records": [],
+  "overall_human_decision_status": "PENDING",
+  "ground_truth_amendment": "NO_CHANGES",
+  "capability_registry_amendment": "NO_CHANGES",
+  "live_provider_execution": "NOT_EXECUTED",
+  "phase_2h_2": "NO-GO"
+}

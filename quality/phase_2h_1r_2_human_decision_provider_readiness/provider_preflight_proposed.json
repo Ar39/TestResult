@@ -1,0 +1,57 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1R-2 — Human Decision Resolution & Provider Preflight Readiness",
+  "created_at": "2026-12-03T12:08:04Z",
+  "proposal_status": "NOT_APPROVED",
+  "human_decision_required": true,
+  "applied_to_frozen_configuration": false,
+  "frozen_configuration_modified": false,
+  "frozen_configuration_reference": "quality/phase_2h_1r_freeze_amendment/provider_preflight_amendment.json",
+  "current_verified_timeout": {
+    "environment_variable": "SEMANTIC_LLM_TIMEOUT",
+    "environment_value": "10000",
+    "settings_field": "semantic_timeout",
+    "settings_type": "float",
+    "timeout_seconds": 10000.0,
+    "timeout_unit": "seconds",
+    "duration_human_readable": "2 hours 46 minutes 40 seconds",
+    "http_client": "httpx.AsyncClient",
+    "verified_request_extensions_timeout": {
+      "connect": 10000.0,
+      "read": 10000.0,
+      "write": 10000.0,
+      "pool": 10000.0
+    },
+    "verification": "provider_timeout_probe.json"
+  },
+  "proposed_timeout": {
+    "decision_id": "HD-2H1R2-PROVIDER-TIMEOUT",
+    "timeout_seconds": 120.0,
+    "timeout_unit": "seconds",
+    "environment_variable": "SEMANTIC_LLM_TIMEOUT",
+    "environment_value_after_approval_only": "120",
+    "http_client_value_after_approval_only": "httpx.AsyncClient(timeout=120.0)",
+    "rationale": "Historical structured responses completed in roughly 7–13 seconds; 120 seconds allows substantially longer responses while bounding a stalled call to two minutes instead of nearly three hours.",
+    "approval_status": "PENDING",
+    "application_status": "NOT_APPLIED"
+  },
+  "proposed_prompt_version": {
+    "decision_id": "HD-2H1R2-PROMPT-VERSION",
+    "version": "semantic_analyzer_prompt_v2",
+    "current_explicit_version": null,
+    "current_status": "NOT_EXPLICITLY_DECLARED",
+    "system_prompt_sha256": "e13d2569c139d4dcd67a575e989c3ff470f2a32b1df54e57dd905ea9c99ab062",
+    "prompt_source_sha256": "64e877ace4cee7a763dfef8e6a8ff40f1f05a2fc8d5e36553739c0b96211819e",
+    "prompt_content_change_proposed": false,
+    "approval_status": "PENDING",
+    "application_status": "NOT_APPLIED"
+  },
+  "unchanged_pending_policy": {
+    "temperature": "OMITTED",
+    "effective_temperature": "PROVIDER_DEFAULT",
+    "provider_default_temperature_acceptance_status": "PENDING"
+  },
+  "real_provider_calls_executed": 0,
+  "live_provider_execution": "NOT_EXECUTED",
+  "phase_2h_2": "NO-GO"
+}
