@@ -1,0 +1,62 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1",
+  "created_at": "2026-12-03T07:51:19Z",
+  "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "registry": {
+    "path": "contracts/v2/registry/capability_registry.json",
+    "registry_id": "pentest_question_capabilities",
+    "registry_name": "HTTP Traffic Semantic Capability Registry",
+    "registry_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "sha256": "403bda9c01a5695c1a4380f47c636898ea51b63f779bee5ee645a21f5788df57",
+    "single_file_fingerprint": "23977c8465d575480c02757efd93cb2ee513cb8a369a1c50a7959f95945c1289",
+    "single_file_fingerprint_algorithm": "quality_runner._fingerprint over contracts/v2/registry/capability_registry.json",
+    "capability_count": 16,
+    "metadata_capability_count": 16,
+    "capabilities": [
+      "AUTH.UNAUTHENTICATED_ACCESS",
+      "AUTH.SESSION_LIFECYCLE",
+      "AUTH.IDENTITY_RECOVERY",
+      "ACCESS.OBJECT_AUTHORIZATION",
+      "ACCESS.FUNCTION_AUTHORIZATION",
+      "BUSINESS.VALUE_INTEGRITY",
+      "BUSINESS.STATE_TRANSITION",
+      "BUSINESS.CALLBACK_TRUST",
+      "INPUT.QUERY_INTERPRETATION",
+      "INPUT.EXECUTION_INTERPRETATION",
+      "INPUT.EXTERNAL_RESOURCE",
+      "INPUT.FILE_OPERATION",
+      "INPUT.STRUCTURED_PARSER",
+      "API.PROPERTY_AUTHORIZATION",
+      "API.RESOURCE_CONSUMPTION",
+      "API.SENSITIVE_EXPOSURE"
+    ]
+  },
+  "ground_truth_consistency": {
+    "status": "PASS",
+    "all_expected_capability_ids_exist": true,
+    "all_acceptable_additional_capability_ids_exist": true,
+    "all_forbidden_capability_ids_exist": true,
+    "all_clue_related_capability_ids_exist": true,
+    "all_expected_scopes_allowed": true,
+    "all_expected_slot_paths_declared": true,
+    "all_required_evidence_sources_allowed": true,
+    "all_response_evidence_targets_have_captured_responses": true,
+    "all_ground_truth_minimum_refs_compatible": true,
+    "privacy_consent_capability_present": false,
+    "privacy_consent_gap_is_intentional_for_case_006": true
+  },
+  "contract_notes": [
+    "Registry capabilities represent assessment relevance, not confirmed vulnerabilities; global_rules.evidence.evidence_proves_question_relevance_not_vulnerability=true.",
+    "ACCESS.OBJECT_AUTHORIZATION supports REQUEST, ENDPOINT, and FLOW scopes.",
+    "BUSINESS.STATE_TRANSITION supports ENDPOINT and FLOW scopes, matching Case 004 and Case 005.",
+    "Unmapped clues use the global evidence_source enum and do not auto-create capabilities or test tasks."
+  ],
+  "observations_not_inconsistencies": [
+    "Neither the dataset manifest nor individual Ground Truth files pin registry_id and registry_version; this freeze supplies the missing external provenance link.",
+    "expected_evidence.minimum_refs is not independently consumed by the evaluator; it currently equals the number of required refs, so required-ref checks enforce the same effective minimum.",
+    "Evidence roles are non-empty free-form strings rather than a closed Registry enum."
+  ],
+  "registry_modified": false
+}

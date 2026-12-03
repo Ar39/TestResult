@@ -1,0 +1,116 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1 — Ground Truth Review & Real Provider Baseline Freeze",
+  "created_at": "2026-12-03T07:51:19Z",
+  "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "git_working_tree_clean_at_audit_start": true,
+  "dataset": {
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "root": "tests/semantic_quality/dataset",
+    "manifest_path": "tests/semantic_quality/dataset/manifest.json",
+    "manifest_sha256": "66a4d87022da5a3b3989e9c6ddab3a7acf7cc27d83bbd854aa82a902321eae31",
+    "status": "CANDIDATE_PENDING_HUMAN_REVIEW",
+    "ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+    "ground_truth_origin": "INDEPENDENTLY_AUTHORED_FIXTURE_LABELS",
+    "traffic_type": "SYNTHETIC_TRAFFIC",
+    "analyzer_output_used_for_labels": false,
+    "case_count": 7,
+    "traffic_record_count": 11,
+    "real_traffic_case_count": 0,
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "fingerprint_algorithm": "decision_pentest.semantic.quality_runner._fingerprint: sort files by dataset-root-relative POSIX path; update SHA256 with 8-byte big-endian path length, path bytes, 8-byte big-endian content length, and content bytes",
+    "case_fingerprint_algorithm": "The same _fingerprint algorithm and dataset root, over exactly the case traffic.json and ground_truth.json",
+    "formal_dataset_validation": "PASS: load_quality_dataset loaded 7 cases and 11 normalized records without a Provider call"
+  },
+  "audit_status_semantics": {
+    "VERIFIED": "Traffic-backed deterministic expectations and Registry/Schema bindings were verified by this audit; original human-review provenance is unchanged.",
+    "NEEDS_REVISION": "A semantic requirement requires human clarification before the case can anchor a real-Provider quality baseline; no label was changed.",
+    "source_provenance": "All source Ground Truth files remain PENDING_HUMAN_REVIEW. Audit conclusions do not replace human approval."
+  },
+  "cases": [
+    {
+      "case_id": "case_001",
+      "traffic_count": 1,
+      "case_sha256": "7890d139b18abb3c00d5a6203d295c852a85b3e7a2103e35dd25159a43c945c4",
+      "traffic_sha256": "685cfdd040edcd93d19207c0524b16f41755748bdc32766e6fe244ef65499743",
+      "ground_truth_sha256": "9edce711707261fb95ac5ef2d35713a3a0c848e1d98635331efa2344dc46cfc9",
+      "audit_review_status": "VERIFIED",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": ["endpoint_semantics.business_purpose"]
+    },
+    {
+      "case_id": "case_002",
+      "traffic_count": 1,
+      "case_sha256": "83a414175ab3935faeb549a02ea2e23f2ee0a566ba0172b8ff0ea513ec1efe6e",
+      "traffic_sha256": "d899c975683430fe1b2c5851a14b63345a18f2b3ba1381a3845175d8d61c76f3",
+      "ground_truth_sha256": "ef958c7acf0f067787421e07f78dc316321706db740250e2647849a5276a312b",
+      "audit_review_status": "VERIFIED",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": ["unmapped_clues"]
+    },
+    {
+      "case_id": "case_003",
+      "traffic_count": 1,
+      "case_sha256": "40e4cf682763c3ea03c2d6ab1ad77cb5edfc93347b19afc70208a97cca7f0642",
+      "traffic_sha256": "512adec84bd4da7109a3d30254d202d02fa80d97fbe9af13eaceaddb6e5fa1dc",
+      "ground_truth_sha256": "19026665ef7eb15a084323668ef13dff4d87c46daaf524a02139b9611c58177a",
+      "audit_review_status": "VERIFIED",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": ["reasoning_summary"]
+    },
+    {
+      "case_id": "case_004",
+      "traffic_count": 3,
+      "case_sha256": "47f6d1f0a56cc4c6ee10a23a570267c2751565724692e4c4545f50a69879b1e8",
+      "traffic_sha256": "69674cbdbf06154fcf29516e7648fff9f2854d0bcae1e7b9f5945d1af48fa23a",
+      "ground_truth_sha256": "9b9719b741d9cc0272bb875c695f2cb0e5c9f08073135b9e9fb6b2c6490867ba",
+      "audit_review_status": "VERIFIED",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": ["flow.business_dependencies"]
+    },
+    {
+      "case_id": "case_005",
+      "traffic_count": 3,
+      "case_sha256": "ecaad267e4d3e3aa610245205b899f60099b384f2c956a88ac0cc780f9a5c06f",
+      "traffic_sha256": "2450aff19bc928981ef86ef0f0cedf79fd2303db080b687bf069c66268760ec0",
+      "ground_truth_sha256": "00f71de04a26c1b065d4593886fe38acb3bb015898e22bd17815fd024fff9c88",
+      "audit_review_status": "NEEDS_REVISION",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": [
+        "partition_expectations.expected_cross_partition_objects",
+        "cross-partition observation cardinality, evidence binding, and aggregation ownership"
+      ]
+    },
+    {
+      "case_id": "case_006",
+      "traffic_count": 1,
+      "case_sha256": "ced310a9bce8c8f350ba9c570a4cc7cb473139e77947c05dcfb59d6936a542e0",
+      "traffic_sha256": "ed9c7ae7fcd194316b475f77f4810f762fbdba7bac8e7651f0be9b9b6b354fe8",
+      "ground_truth_sha256": "d47793aadb2a72b2f548fcf23be580683ea79a18cc114ade216073a5a28f101f",
+      "audit_review_status": "NEEDS_REVISION",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": [
+        "unmapped_clues.privacy_consent_lifecycle.required_evidence",
+        "Whether the clue evaluates revocation intent, final revoked state, or both"
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "traffic_count": 1,
+      "case_sha256": "840ec4c1c16cd521f1a9289b7d45b14cea47069052f9c8b96b0be415a573cf41",
+      "traffic_sha256": "a96d82927ed37f85794d85229cd3a42151f4a33187b3e59aa67b290037a1cea2",
+      "ground_truth_sha256": "8da19b5aed404fd387e22a3ef5be56a3147fd3190ddab7349898ce9a6ee39308",
+      "audit_review_status": "VERIFIED",
+      "source_ground_truth_review_status": "PENDING_HUMAN_REVIEW",
+      "open_human_review_dimensions": ["endpoint_semantics.business_purpose"]
+    }
+  ],
+  "freeze_status": "BYTES_AND_PROVENANCE_FROZEN__NOT_APPROVED_FOR_REAL_PROVIDER_BASELINE",
+  "limitations": [
+    "Case 005 and Case 006 require semantic clarification before Phase 2H-2.",
+    "All source Ground Truth remains PENDING_HUMAN_REVIEW; this audit did not grant human approval.",
+    "The synthetic seven-case dataset is not statistically representative of real traffic.",
+    "No Ground Truth, Traffic, Registry, Schema, Prompt, or production source file was modified."
+  ]
+}

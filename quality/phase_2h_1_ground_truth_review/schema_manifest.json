@@ -1,0 +1,84 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1",
+  "created_at": "2026-12-03T07:51:19Z",
+  "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "schema_set": {
+    "root": "contracts/v2",
+    "schema_set_fingerprint": "7a89fe27c4a13df87c7c3d4477b44ae066258bfc4ebd3dcffb65f15b65966bbe",
+    "fingerprint_algorithm": "decision_pentest.semantic.quality_runner._fingerprint over the three schema files, sorted by contracts/v2-relative POSIX path",
+    "schemas": [
+      {
+        "path": "contracts/v2/schemas/semantic_analyzer_output_v2.schema.json",
+        "id": "https://example.invalid/schemas/semantic_analyzer_output_v2.schema.json",
+        "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+        "schema_version_const": "2.0.0",
+        "sha256": "ffd210d510a309e8d7d3f248501a63302eef4df9a01109869be583090144ce9a",
+        "role": "Frozen merged Semantic Analyzer output and activation/evidence contract; Provider transport is derived at runtime."
+      },
+      {
+        "path": "contracts/v2/schemas/runtime_question_v2.schema.json",
+        "id": "https://example.invalid/schemas/runtime_question_v2.schema.json",
+        "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+        "schema_version_const": "2.0.0",
+        "sha256": "db1cb73a52cdc8bf8e9d683a3c461bb427f43208c9a5683ce28a5a52d09589dc",
+        "role": "Frozen downstream Runtime Question contract; loaded and registry-validated, but not the Provider response envelope."
+      },
+      {
+        "path": "contracts/v2/schemas/unmapped_clue_v2.schema.json",
+        "id": "https://example.invalid/schemas/unmapped_clue_v2.schema.json",
+        "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+        "schema_version_const": "2.0.0",
+        "sha256": "b6a31f9d24a188c2b46cdca21d3011343d54748086acd27a756c67fae14de0ec",
+        "role": "Frozen full Unmapped Clue contract, including evidence, mapping_status, and recommended_action."
+      }
+    ]
+  },
+  "actual_runtime_contract": {
+    "provider_schema": "Derived from semantic_analyzer_output_v2 with full Unmapped Clue objects in the transport envelope.",
+    "strict_provider_schema": "Derived closed JSON Schema; slots use {key,value_json} transport entries and are restored before frozen-output validation.",
+    "parsed_output_validation": "Duplicate keys and non-finite JSON numbers are rejected; Registry identity, scope, targets, slots, evidence, clues, and partition bindings are validated.",
+    "merged_output": "output.json stores clue references; unmapped_clues.json stores full clue objects.",
+    "sources": [
+      {
+        "path": "src/decision_pentest/semantic/strict_schema.py",
+        "sha256": "4e43312724a65f75291667027c5ab7161581c3312d06c26ecf15c449a969c892"
+      },
+      {
+        "path": "src/decision_pentest/semantic/validation.py",
+        "sha256": "e395f494e3e15e599c02d6ffc9acea01d57dfd4d9125a081ce07809fbda88a0b"
+      },
+      {
+        "path": "src/decision_pentest/semantic/prompts.py",
+        "sha256": "64e877ace4cee7a763dfef8e6a8ff40f1f05a2fc8d5e36553739c0b96211819e"
+      },
+      {
+        "path": "src/decision_pentest/contracts.py",
+        "sha256": "f49594b1eee0737c5d1525d682a39fe1aea796bc72c78b5115ffd077f4063f7a"
+      },
+      {
+        "path": "src/decision_pentest/semantic/quality.py",
+        "sha256": "de5e2d2fdeda19c6810ba6e35686a3fa08b5fcd416ae9d97e34da6663bfc1ed8"
+      }
+    ]
+  },
+  "consistency": {
+    "status": "PASS",
+    "unmapped_clue_fields_match_current_schema": true,
+    "mapping_status_unmapped_allowed": true,
+    "recommended_action_retain_for_review_allowed": true,
+    "evidence_reference_shapes_match": true,
+    "ground_truth_references_old_schema_version": false,
+    "cross_partition_expectations_have_explicit_evaluator_structure": true,
+    "cross_partition_relationship_is_analyzer_output_schema_object": false,
+    "cross_partition_semantic_definition_fully_self_describing_in_ground_truth": false
+  },
+  "observations": [
+    "Ground Truth clue expectations are evaluator-specific objects, not serialized V2 clue instances; their mapping_status and recommended_action values nevertheless match the V2 enums.",
+    "Case 005 expected_cross_partition_objects is an evaluator input structure. Runtime merge concatenates partition outputs; the evaluator derives cross-partition observation preservation.",
+    "The Case 005 JSON structure is valid, but its observation cardinality and evidence/aggregation semantics require human clarification; see case_005_review.md.",
+    "The Case 006 request-only required_evidence is Schema-valid, but sufficiency for the final REVOKED state requires human clarification; see case_006_review.md.",
+    "Dataset files do not pin the Registry version; registry_manifest.json supplies the external freeze binding."
+  ],
+  "schemas_modified": false
+}

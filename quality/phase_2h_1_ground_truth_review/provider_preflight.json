@@ -1,0 +1,100 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "phase": "Phase 2H-1",
+  "created_at": "2026-12-03T07:51:19Z",
+  "mode": "STATIC_CONFIGURATION_AND_CONSTRUCTION_ONLY",
+  "git_commit": "4d426848f47f8ae2953966b6dc4c2c2220f1b1ff",
+  "real_provider_calls_executed": 0,
+  "network_calls_executed": 0,
+  "offline_or_mock_provider_used": false,
+  "provider": {
+    "provider_name": "openai-compatible",
+    "model": "s-deepseek-v4.1-flash",
+    "api_compatibility": "OpenAI-compatible Chat Completions; base URL may include /v1 or the full /chat/completions path",
+    "implementation": "src/decision_pentest/semantic/llm.py OpenAICompatibleProvider",
+    "implementation_sha256": "c43ba352715eb93c41d272c50ccf03e75db5a8cab2100721b4f6533242287547",
+    "configuration_status": "PASS",
+    "constructor_check": "PASS: OpenAICompatibleProvider(Settings()) constructed without network access",
+    "base_url_present": true,
+    "api_key_present": true,
+    "api_key_recorded": false,
+    "base_url_recorded": false,
+    "endpoint_availability": "NOT_VERIFIED_IN_PHASE_2H_1",
+    "endpoint_identity_verified_by_live_call": false
+  },
+  "request_configuration": {
+    "temperature": {
+      "configured": false,
+      "request_field": "OMITTED",
+      "effective_value": "PROVIDER_DEFAULT_NOT_FROZEN_BY_CLIENT"
+    },
+    "max_tokens": 8192,
+    "timeout_seconds": 10000.0,
+    "context_window_tokens": 200000,
+    "safety_reserve_tokens": 1024,
+    "request_overhead_tokens": 512,
+    "available_input_tokens": 190272,
+    "semantic_max_context_characters_default": 200000,
+    "case_override": "SemanticQualityRunner applies each Ground Truth run_config.max_characters; Case 005 uses 2800."
+  },
+  "structured_output": {
+    "client_requests_structured_output": true,
+    "response_format_type": "json_schema",
+    "json_schema_name": "semantic_analysis_v2",
+    "strict": true,
+    "output_schema_version": "2.0.0",
+    "endpoint_structured_output_support": "NOT_VERIFIED_IN_PHASE_2H_1",
+    "empty_semantic_fallback_on_provider_error": false
+  },
+  "execution_policy": {
+    "retry_policy": "NO_RETRY",
+    "provider_protocol_requirement": "Return one unvalidated model response; never retry or repair it.",
+    "max_provider_attempts_per_partition": 1,
+    "runner_allow_retry": false,
+    "fallback_policy": "NO_FALLBACK",
+    "runner_allow_provider_switch": false,
+    "provider_factory_required_for_phase_2h_2": null,
+    "forbidden_provider_identities": [
+      "quality-offline-provider",
+      "mock",
+      "offline"
+    ],
+    "provider_errors_fail_closed": true,
+    "provider_errors_converted_to_empty_semantics": false
+  },
+  "prompt_and_analyzer": {
+    "package_version": "0.1.0",
+    "analyzer_version_binding": "package 0.1.0 + git commit 4d426848f47f8ae2953966b6dc4c2c2220f1b1ff + output contract 2.0.0",
+    "analyzer_path": "src/decision_pentest/semantic/analyzer.py",
+    "analyzer_sha256": "905df405cd84fa586ae4b8bb81f549cc1336bf30796e66d0692e4981336466ce",
+    "prompt_version": "NOT_EXPLICITLY_DECLARED",
+    "prompt_source_path": "src/decision_pentest/semantic/prompts.py",
+    "prompt_source_sha256": "64e877ace4cee7a763dfef8e6a8ff40f1f05a2fc8d5e36553739c0b96211819e",
+    "system_prompt_sha256": "e13d2569c139d4dcd67a575e989c3ff470f2a32b1df54e57dd905ea9c99ab062"
+  },
+  "artifact_mechanisms": {
+    "raw_response_per_partition": "PASS: SemanticAnalysisStore.write_raw_response persists {content: original response text} before JSON parsing, including malformed content.",
+    "raw_response_storage_implementation_sha256": "e2cef009b409c8f547b0467fb0a218861770df7195cb50b72794e10eb69c85a8",
+    "raw_response_success_copy": "QualityRunner copies validated raw responses into case_results/<case>/analyzer/raw for successful analyses.",
+    "execution_provenance": "run_metadata.json records provider/model, commit, dataset fingerprint, partition records, provider calls, token usage, retry/fallback policy, and Ground Truth review status.",
+    "quality_runner_implementation_sha256": "12f590e73f864b8cac58e1199d2472a30abbb1c11d71287f75f5662184840371",
+    "baseline_freeze_provenance": "This directory freezes Dataset, Registry, Schema, Prompt, Analyzer, and Provider configuration hashes."
+  },
+  "dataset_binding": {
+    "dataset_id": "semantic_analyzer_quality_synthetic_v1",
+    "dataset_version": "1.0.0",
+    "dataset_fingerprint": "d2d3787ed36066e990ba996053ed2732414767733509b40bff2c63258ee993a7",
+    "ground_truth_review_status": "PENDING_HUMAN_REVIEW"
+  },
+  "overall_preflight_status": "BLOCKED",
+  "blocking_reasons": [
+    "Case 005 cross-partition semantics are NEEDS_REVISION.",
+    "Case 006 intent/result evidence semantics are NEEDS_REVISION.",
+    "All source Ground Truth remains PENDING_HUMAN_REVIEW.",
+    "Real endpoint availability and structured-output compatibility were intentionally not live-tested in Phase 2H-1."
+  ],
+  "nonblocking_configuration_observations": [
+    "Temperature is omitted and therefore remains a Provider default; Phase 2H-2 must not claim a frozen temperature value.",
+    "Static Provider configuration is present and constructor validation passed; this is not evidence of a successful real response."
+  ]
+}
